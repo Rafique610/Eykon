@@ -84,6 +84,7 @@ class SmallObjectsTest {
         assertEquals("dedup", VideoPipeline.redoAfter(2)) // version 5 (EYKO-60, 63) redoes from after dedup
         assertEquals("dedup", VideoPipeline.redoAfter(3))
         assertEquals("dedup", VideoPipeline.redoAfter(4))
+        assertEquals("embed_images", VideoPipeline.redoAfter(5)) // version 6: speech and transcripts (EYKO-7, 8)
         assertEquals(null, VideoPipeline.redoAfter(VideoPipeline.VERSION))
     }
 

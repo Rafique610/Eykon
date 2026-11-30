@@ -1,0 +1,34 @@
+{
+ "quiet": {
+  "seconds": 83.7,
+  "wer_vs_reference": 0.0795,
+  "laptop_wer_vs_reference": 0.0795,
+  "phone_vs_laptop_wer": 0.0,
+  "speech_segments_phone": 8,
+  "speech_segments_laptop": 8,
+  "sound_segments_phone": 2,
+  "max_segment_boundary_diff_s": 0.0,
+  "chunks": 1,
+  "mean_confidence": 0.938,
+  "keyword": "April",
+  "keyword_hits": 1,
+  "job_s": 19.9,
+  "peak_mb": 1184
+ },
+ "meeting": {
+  "seconds": 202.7,
+  "wer_vs_reference": 0.2324,
+  "laptop_wer_vs_reference": 0.257,
+  "phone_vs_laptop_wer": 0.0309,
+  "speech_segments_phone": 8,
+  "speech_segments_laptop": 8,
+  "sound_segments_phone": 19,
+  "max_segment_boundary_diff_s": 0.0,
+  "chunks": 2,
+  "mean_confidence": 0.913,
+  "keyword": "chair",
+  "keyword_hits": 1,
+  "job_s": 42.5,
+  "peak_mb": 1184
+ }
+}

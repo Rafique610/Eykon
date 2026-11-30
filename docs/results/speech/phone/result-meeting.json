@@ -1,0 +1,189 @@
+{
+ "clip": "meeting",
+ "duration_s": 202.667,
+ "job_s": 42.493588156,
+ "peak_mb": 1184,
+ "segments": [
+  [
+   0,
+   9,
+   0,
+   -30.530841024859225
+  ],
+  [
+   9.1,
+   10.7,
+   0,
+   -26.41788342718109
+  ],
+  [
+   10.9,
+   11.4,
+   0,
+   -33.841094603633344
+  ],
+  [
+   13.5,
+   13.9,
+   0,
+   -34.63217787527813
+  ],
+  [
+   14.4,
+   14.8,
+   0,
+   -36.949768625564296
+  ],
+  [
+   14.9,
+   15.7,
+   0,
+   -36.82856062614066
+  ],
+  [
+   15.8,
+   16.3,
+   0,
+   -38.44249443510646
+  ],
+  [
+   17,
+   17.8,
+   0,
+   -32.82579865801098
+  ],
+  [
+   18.5,
+   19.1,
+   0,
+   -35.788058833723085
+  ],
+  [
+   19.7,
+   21.7,
+   0,
+   -33.88923259680881
+  ],
+  [
+   22.8,
+   23.5,
+   0,
+   -35.06177473481845
+  ],
+  [
+   23.6,
+   23.9,
+   0,
+   -37.92652778473785
+  ],
+  [
+   24.006,
+   24.524,
+   1,
+   -30.880752740394357
+  ],
+  [
+   25.798,
+   27.212,
+   1,
+   -33.09831231048935
+  ],
+  [
+   27.212,
+   27.512,
+   0,
+   -34.6562238028184
+  ],
+  [
+   28.358,
+   30.348,
+   1,
+   -31.18144417501961
+  ],
+  [
+   39.748,
+   40.048,
+   0,
+   -38.784036058586395
+  ],
+  [
+   51.548,
+   51.848,
+   0,
+   -38.8767843254228
+  ],
+  [
+   54.948,
+   55.348,
+   0,
+   -27.256520055034983
+  ],
+  [
+   55.846,
+   87.1,
+   1,
+   -24.628760038049652
+  ],
+  [
+   87.4,
+   87.7,
+   0,
+   -31.04004387677183
+  ],
+  [
+   87.718,
+   119.612,
+   1,
+   -27.022264532743286
+  ],
+  [
+   119.612,
+   119.912,
+   0,
+   -31.677534741839462
+  ],
+  [
+   121.312,
+   122.012,
+   0,
+   -34.38712016596013
+  ],
+  [
+   122.438,
+   147.116,
+   1,
+   -28.64758612398235
+  ],
+  [
+   149.446,
+   163.692,
+   1,
+   -26.114587327215894
+  ],
+  [
+   165.19,
+   167.372,
+   1,
+   -29.514256432010043
+  ]
+ ],
+ "chunks": [
+  {
+   "start_s": 24.006,
+   "end_s": 136.83350000000002,
+   "language": "en",
+   "confidence": 0.9101127600822694,
+   "text": "The chair will Right? Then where's the other one? Oh, here Okay, everybody ready? I think so. I think the first thing we do is introduce ourselves. Yeah, that's a good point. And this name and what your function is, so maybe Mr. Okay. Yeah, my name is Flanzana and I'm a user interface. My role is the main responsibilities user interface and my role is to design a television remote control. Okay. And I'm a marketing person. I want to figure out how to sell them. Mm-hmm. And your name is? My name is Aileen. Okay. I'm Jan Veer. I'm my role as Industrial Designer. And my responsibilities are deal with the technical, functional designs and specifications of user interface and dealing with user interface design. Very good. And as you already know, I'm Betsy. I'm the project manager for today. So why don't we look at the presentation to see what we really are supposed to do. Okay. is opening, quaintance, tool training. Well, the tools, I think we already, I guess the tool is really our, the computer, as far as I can see. Each of us will get instructions and we'll"
+  },
+  {
+   "start_s": 124.4945,
+   "end_s": 167.37199999999999,
+   "language": "en",
+   "confidence": 0.9150850664005211,
+   "text": "Well, the tools, I think we already, I guess the tool is really our, the computer, as far as I can see. Each of us will get instructions and we'll take it from their project plan that falls under the same heading pretty much. I don't think we have any great discussion at this point. Here is what this thing should be this thing we are gonna um uh design is a new remote control uh should be original trendy and of course user friendly So maybe you wanna make some notes of that."
+  }
+ ],
+ "searchable_transcript_rows": 2,
+ "keyword": "chair",
+ "keyword_hits": 1
+}

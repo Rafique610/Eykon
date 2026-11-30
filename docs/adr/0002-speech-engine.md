@@ -43,6 +43,14 @@ Silero finds 84 % of the speech time at 8.6 % non-speech marked on the headset m
 No own voices or rooms (no recordings, owner's decision); laptop speed varies a lot between runs; AMI word error
 includes the detector's misses; the phone was not tested yet. Details: the results file, "Limits".
 
+## Update, 30 November (EYKO-7, 8): no sherpa-onnx in the app
+
+The phone runs the same model files on the app's own ONNX Runtime, with sherpa-onnx's decoding and segmenting rules
+copied into `SpeechEngine.kt` (the fallback named above, taken first because EYKO-7 forbids a second runtime). Checked
+against sherpa-onnx on the laptop: Moonshine text identical on 40 of 40 utterances, Silero segments the same count on
+8 recordings with boundaries within 0.13 s. On the Pixel: 3.7–4.3× real time, phone text identical to the laptop's
+on the quiet clip and 3 % different on the meeting clip. `docs/results/2026-11-30-speech-on-phone.md`.
+
 ## When to revisit
 
 - EYKO-8 shows Moonshine base slower than real time on the Pixel, or too large in memory: take Moonshine tiny.

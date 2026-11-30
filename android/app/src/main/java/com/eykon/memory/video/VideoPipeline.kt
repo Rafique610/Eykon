@@ -27,6 +27,8 @@ object VideoPipeline {
         "scene" to VideoScene::run,
         "small_objects" to VideoSmallObjects::run,
         "embed_images" to VideoEmbedImages::run,
+        "speech" to VideoSpeech::runSegments, // EYKO-7: audio and frame stages read different files, so their order is free
+        "transcribe" to VideoSpeech::runTranscribe, // EYKO-8: must come before embed_texts, which makes the chunks searchable
         "embed_texts" to VideoEmbedTexts::run,
         "link" to VideoLink::run,
         "latest" to VideoLatest::run,
@@ -38,12 +40,13 @@ object VideoPipeline {
      * version run again from the stage after the one [REDO_AFTER] gives for each newer version,
      * the earliest one when several versions were skipped.
      */
-    const val VERSION = 5
+    const val VERSION = 6
     val REDO_AFTER: Map<Int, String> = mapOf(
         2 to "dedup", // D-FINE in "scene" and the new "small_objects" (card EYKO-32)
         3 to "scene", // captions always name personal things ("small_objects" writes every caption again)
         4 to "scene", // YOLOE-11L on every kept frame replaces OWLv2 on MobileCLIP-picked frames
         5 to "dedup", // first-person action prompts with smoothing (EYKO-60); YOLOE only on flagged frames (EYKO-63)
+        6 to "embed_images", // speech segments and transcripts (EYKO-7, 8): older videos get them, and their texts re-embedded
     )
 
     /** The stage to redo after, for a phone whose videos were finished under [from]; null when nothing changed. */

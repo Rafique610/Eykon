@@ -1,0 +1,29 @@
+11-30 22:37:16.957 22594 22610 I EykonVideo: speech 708ef216c317490781b5bb305846a97b: 0 speech + 1 sound segments, 0.0 s of speech in 8.6 s, 186 ms
+11-30 22:37:16.958 22594 22610 I EykonVideo: transcribe 708ef216c317490781b5bb305846a97b: 0 words in 0 chunks from 0.0 s of speech in 0 ms (0.00 s of audio a second)
+11-30 22:37:17.851 22594 22610 I EykonVideo: embed_texts 708ef216c317490781b5bb305846a97b: 3 texts (3 captions, 0 transcript chunks) in 890 ms
+11-30 22:37:18.456 22594 22610 I EykonVideo: speech 67dbabcb9d9f4da3a0f8a5686f88ffd6: 0 speech + 1 sound segments, 0.0 s of speech in 3.0 s, 42 ms
+11-30 22:37:18.456 22594 22610 I EykonVideo: transcribe 67dbabcb9d9f4da3a0f8a5686f88ffd6: 0 words in 0 chunks from 0.0 s of speech in 0 ms (0.00 s of audio a second)
+11-30 22:37:18.524 22594 22610 I EykonVideo: embed_texts 67dbabcb9d9f4da3a0f8a5686f88ffd6: 2 texts (2 captions, 0 transcript chunks) in 66 ms
+11-30 22:37:19.233 22594 22610 I EykonVideo: speech 8b84c1f5803e4e33b1776782632e5e97: 0 speech + 6 sound segments, 0.0 s of speech in 10.0 s, 171 ms
+11-30 22:37:19.234 22594 22610 I EykonVideo: transcribe 8b84c1f5803e4e33b1776782632e5e97: 0 words in 0 chunks from 0.0 s of speech in 0 ms (0.00 s of audio a second)
+11-30 22:37:19.443 22594 22610 I EykonVideo: embed_texts 8b84c1f5803e4e33b1776782632e5e97: 4 texts (4 captions, 0 transcript chunks) in 207 ms
+11-30 22:37:27.845 22594 22609 I EykonVideo: speech meeting: 8 speech + 19 sound segments, 108.2 s of speech in 180.0 s, 2046 ms
+11-30 22:37:32.829 22594 22610 I EykonVideo: speech 3bf10b54084e4c978a7f294eb68529bc: 0 speech + 3 sound segments, 0.0 s of speech in 2.9 s, 963 ms
+11-30 22:37:32.830 22594 22610 I EykonVideo: transcribe 3bf10b54084e4c978a7f294eb68529bc: 0 words in 0 chunks from 0.0 s of speech in 0 ms (0.00 s of audio a second)
+11-30 22:37:32.981 22594 22610 I EykonVideo: embed_texts 3bf10b54084e4c978a7f294eb68529bc: 1 texts (1 captions, 0 transcript chunks) in 150 ms
+11-30 22:37:37.393 22594 22610 I EykonVideo: speech d5e2f4aaf98245efbf919b5b460f0254: 1 speech + 3 sound segments, 0.8 s of speech in 5.1 s, 2532 ms
+11-30 22:37:41.587 22594 22610 I EykonVideo: transcribe d5e2f4aaf98245efbf919b5b460f0254: 2 words in 1 chunks from 0.8 s of speech in 4192 ms (0.19 s of audio a second)
+11-30 22:37:41.715 22594 22610 I EykonVideo: embed_texts d5e2f4aaf98245efbf919b5b460f0254: 3 texts (2 captions, 1 transcript chunks) in 127 ms
+11-30 22:37:53.112 22594 22609 I EykonVideo: transcribe meeting: 259 words in 2 chunks from 108.2 s of speech in 25265 ms (4.28 s of audio a second)
+11-30 22:37:53.191 22594 22610 I EykonVideo: speech ddbefe8535fe4b0b8883ceca7347a013: 1 speech + 2 sound segments, 1.1 s of speech in 3.4 s, 1548 ms
+11-30 22:37:53.604 22594 22609 I EykonVideo: embed_texts meeting: 2 texts (0 captions, 2 transcript chunks) in 491 ms
+11-30 22:37:53.781 22594 22609 I EykonVideo: speech test meeting: 202.667s clip, job 42.5 s, 27 segments, 2 chunks, 2 searchable, keyword 'chair' hits 1, peak 1184 MB
+11-30 22:37:55.720 22594 22610 I EykonVideo: transcribe ddbefe8535fe4b0b8883ceca7347a013: 0 words in 0 chunks from 1.1 s of speech in 2528 ms (0.43 s of audio a second)
+11-30 22:37:55.749 22594 22610 I EykonVideo: embed_texts ddbefe8535fe4b0b8883ceca7347a013: 1 texts (1 captions, 0 transcript chunks) in 27 ms
+11-30 22:37:58.047 22594 22609 I EykonVideo: speech quiet: 8 speech + 2 sound segments, 55.5 s of speech in 64.5 s, 701 ms
+11-30 22:38:01.530 22594 22610 I EykonVideo: speech b0d95d343afc45e7863d817da22d52b3: 1 speech + 1 sound segments, 5.2 s of speech in 9.2 s, 1668 ms
+11-30 22:38:03.668 22594 22610 I EykonVideo: transcribe b0d95d343afc45e7863d817da22d52b3: 0 words in 0 chunks from 5.2 s of speech in 2137 ms (2.43 s of audio a second)
+11-30 22:38:03.940 22594 22610 I EykonVideo: embed_texts b0d95d343afc45e7863d817da22d52b3: 4 texts (4 captions, 0 transcript chunks) in 271 ms
+11-30 22:38:13.200 22594 22609 I EykonVideo: transcribe quiet: 146 words in 1 chunks from 55.5 s of speech in 15152 ms (3.67 s of audio a second)
+11-30 22:38:13.591 22594 22609 I EykonVideo: embed_texts quiet: 1 texts (0 captions, 1 transcript chunks) in 390 ms
+11-30 22:38:13.675 22594 22609 I EykonVideo: speech test quiet: 83.667s clip, job 19.9 s, 10 segments, 1 chunks, 1 searchable, keyword 'April' hits 1, peak 1184 MB
