@@ -1,0 +1,80 @@
+{
+ "clip": "quiet",
+ "duration_s": 83.667,
+ "job_s": 19.871853159,
+ "peak_mb": 1184,
+ "segments": [
+  [
+   0.294,
+   9.228,
+   1,
+   -24.576622110887243
+  ],
+  [
+   10.47,
+   14.86,
+   1,
+   -25.864312310097546
+  ],
+  [
+   14.96,
+   15.66,
+   0,
+   -24.090992772250885
+  ],
+  [
+   15.718,
+   18.444,
+   1,
+   -21.122691165096143
+  ],
+  [
+   19.878,
+   28.94,
+   1,
+   -21.72579073629713
+  ],
+  [
+   30.214,
+   46.22,
+   1,
+   -23.79972977932962
+  ],
+  [
+   47.32,
+   47.92,
+   0,
+   -18.1921491855153
+  ],
+  [
+   47.974,
+   54.124,
+   1,
+   -23.23399286277082
+  ],
+  [
+   54.662,
+   59.148,
+   1,
+   -24.408734590245036
+  ],
+  [
+   59.718,
+   63.5,
+   1,
+   -23.00690096237039
+  ]
+ ],
+ "chunks": [
+  {
+   "start_s": 0.294,
+   "end_s": 63.5,
+   "language": "en",
+   "confidence": 0.9377380331901655,
+   "text": "On the 6th of April 1830, the Church of Jesus Christ of Latter-day Saints was formally organized and thus took on a legal existence. Its origin was small, a germ, an insignificant seed. To be thought of as likely to arouse opposition. Instead of about six regularly affiliated members and at most two score of adherence, the organization numbers today many hundred thousand souls. In place have a single hamlet, in the smallest corner of which the members could have congregated. There now are about 70 stakes of Zion and about 700 organized wards, each ward and stake with its full complement of officers and priesthood organizations. This of gathering its proselytes into one place prevents the building up and strengthening of foreign branches. And inasmuch as extensive and strong organizations are seldom met with abroad. Very erroneous ideas exist concerning the strength of the Church."
+  }
+ ],
+ "searchable_transcript_rows": 1,
+ "keyword": "April",
+ "keyword_hits": 1
+}
