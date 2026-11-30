@@ -1,0 +1,72 @@
+{
+ "model": "moonshine-base",
+ "split": "held",
+ "detector": "silero",
+ "size_mb": 286.5,
+ "phone_form": "sherpa-onnx Android (ONNX Runtime)",
+ "threads": 4,
+ "librispeech": {
+  "utterances": 200,
+  "wer": 0.03683872349539516,
+  "examples": [
+   {
+    "id": "4077-13751-0000",
+    "ref": "on the sixth of april eighteen thirty the church of jesus christ of latter day saints was formally organized and thus took on a legal existence",
+    "hyp": "on the sixth of april eighteen thirty the church of jesus christ of latter day saints was formerly organized and thus took on a legal existence"
+   },
+   {
+    "id": "4077-13751-0001",
+    "ref": "its origin was small a germ an insignificant seed hardly to be thought of as likely to arouse opposition",
+    "hyp": "its origin was small a germ an insignificant seed hardly to be thought of as likely to arouse opposition"
+   },
+   {
+    "id": "4077-13751-0002",
+    "ref": "instead of but six regularly affiliated members and at most two score of adherents the organization numbers today many hundred thousand souls",
+    "hyp": "instead of but six regularly affiliated members and at most two score of adherents the organization numbers to date many hundred thousand souls"
+   },
+   {
+    "id": "4077-13751-0003",
+    "ref": "in place of a single hamlet in the smallest corner of which the members could have congregated there now are about seventy stakes of zion and about seven hundred organized wards each ward and stake with its full complement of officers and priesthood organizations",
+    "hyp": "in place have a single hamlet in the smallest corner of which the members could have congregated there now are about seventy stakes of zion and about seven hundred organized wards each ward and stake with its full complement of officers and priesthood organizations"
+   },
+   {
+    "id": "4077-13751-0004",
+    "ref": "the practise of gathering its proselytes into one place prevents the building up and strengthening of foreign branches and inasmuch as extensive and strong organizations are seldom met with abroad very erroneous ideas exist concerning the strength of the church",
+    "hyp": "the practice of gathering its proselytes into one place prevents the building up and strengthening of foreign branches and inasmuch as extensive and strong organizations are seldom met with abroad very erroneous ideas exist concerning the strength of the church"
+   }
+  ]
+ },
+ "ami_headset": {
+  "meetings": [
+   "IS1009a",
+   "TS3003a"
+  ],
+  "wer": 0.26799687010954615
+ },
+ "ami_far": {
+  "meetings": [
+   "IS1009a",
+   "TS3003a"
+  ],
+  "wer": 0.4765258215962441
+ },
+ "no_speech_gaps": {
+  "headset": {
+   "gap_seconds": 143.8,
+   "words_invented": 0,
+   "words_per_minute": 0.0
+  },
+  "far": {
+   "gap_seconds": 143.8,
+   "words_invented": 0,
+   "words_per_minute": 0.0
+  }
+ },
+ "speed": {
+  "audio_s": 4202.9,
+  "compute_s": 257.2,
+  "x_real_time": 16.34
+ },
+ "peak_mb": 831,
+ "max_tokens_per_second": "not used (Moonshine)"
+}

@@ -1,0 +1,174 @@
+{
+ "energy_sweep_headset_tuning": {
+  "-60": {
+   "speech_found": 0.9115842839447638,
+   "nonspeech_marked": 0.5568761497218093
+  },
+  "-58": {
+   "speech_found": 0.8928485404857636,
+   "nonspeech_marked": 0.5122440477958374
+  },
+  "-56": {
+   "speech_found": 0.8752058308509171,
+   "nonspeech_marked": 0.4676458955636845
+  },
+  "-54": {
+   "speech_found": 0.8480831569671499,
+   "nonspeech_marked": 0.423394093385041
+  },
+  "-52": {
+   "speech_found": 0.8199240927036568,
+   "nonspeech_marked": 0.38241885847900825
+  },
+  "-50": {
+   "speech_found": 0.7822453551991665,
+   "nonspeech_marked": 0.3293638386721952
+  },
+  "-48": {
+   "speech_found": 0.7339412948653858,
+   "nonspeech_marked": 0.28900706371667595
+  },
+  "-46": {
+   "speech_found": 0.6894472047807159,
+   "nonspeech_marked": 0.2436647571552938
+  },
+  "-44": {
+   "speech_found": 0.6349865463288273,
+   "nonspeech_marked": 0.18377070963103853
+  },
+  "-42": {
+   "speech_found": 0.5802003302583155,
+   "nonspeech_marked": 0.13359270390916875
+  },
+  "-40": {
+   "speech_found": 0.5247839620299719,
+   "nonspeech_marked": 0.09816276414685823
+  },
+  "-38": {
+   "speech_found": 0.4525553178602394,
+   "nonspeech_marked": 0.07543688995379906
+  },
+  "-36": {
+   "speech_found": 0.3618012643765467,
+   "nonspeech_marked": 0.05290421659973997
+  },
+  "-34": {
+   "speech_found": 0.2583962431886699,
+   "nonspeech_marked": 0.030848946128388552
+  },
+  "-32": {
+   "speech_found": 0.16797564248473318,
+   "nonspeech_marked": 0.015475674965407946
+  },
+  "-30": {
+   "speech_found": 0.09931457697467871,
+   "nonspeech_marked": 0.007989526713994381
+  },
+  "-28": {
+   "speech_found": 0.057413491371538686,
+   "nonspeech_marked": 0.0052925850717575875
+  },
+  "-26": {
+   "speech_found": 0.03134711402475323,
+   "nonspeech_marked": 0.0017966603255125766
+  },
+  "-24": {
+   "speech_found": 0.0180143026119049,
+   "nonspeech_marked": 0.0011625449165081378
+  },
+  "-22": {
+   "speech_found": 0.008947339938784016,
+   "nonspeech_marked": 0.0
+  },
+  "-20": {
+   "speech_found": 0.0030953363598844406,
+   "nonspeech_marked": 0.0
+  },
+  "-18": {
+   "speech_found": 0.000756637776860641,
+   "nonspeech_marked": 0.0
+  },
+  "-16": {
+   "speech_found": 0.00038519741367450816,
+   "nonspeech_marked": 0.0
+  }
+ },
+ "energy_threshold_db": -40,
+ "per_set": {
+  "ES2004a/headset/silero": {
+   "speech_found": 0.8347503095336359,
+   "nonspeech_marked": 0.07782709786514479,
+   "true_speech_s": 363.45,
+   "found_s": 321.8,
+   "segments": 67,
+   "compute_s": 18.7
+  },
+  "ES2004a/headset/energy": {
+   "speech_found": 0.43816205805475306,
+   "nonspeech_marked": 0.06856901289367999,
+   "true_speech_s": 363.45,
+   "found_s": 175.47,
+   "segments": 107,
+   "compute_s": 0.05
+  },
+  "ES2004a/far/silero": {
+   "speech_found": 0.6007153666253955,
+   "nonspeech_marked": 0.07233143098710632,
+   "true_speech_s": 363.45,
+   "found_s": 235.44,
+   "segments": 39,
+   "compute_s": 16.41
+  },
+  "ES2004a/far/energy": {
+   "speech_found": 0.0495528958591278,
+   "nonspeech_marked": 0.02299725216656098,
+   "true_speech_s": 363.45,
+   "found_s": 23.45,
+   "segments": 19,
+   "compute_s": 0.05
+  },
+  "ES2004b/headset/silero": {
+   "speech_found": 0.8514665012976871,
+   "nonspeech_marked": 0.09440495717149626,
+   "true_speech_s": 435.39,
+   "found_s": 386.26,
+   "segments": 64,
+   "compute_s": 20.13
+  },
+  "ES2004b/headset/energy": {
+   "speech_found": 0.6114058660051908,
+   "nonspeech_marked": 0.12775651540003646,
+   "true_speech_s": 435.39,
+   "found_s": 287.23,
+   "segments": 127,
+   "compute_s": 0.05
+  },
+  "ES2004b/far/silero": {
+   "speech_found": 0.8835297089965318,
+   "nonspeech_marked": 0.177874977218881,
+   "true_speech_s": 435.39,
+   "found_s": 413.96,
+   "segments": 41,
+   "compute_s": 21.01
+  },
+  "ES2004b/far/energy": {
+   "speech_found": 0.0460506672178966,
+   "nonspeech_marked": 0.03687503796853168,
+   "true_speech_s": 435.39,
+   "found_s": 26.12,
+   "segments": 32,
+   "compute_s": 0.06
+  }
+ },
+ "headset_tuning_mean": {
+  "silero": {
+   "speech_found": 0.8431084054156615,
+   "nonspeech_marked": 0.08611602751832052
+  },
+  "energy": {
+   "speech_found": 0.5247839620299719,
+   "nonspeech_marked": 0.09816276414685823
+  }
+ },
+ "chosen": "silero"
+}
