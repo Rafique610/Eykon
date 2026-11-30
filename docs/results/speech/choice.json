@@ -1,0 +1,38 @@
+{
+ "checks": {
+  "whisper-tiny.en": {
+   "wer_libri_le_20": true,
+   "faster_than_real_time": true,
+   "phone_form_on_onnx_runtime": true
+  },
+  "whisper-base.en": {
+   "wer_libri_le_20": true,
+   "faster_than_real_time": true,
+   "phone_form_on_onnx_runtime": true
+  },
+  "moonshine-tiny": {
+   "wer_libri_le_20": true,
+   "faster_than_real_time": true,
+   "phone_form_on_onnx_runtime": true
+  },
+  "moonshine-base": {
+   "wer_libri_le_20": true,
+   "faster_than_real_time": true,
+   "phone_form_on_onnx_runtime": true
+  }
+ },
+ "passing": [
+  "whisper-tiny.en",
+  "whisper-base.en",
+  "moonshine-tiny",
+  "moonshine-base"
+ ],
+ "chosen": "moonshine-base",
+ "fastest": "moonshine-tiny",
+ "eligible": [
+  "whisper-base.en",
+  "moonshine-tiny",
+  "moonshine-base"
+ ],
+ "chosen_at": "2026-11-30 22:13:15"
+}

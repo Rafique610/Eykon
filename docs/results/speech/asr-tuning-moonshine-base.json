@@ -1,0 +1,72 @@
+{
+ "model": "moonshine-base",
+ "split": "tuning",
+ "detector": "silero",
+ "size_mb": 286.5,
+ "phone_form": "sherpa-onnx Android (ONNX Runtime)",
+ "threads": 4,
+ "librispeech": {
+  "utterances": 200,
+  "wer": 0.03383774695250105,
+  "examples": [
+   {
+    "id": "61-70968-0000",
+    "ref": "he began a confused complaint against the wizard who had vanished behind the curtain on the left",
+    "hyp": "he began a confused complaint against the wizard who had vanished behind the curtain on the left"
+   },
+   {
+    "id": "61-70968-0001",
+    "ref": "give not so earnest a mind to these mummeries child",
+    "hyp": "kyiv not so earnest a mind to these mummery's child"
+   },
+   {
+    "id": "61-70968-0002",
+    "ref": "a golden fortune and a happy life",
+    "hyp": "a golden fortune and a happy life"
+   },
+   {
+    "id": "61-70968-0003",
+    "ref": "he was like unto my father in a way and yet was not my father",
+    "hyp": "he was like unto my father in a way and yet was not my father"
+   },
+   {
+    "id": "61-70968-0004",
+    "ref": "also there was a stripling page who turned into a maid",
+    "hyp": "also there was a stripling page who turned into a mate"
+   }
+  ]
+ },
+ "ami_headset": {
+  "meetings": [
+   "ES2004a",
+   "ES2004b"
+  ],
+  "wer": 0.28852596314907875
+ },
+ "ami_far": {
+  "meetings": [
+   "ES2004a",
+   "ES2004b"
+  ],
+  "wer": 0.47822445561139026
+ },
+ "no_speech_gaps": {
+  "headset": {
+   "gap_seconds": 242.9,
+   "words_invented": 0,
+   "words_per_minute": 0.0
+  },
+  "far": {
+   "gap_seconds": 242.9,
+   "words_invented": 5,
+   "words_per_minute": 1.24
+  }
+ },
+ "speed": {
+  "audio_s": 4219.7,
+  "compute_s": 568.2,
+  "x_real_time": 7.43
+ },
+ "peak_mb": 799,
+ "max_tokens_per_second": "not used (Moonshine)"
+}
