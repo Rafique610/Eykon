@@ -28,7 +28,8 @@ object VideoSpeech {
     const val OVERLAP_WORDS = 30 // ~40 tokens
 
     data class Segment(val start: Double, val end: Double, val speech: Boolean, val db: Double)
-    data class Chunk(val start: Double, val end: Double, val confidence: Double, val text: String)
+    /** [wordStarts]: each word of [text] (split on spaces) and its start second (EYKO-178). */
+    data class Chunk(val start: Double, val end: Double, val confidence: Double, val text: String, val wordStarts: List<Double> = emptyList())
 
     fun runSegments(db: SupportSQLiteDatabase, videoId: String) {
         val started = System.nanoTime()
@@ -75,10 +76,10 @@ object VideoSpeech {
         db.beginTransaction()
         try {
             db.execSQL("DELETE FROM transcript_chunks WHERE video_id = ?", arrayOf(videoId))
-            db.compileStatement("INSERT INTO transcript_chunks (video_id, start_s, end_s, language, speaker, confidence, text) VALUES (?, ?, ?, 'en', NULL, ?, ?)").use { st ->
+            db.compileStatement("INSERT INTO transcript_chunks (video_id, start_s, end_s, language, speaker, confidence, text, word_starts) VALUES (?, ?, ?, 'en', NULL, ?, ?, ?)").use { st ->
                 for (c in chunks) {
                     st.bindString(1, videoId); st.bindDouble(2, c.start); st.bindDouble(3, c.end)
-                    st.bindDouble(4, c.confidence); st.bindString(5, c.text)
+                    st.bindDouble(4, c.confidence); st.bindString(5, c.text); st.bindString(6, encodeStarts(c.wordStarts))
                     st.executeInsert()
                 }
             }
@@ -140,6 +141,13 @@ object VideoSpeech {
         if ((to - from).toDouble() / rate >= MIN_SOUND_S) out += Segment(from.toDouble() / rate, to.toDouble() / rate, false, loudness(samples, from, to))
     }
 
+    /** Word start seconds as stored in transcript_chunks.word_starts: "12.34,12.80,…" (two decimals). */
+    fun encodeStarts(starts: List<Double>): String = starts.joinToString(",") { "%.2f".format(java.util.Locale.ROOT, it) }
+
+    /** The stored word starts; empty for chunks written before EYKO-178 (NULL) or anything unreadable. */
+    fun decodeStarts(stored: String?): List<Double> =
+        stored?.takeIf { it.isNotBlank() }?.split(",")?.mapNotNull { it.toDoubleOrNull() }.orEmpty()
+
     /** The whole video's words cut like TokenizerHelper.chunkText (195 words, 30 overlap); times from the words. */
     internal fun chunks(words: List<Word>): List<Chunk> {
         if (words.isEmpty()) return emptyList()
@@ -148,7 +156,7 @@ object VideoSpeech {
         while (i < words.size) {
             val end = min(i + CHUNK_WORDS, words.size)
             val part = words.subList(i, end)
-            out += Chunk(part.first().start, part.last().end, part.map { it.prob }.average(), part.joinToString(" ") { it.text })
+            out += Chunk(part.first().start, part.last().end, part.map { it.prob }.average(), part.joinToString(" ") { it.text }, part.map { it.start })
             if (end == words.size) break
             i += CHUNK_WORDS - OVERLAP_WORDS
         }

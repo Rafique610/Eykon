@@ -77,6 +77,34 @@ class AskAnswerTest {
     }
 
     @Test
+    fun aTranscriptHoldingAllTheWordsBeatsAFrameMatchingOne() {
+        // EYKO-177, the Pixel case of 1 Dec: a kit-clip frame captioned "keys, remote and desk" (two channels, one word)
+        // came first for the meeting's "selling price is supposed to be twenty five Euro … remote control".
+        val stems = AskAnswer.stems(AskAnswer.contentWords("what is the selling price of the remote"))
+        val frame = moment("kit", 20.0, "frames", "keys, remote and desk", frame = "/f.jpg").copy(matched = AskAnswer.matched("keys, remote and desk", stems))
+        val caption = moment("kit", 20.0, "video_words", "keys, remote and desk").copy(matched = AskAnswer.matched("keys, remote and desk", stems))
+        val said = "selling price is supposed to be twenty five Euro for the remote control"
+        val meeting = moment("meeting", 367.0, "video_words", quote = said).copy(matched = AskAnswer.matched(said, stems))
+        val a = AskAnswer.answer(mapOf("frames" to listOf(frame), "video_words" to listOf(caption, meeting)), deciding)
+        assertEquals("meeting", a.proofs.first().videoId)
+        assertEquals(setOf("sell", "price", "remote"), a.proofs.first().matched)
+    }
+
+    @Test
+    fun stemsFindOtherFormsOfAWord() {
+        assertEquals(listOf("los", "sell", "key", "glass", "price"), AskAnswer.stems(listOf("losing", "selling", "keys", "glasses", "price")))
+        assertEquals(setOf("los", "remote"), AskAnswer.matched("people lose them, where is my remote control", listOf("los", "remote")))
+        assertEquals("los* OR remote*", AskAnswer.ftsQuery(listOf("losing", "remote")))
+    }
+
+    @Test
+    fun theFirstMatchedWordIsFoundByItsPositionInTheChunk() {
+        val text = "okay then tool training try out the whiteboard, participants can draw"
+        assertEquals(7, AskAnswer.firstMatchIndex(text, AskAnswer.stems(listOf("whiteboard"))))
+        assertEquals(-1, AskAnswer.firstMatchIndex(text, listOf("giraffe")))
+    }
+
+    @Test
     fun atMostFiveProofs() {
         val a = AskAnswer.answer(mapOf("notes" to List(9) { note(it, "keys $it") }), deciding)
         assertEquals(AskAnswer.TOP, a.proofs.size)
@@ -86,7 +114,7 @@ class AskAnswerTest {
     fun questionWordsAreNotSearchedFor() {
         assertEquals(listOf("keys"), AskAnswer.contentWords("Where did I leave my keys?"))
         assertEquals(listOf("helmet", "garage"), AskAnswer.contentWords("Did I see the helmet in the garage?"))
-        assertEquals("keys* OR table*", AskAnswer.ftsQuery(listOf("keys", "table")))
+        assertEquals("key* OR table*", AskAnswer.ftsQuery(listOf("keys", "table")))
         assertEquals(null, AskAnswer.ftsQuery(AskAnswer.contentWords("where is it?")))
     }
 
