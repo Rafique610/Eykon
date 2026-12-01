@@ -10,7 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
-import com.eykon.memory.retrieval.SearchService
+import com.eykon.memory.retrieval.AskService
 import com.eykon.memory.ui.navigation.AppNavigation
 import com.eykon.memory.ui.theme.EykonMemoryTheme
 import com.eykon.memory.ui.viewmodels.AddMemoryViewModel
@@ -18,7 +18,6 @@ import com.eykon.memory.ui.viewmodels.AskQuestionViewModel
 import com.eykon.memory.ui.viewmodels.VideoViewModel
 import com.eykon.memory.video.VideoCapture
 import com.eykon.memory.video.VideoRepository
-import com.eykon.memory.video.VideoSearch
 
 class MainActivity : ComponentActivity() {
 
@@ -30,8 +29,8 @@ class MainActivity : ComponentActivity() {
     private val askQuestionViewModel: AskQuestionViewModel by viewModels {
         val app = application as MemoryApp
         val dao = app.database.memoryDao()
-        val searchService = SearchService(dao)
-        AskQuestionViewModel.provideFactory(app, dao, searchService)
+        val askService = AskService(dao) { app.database.openHelper.writableDatabase }
+        AskQuestionViewModel.provideFactory(dao, askService::ask)
     }
 
     private val videoViewModel: VideoViewModel by viewModels {
@@ -39,7 +38,6 @@ class MainActivity : ComponentActivity() {
         val repository = VideoRepository { app.database.openHelper.writableDatabase }
         VideoViewModel.provideFactory(
             VideoCapture(applicationContext, repository, app.videoJobs), repository, app::kickVideoWorker,
-            { text -> VideoSearch.frames(app.database.openHelper.writableDatabase, text) },
             app.videoJobs::retry,
         )
     }

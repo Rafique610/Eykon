@@ -1,11 +1,12 @@
 package com.eykon.memory.ui.viewmodels
 
 import androidx.sqlite.db.SupportSQLiteQuery
-import com.eykon.memory.assistant.GenerationResult
-import com.eykon.memory.assistant.ModelManager
 import com.eykon.memory.data.MemoryDao
 import com.eykon.memory.data.MemoryRecord
-import com.eykon.memory.retrieval.SearchService
+import com.eykon.memory.retrieval.Answer
+import com.eykon.memory.retrieval.AskAnswer
+import com.eykon.memory.retrieval.Kind
+import com.eykon.memory.retrieval.Proof
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -25,43 +26,31 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/** EYKO-151: the Ask screen's state around one `ask(question)` call (the search itself is AskAnswerTest and the phone run). */
 @OptIn(ExperimentalCoroutinesApi::class)
 class AskQuestionViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var fakeDao: FakeMemoryDao
-    private lateinit var searchService: SearchService
     private lateinit var viewModel: AskQuestionViewModel
+    private val asked = mutableListOf<String>()
+    private var fail = false
+
+    /** Answers from the fake notes only, like the real service would for a notes-only question. */
+    private suspend fun fakeAsk(question: String): Answer {
+        if (fail) throw IllegalStateException("model missing")
+        asked += question
+        val words = AskAnswer.contentWords(question)
+        val notes = AskAnswer.ftsQuery(words)?.let { fakeDao.searchFts(it, 20) }.orEmpty()
+            .map { Proof("note:${it.id}", Kind.NOTE, "notes", "2 Oct 10:00", text = it.text) }
+        return AskAnswer.answer(mapOf("notes" to notes), setOf("notes"))
+    }
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         fakeDao = FakeMemoryDao()
-        searchService = SearchService(fakeDao)
-
-        viewModel = AskQuestionViewModel(
-            dao = fakeDao,
-            searchService = searchService,
-            modelStatusProvider = {
-                ModelManager.ModelStatus(
-                    isAvailable = true,
-                    filePath = "/mock/gemma-4.litertlm",
-                    sizeBytes = 2500000000L,
-                    targetDirectory = "/mock",
-                    adbPushCommand = ""
-                )
-            },
-            answerGenerator = { question, memories ->
-                GenerationResult(
-                    answer = "Synthesized response for '$question' based on ${memories.size} memories.",
-                    latencyMs = 450L,
-                    isModelFound = true,
-                    fullPrompt = "test prompt"
-                )
-            },
-            ioDispatcher = testDispatcher,
-            defaultDispatcher = testDispatcher
-        )
+        viewModel = AskQuestionViewModel(dao = fakeDao, ask = ::fakeAsk, ioDispatcher = testDispatcher)
     }
 
     @After
@@ -76,15 +65,13 @@ class AskQuestionViewModelTest {
         assertEquals("", state.query)
         assertFalse(state.isLoading)
         assertNull(state.answer)
-        assertTrue(state.modelStatus.isAvailable)
     }
 
     @Test
     fun testOnQueryChanged() = runTest {
         viewModel.onQueryChanged("When is my meeting?")
-        val state = viewModel.uiState.value
-        assertEquals("When is my meeting?", state.query)
-        assertNull(state.errorMessage)
+        assertEquals("When is my meeting?", viewModel.uiState.value.query)
+        assertNull(viewModel.uiState.value.errorMessage)
     }
 
     @Test
@@ -92,55 +79,58 @@ class AskQuestionViewModelTest {
         viewModel.onQueryChanged("   ")
         viewModel.askQuestion()
         advanceUntilIdle()
-
         val state = viewModel.uiState.value
         assertNotNull(state.errorMessage)
         assertNull(state.answer)
-        assertFalse(state.isLoading)
+        assertTrue(asked.isEmpty())
     }
 
     @Test
-    fun testAskQuestionSuccess_retrievesAndSynthesizesAnswer() = runTest {
-        fakeDao.insert(
-            MemoryRecord(
-                id = 1,
-                text = "Dentist appointment is on Tuesday at 3pm.",
-                timestamp = "2026-10-02T10:00:00"
-            )
-        )
+    fun testAskQuestionAnswersWithProof() = runTest {
+        fakeDao.insert(MemoryRecord(id = 1, text = "Dentist appointment is on Tuesday at 3pm.", timestamp = "2026-10-02T10:00:00"))
         advanceUntilIdle()
-
         viewModel.askQuestion("When is my dentist appointment?")
         advanceUntilIdle()
-
         val state = viewModel.uiState.value
         assertFalse(state.isLoading)
-        assertNull(state.errorMessage)
-        assertNotNull(state.answer)
-        assertTrue(state.answer!!.contains("Synthesized response"))
-        assertEquals(1, state.retrievedMemories.size)
-        assertEquals(1L, state.retrievedMemories.first().first.id)
-        assertEquals(450L, state.latencyMs)
+        assertEquals("When is my dentist appointment?", state.askedFor)
+        assertTrue(state.answer!!.found)
+        assertEquals(listOf("note:1"), state.answer!!.proofs.map { it.key })
+        assertTrue(state.answer!!.text.contains("Dentist appointment"))
+    }
+
+    @Test
+    fun testNothingMatchingSaysSoInsteadOfGuessing() = runTest {
+        fakeDao.insert(MemoryRecord(id = 1, text = "Dentist appointment is on Tuesday.", timestamp = "2026-10-02T10:00:00"))
+        advanceUntilIdle()
+        viewModel.askQuestion("Where is my passport?")
+        advanceUntilIdle()
+        val answer = viewModel.uiState.value.answer!!
+        assertFalse(answer.found)
+        assertEquals(AskAnswer.NOT_FOUND, answer.text)
+        assertTrue(answer.proofs.isEmpty())
     }
 
     @Test
     fun testOnSpeechResult_autoSubmitsQuery() = runTest {
-        fakeDao.insert(
-            MemoryRecord(
-                id = 2,
-                text = "My flight to Tokyo is on December 15th.",
-                timestamp = "2026-10-02T10:00:00"
-            )
-        )
+        fakeDao.insert(MemoryRecord(id = 2, text = "My flight to Tokyo is on December 15th.", timestamp = "2026-10-02T10:00:00"))
         advanceUntilIdle()
-
         viewModel.onSpeechResult("When is my flight?")
         advanceUntilIdle()
-
         val state = viewModel.uiState.value
         assertEquals("When is my flight?", state.query)
-        assertNotNull(state.answer)
-        assertEquals(1, state.retrievedMemories.size)
+        assertEquals(listOf("When is my flight?"), asked)
+        assertTrue(state.answer!!.found)
+    }
+
+    @Test
+    fun testAFailureIsShownNotSwallowed() = runTest {
+        fail = true
+        viewModel.askQuestion("Where are my keys?")
+        advanceUntilIdle()
+        val state = viewModel.uiState.value
+        assertFalse(state.isLoading)
+        assertTrue(state.errorMessage!!.contains("model missing"))
     }
 
     private class FakeMemoryDao : MemoryDao {
