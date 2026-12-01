@@ -8,6 +8,7 @@ import com.eykon.memory.video.FrameHit
 import com.eykon.memory.video.SavedVideo
 import com.eykon.memory.video.UploadException
 import com.eykon.memory.video.VideoCapture
+import com.eykon.memory.video.VideoFrames
 import com.eykon.memory.video.VideoRepository
 import com.eykon.memory.video.VideoWithJob
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +25,16 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+/** The video whose frame list is open, and what has been loaded for it. */
+data class FrameSheetState(
+    val videoId: String,
+    val videoFilePath: String,
+    val durationS: Double,
+    val frames: VideoFrames? = null,
+    val isLoading: Boolean = false,
+    val error: String? = null,
+)
+
 data class VideoUiState(
     val isSaving: Boolean = false,
     val saved: SavedVideo? = null,
@@ -31,6 +42,8 @@ data class VideoUiState(
     val videos: List<VideoWithJob> = emptyList(),
     /** All saved videos; [videos] holds only the newest of them. */
     val totalVideos: Int = 0,
+    /** The open per-video frame sheet, or null when it is closed. */
+    val frameSheet: FrameSheetState? = null,
     val query: String = "",
     val isSearching: Boolean = false,
     /** Null until a search has run; the phrase it ran for is [searchedFor]. */
@@ -105,6 +118,34 @@ class VideoViewModel(
             watchJobs()
         }
     }
+
+    /** Open one video's frame sheet and load every decoded frame it has. */
+    fun onFramesOpen(videoId: String, videoFilePath: String, durationS: Double) {
+        _uiState.update { it.copy(frameSheet = FrameSheetState(videoId, videoFilePath, durationS, isLoading = true)) }
+        viewModelScope.launch {
+            try {
+                val frames = withContext(Dispatchers.IO) { repository.framesOf(videoId) }
+                _uiState.update { state ->
+                    if (state.frameSheet?.videoId == videoId) {
+                        state.copy(frameSheet = state.frameSheet.copy(frames = frames, isLoading = false))
+                    } else {
+                        state
+                    }
+                }
+            } catch (e: Exception) {
+                _uiState.update { state ->
+                    if (state.frameSheet?.videoId == videoId) {
+                        state.copy(frameSheet = state.frameSheet.copy(isLoading = false, error = e.message ?: "The frames could not be read (${e.javaClass.simpleName})."))
+                    } else {
+                        state
+                    }
+                }
+            }
+        }
+    }
+
+    /** Close the frame sheet; a load that finishes afterwards is dropped. */
+    fun onFramesClose() = _uiState.update { it.copy(frameSheet = null) }
 
     /** Reload the list, and keep reloading once a second only while a job is still waiting or running. */
     private fun watchJobs() {

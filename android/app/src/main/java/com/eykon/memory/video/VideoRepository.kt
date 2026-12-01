@@ -33,6 +33,26 @@ data class VideoWithJob(
     val transcriptChunks: Int = 0,
 )
 
+/** One decoded frame, with the scene stage's caption, action and place when it kept one. */
+data class VideoFrame(
+    val frameId: Long,
+    val tS: Double,
+    val kept: Boolean,
+    val dropReason: String?,
+    /** Relative to the videos folder, as stored in the database. */
+    val path: String,
+    val caption: String? = null,
+    val action: String? = null,
+    val place: String? = null,
+)
+
+/** Every decoded frame of one video, oldest first, and the counts the detail sheet shows. */
+data class VideoFrames(
+    val decoded: Int,
+    val kept: Int,
+    val frames: List<VideoFrame>,
+)
+
 /** Plain SQL with ? parameters over the app's database, like the laptop's repository.py. */
 class VideoRepository(private val db: () -> SupportSQLiteDatabase) {
 
@@ -96,6 +116,43 @@ class VideoRepository(private val db: () -> SupportSQLiteDatabase) {
                 }
             }
         }
+
+    /**
+     * Every decoded frame of one video, oldest first, with the caption the scene stage stored for kept frames.
+     * Dropped frames have no scene record and, since EYKO-59, no picture file; they keep their second and reason.
+     */
+    fun framesOf(videoId: String): VideoFrames {
+        val (decoded, kept) = db().query(
+            "SELECT COUNT(*), COALESCE(SUM(kept), 0) FROM frames WHERE video_id = ?",
+            arrayOf(videoId),
+        ).use { cursor ->
+            if (cursor.moveToFirst()) cursor.getInt(0) to cursor.getInt(1) else 0 to 0
+        }
+        val frames = db().query(
+            "SELECT f.id, f.t_s, f.kept, f.drop_reason, f.path, s.caption, s.action, s.place " +
+                "FROM frames f LEFT JOIN scene_records s ON s.frame_id = f.id " +
+                "WHERE f.video_id = ? ORDER BY f.t_s",
+            arrayOf(videoId),
+        ).use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) {
+                    add(
+                        VideoFrame(
+                            frameId = cursor.getLong(0),
+                            tS = cursor.getDouble(1),
+                            kept = cursor.getInt(2) != 0,
+                            dropReason = if (cursor.isNull(3)) null else cursor.getString(3),
+                            path = cursor.getString(4),
+                            caption = if (cursor.isNull(5)) null else cursor.getString(5),
+                            action = if (cursor.isNull(6)) null else cursor.getString(6),
+                            place = if (cursor.isNull(7)) null else cursor.getString(7),
+                        ),
+                    )
+                }
+            }
+        }
+        return VideoFrames(decoded = decoded, kept = kept, frames = frames)
+    }
 
     /** Run several writes as one: all of them happen, or none. */
     fun <T> transaction(block: () -> T): T {
