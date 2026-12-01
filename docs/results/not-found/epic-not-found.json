@@ -1,0 +1,356 @@
+{
+ "frames": 1989,
+ "phrases": {
+  "present": {
+   "a fridge": {
+    "top": 0.31529057025909424,
+    "relative": 0.15141743421554565,
+    "neutral": 0.16082891821861267
+   },
+   "a cupboard": {
+    "top": 0.3073594570159912,
+    "relative": 0.15280430018901825,
+    "neutral": 0.15494641661643982
+   },
+   "a drawer": {
+    "top": 0.31980252265930176,
+    "relative": 0.15833157300949097,
+    "neutral": 0.18037298321723938
+   },
+   "a glass": {
+    "top": 0.2715691924095154,
+    "relative": 0.12559883296489716,
+    "neutral": 0.08380541205406189
+   },
+   "a bowl": {
+    "top": 0.270797997713089,
+    "relative": 0.09554676711559296,
+    "neutral": 0.12449514865875244
+   },
+   "a plate": {
+    "top": 0.2991841733455658,
+    "relative": 0.13388219475746155,
+    "neutral": 0.08087210357189178
+   },
+   "a mug": {
+    "top": 0.22270676493644714,
+    "relative": 0.07623213529586792,
+    "neutral": 0.06884835660457611
+   },
+   "a pan": {
+    "top": 0.282608300447464,
+    "relative": 0.09993413090705872,
+    "neutral": 0.15556587278842926
+   },
+   "a pot": {
+    "top": 0.26228469610214233,
+    "relative": 0.09117206931114197,
+    "neutral": 0.08185398578643799
+   },
+   "a spoon": {
+    "top": 0.2743471562862396,
+    "relative": 0.10324534773826599,
+    "neutral": 0.10636305809020996
+   },
+   "milk": {
+    "top": 0.257157564163208,
+    "relative": 0.09686107933521271,
+    "neutral": 0.10609634220600128
+   },
+   "cereal": {
+    "top": 0.32899725437164307,
+    "relative": 0.161934033036232,
+    "neutral": 0.13530269265174866
+   },
+   "cheese": {
+    "top": 0.2406635284423828,
+    "relative": 0.07826051115989685,
+    "neutral": 0.1129159927368164
+   },
+   "pasta": {
+    "top": 0.24524599313735962,
+    "relative": 0.07848674058914185,
+    "neutral": 0.03700852394104004
+   },
+   "a chopping board": {
+    "top": 0.27820640802383423,
+    "relative": 0.10659344494342804,
+    "neutral": 0.10604950785636902
+   },
+   "a bin": {
+    "top": 0.2569587230682373,
+    "relative": 0.10336419939994812,
+    "neutral": 0.08529789745807648
+   },
+   "a bag": {
+    "top": 0.28243082761764526,
+    "relative": 0.13758103549480438,
+    "neutral": 0.14359436929225922
+   },
+   "a lid": {
+    "top": 0.2334492802619934,
+    "relative": 0.0636594146490097,
+    "neutral": 0.09722788631916046
+   },
+   "a spatula": {
+    "top": 0.3095809817314148,
+    "relative": 0.12456415593624115,
+    "neutral": 0.12684789299964905
+   },
+   "a wine glass": {
+    "top": 0.261133074760437,
+    "relative": 0.13491909205913544,
+    "neutral": 0.09051439166069031
+   }
+  },
+  "absent": {
+   "a dog": {
+    "top": 0.2207406908273697,
+    "relative": 0.09308154881000519,
+    "neutral": 0.01218441128730774
+   },
+   "a cat": {
+    "top": 0.23634257912635803,
+    "relative": 0.10237360000610352,
+    "neutral": 0.02778629958629608
+   },
+   "a horse": {
+    "top": 0.18002013862133026,
+    "relative": 0.06362824141979218,
+    "neutral": -0.02472907304763794
+   },
+   "an elephant": {
+    "top": 0.17350727319717407,
+    "relative": 0.0638732835650444,
+    "neutral": -0.038466572761535645
+   },
+   "a bicycle": {
+    "top": 0.20271643996238708,
+    "relative": 0.09467528015375137,
+    "neutral": -0.0011961311101913452
+   },
+   "a car": {
+    "top": 0.21991218626499176,
+    "relative": 0.10668186098337173,
+    "neutral": 0.01599961519241333
+   },
+   "a bus": {
+    "top": 0.22424761950969696,
+    "relative": 0.12386156618595123,
+    "neutral": 0.05762012302875519
+   },
+   "a motorbike": {
+    "top": 0.2520748972892761,
+    "relative": 0.1472272276878357,
+    "neutral": 0.04816232621669769
+   },
+   "a helmet": {
+    "top": 0.22593744099140167,
+    "relative": 0.0896642804145813,
+    "neutral": 0.09185183048248291
+   },
+   "a guitar": {
+    "top": 0.2139185070991516,
+    "relative": 0.09830973297357559,
+    "neutral": 0.013173311948776245
+   },
+   "a piano": {
+    "top": 0.19860944151878357,
+    "relative": 0.09731888025999069,
+    "neutral": 0.005021095275878906
+   },
+   "a football": {
+    "top": 0.22040635347366333,
+    "relative": 0.10865991562604904,
+    "neutral": 0.05064089596271515
+   },
+   "a tennis racket": {
+    "top": 0.2531628906726837,
+    "relative": 0.12676078081130981,
+    "neutral": 0.095711350440979
+   },
+   "a skateboard": {
+    "top": 0.24065445363521576,
+    "relative": 0.11292120814323425,
+    "neutral": 0.0773615688085556
+   },
+   "a surfboard": {
+    "top": 0.21055448055267334,
+    "relative": 0.0852811336517334,
+    "neutral": 0.02959349751472473
+   },
+   "an umbrella": {
+    "top": 0.24535968899726868,
+    "relative": 0.12073409557342529,
+    "neutral": 0.09715026617050171
+   },
+   "a bed": {
+    "top": 0.26535093784332275,
+    "relative": 0.14566084742546082,
+    "neutral": 0.08420383930206299
+   },
+   "a sofa": {
+    "top": 0.28459349274635315,
+    "relative": 0.1782820075750351,
+    "neutral": 0.09100514650344849
+   },
+   "a television": {
+    "top": 0.24599558115005493,
+    "relative": 0.11468470096588135,
+    "neutral": 0.12252554297447205
+   },
+   "a laptop": {
+    "top": 0.23430520296096802,
+    "relative": 0.11723242700099945,
+    "neutral": 0.040716856718063354
+   },
+   "a mountain": {
+    "top": 0.17286990582942963,
+    "relative": 0.060188740491867065,
+    "neutral": -0.04849548637866974
+   },
+   "a beach": {
+    "top": 0.15784531831741333,
+    "relative": 0.07966253906488419,
+    "neutral": -0.0676625669002533
+   },
+   "a tree": {
+    "top": 0.18141977488994598,
+    "relative": 0.09069861471652985,
+    "neutral": -0.03083266317844391
+   },
+   "snow": {
+    "top": 0.19998879730701447,
+    "relative": 0.08278252929449081,
+    "neutral": 0.015327587723731995
+   },
+   "a traffic light": {
+    "top": 0.16973119974136353,
+    "relative": 0.08613072335720062,
+    "neutral": 0.009183883666992188
+   },
+   "an airplane": {
+    "top": 0.21390274167060852,
+    "relative": 0.10149512439966202,
+    "neutral": 0.03937961161136627
+   },
+   "a giraffe": {
+    "top": 0.17194430530071259,
+    "relative": 0.05954451113939285,
+    "neutral": -0.04942108690738678
+   },
+   "a teddy bear": {
+    "top": 0.18952354788780212,
+    "relative": 0.0748225674033165,
+    "neutral": -0.015225663781166077
+   },
+   "a baseball bat": {
+    "top": 0.2465759515762329,
+    "relative": 0.12312112003564835,
+    "neutral": 0.07936103641986847
+   },
+   "a basketball": {
+    "top": 0.2078273594379425,
+    "relative": 0.09569240361452103,
+    "neutral": 0.038061901926994324
+   }
+  }
+ },
+ "rules": {
+  "top": {
+   "threshold": 0.2407,
+   "tuning": {
+    "present_lost": 0.1,
+    "absent_rejected": 0.733,
+    "passes": false
+   },
+   "held": {
+    "present_lost": 0.1,
+    "absent_rejected": 0.8,
+    "passes": true
+   }
+  },
+  "relative": {
+   "threshold": 0.0783,
+   "tuning": {
+    "present_lost": 0.1,
+    "absent_rejected": 0.2,
+    "passes": false
+   },
+   "held": {
+    "present_lost": 0.1,
+    "absent_rejected": 0.133,
+    "passes": false
+   }
+  },
+  "neutral": {
+   "threshold": 0.0819,
+   "tuning": {
+    "present_lost": 0.1,
+    "absent_rejected": 0.733,
+    "passes": false
+   },
+   "held": {
+    "present_lost": 0.2,
+    "absent_rejected": 0.867,
+    "passes": false
+   }
+  }
+ },
+ "chosen": null,
+ "corrected_labels": {
+  "removed_from_absent": [
+   "a bed",
+   "a sofa"
+  ],
+  "why": "a sofa-bed is visible in clip P11_24: docs/results/not-found/absent-best-frames.png",
+  "rules": {
+   "top": {
+    "threshold": 0.2406635284423828,
+    "tuning": {
+     "present_lost": 0.1,
+     "absent_rejected": 0.786,
+     "absent_n": 14,
+     "passes": false
+    },
+    "held": {
+     "present_lost": 0.1,
+     "absent_rejected": 0.857,
+     "absent_n": 14,
+     "passes": true
+    }
+   },
+   "relative": {
+    "threshold": 0.07826051115989685,
+    "tuning": {
+     "present_lost": 0.1,
+     "absent_rejected": 0.214,
+     "absent_n": 14,
+     "passes": false
+    },
+    "held": {
+     "present_lost": 0.1,
+     "absent_rejected": 0.143,
+     "absent_n": 14,
+     "passes": false
+    }
+   },
+   "neutral": {
+    "threshold": 0.08185398578643799,
+    "tuning": {
+     "present_lost": 0.1,
+     "absent_rejected": 0.786,
+     "absent_n": 14,
+     "passes": false
+    },
+    "held": {
+     "present_lost": 0.2,
+     "absent_rejected": 0.929,
+     "absent_n": 14,
+     "passes": false
+    }
+   }
+  },
+  "chosen": []
+ }
+}

@@ -209,6 +209,10 @@ tasks:
     desc: "EYKO-144 — speech detector (Silero VAD vs energy) and speech-to-text models (Whisper tiny/base.en, Moonshine tiny/base, faster-whisper reference) on LibriSpeech + AMI, laptop CPU 4 threads; give a step: vad | asr --model M --split tuning|held | choose | all"
     cmd: uv run --no-project --python 3.10 --with sherpa-onnx==2.0.3 --with jiwer --with soundfile --with psutil --with numpy==2.2.6 --with faster-whisper python -I src/benchmarks/speech_models.py {{.CLI_ARGS}}
 
+  not-found-epic:
+    desc: "EYKO-138 — the frame search's not-found cut-off: phrases written first, three rules on 8 EPIC clips (MobileCLIP-S2), tuning half then held out"
+    cmd: uv run --no-project --python 3.10 --with open_clip_torch --with onnxruntime --with numpy==2.2.6 python -I src/benchmarks/not_found.py
+
   speech-parity:
     desc: "EYKO-8 — Silero VAD + Moonshine base on plain ONNX Runtime (the phone's recipe) against sherpa-onnx: texts and segments must match"
     cmd: uv run --no-project --python 3.10 --with onnxruntime --with sherpa-onnx==2.0.3 --with jiwer --with soundfile --with psutil --with numpy==2.2.6 python -I src/benchmarks/speech_plain_ort.py

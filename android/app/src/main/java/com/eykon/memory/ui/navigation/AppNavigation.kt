@@ -42,12 +42,7 @@ fun AppNavigation(
                 NavDestination.values().forEachIndexed { index, destination ->
                     NavigationBarItem(
                         selected = selectedIndex == index,
-                        onClick = {
-                            selectedIndex = index
-                            if (destination == NavDestination.ASK) {
-                                askQuestionViewModel.refreshModelStatus()
-                            }
-                        },
+                        onClick = { selectedIndex = index },
                         icon = {
                             Text(destination.icon, fontSize = 20.sp)
                         },
