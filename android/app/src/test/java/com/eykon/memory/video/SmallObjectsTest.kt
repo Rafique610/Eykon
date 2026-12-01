@@ -85,6 +85,7 @@ class SmallObjectsTest {
         assertEquals("dedup", VideoPipeline.redoAfter(3))
         assertEquals("dedup", VideoPipeline.redoAfter(4))
         assertEquals("embed_images", VideoPipeline.redoAfter(5)) // version 6: speech and transcripts (EYKO-7, 8)
+        assertEquals("speech", VideoPipeline.redoAfter(6)) // version 7: transcripts keep word times (EYKO-178)
         assertEquals(null, VideoPipeline.redoAfter(VideoPipeline.VERSION))
     }
 

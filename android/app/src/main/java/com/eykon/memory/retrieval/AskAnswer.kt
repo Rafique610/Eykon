@@ -24,6 +24,8 @@ data class Proof(
     val atS: Double? = null,
     val framePath: String? = null,
     val quote: String? = null,
+    /** The question's word stems this proof's texts contain (EYKO-177): more of them ranks first. */
+    val matched: Set<String> = emptySet(),
 )
 
 /** The answer and the proofs behind it, best first. [found] is false when nothing passed its channel's cut-off. */
@@ -33,7 +35,9 @@ data class Answer(val found: Boolean, val text: String, val proofs: List<Proof>,
  * The pure part of the one Ask screen (EYKO-151, with EYKO-23 fusion and EYKO-24 answer): no Android, no database.
  * Rules: an answer needs at least one hit from a deciding channel (a keyword hit in notes or video texts, or a frame
  * whose MobileCLIP score passes the measured cut-off of EYKO-138); meaning-only text hits help ranking but never decide
- * alone. Lists are fused with RRF (k = 60, Phase 1). The answer is a template from the top proof; no proof, no answer.
+ * alone. Proofs are ordered first by how many different question words their texts contain (EYKO-177: a frame that
+ * matches one word must not beat a transcript that holds all of them), then by RRF (k = 60, Phase 1) over the channels.
+ * The answer is a template from the top proof; no proof, no answer.
  */
 object AskAnswer {
     const val RRF_K = 60
@@ -46,19 +50,44 @@ object AskAnswer {
         "there", "have", "has", "had", "for", "with", "from", "about", "into", "you", "your", "i", "me", "my", "mine", "our",
         "its", "it's", "is", "a", "an", "of", "in", "on", "at", "to", "do", "can", "could", "would", "should", "last", "see",
         "saw", "seen", "put", "left", "leave", "keep", "kept", "placed", "any", "some", "say", "said", "tell", "show", "find",
-        "remember", "today", "yesterday",
+        "remember", "today", "yesterday", "they", "them", "their",
     )
 
     /** The question's content words (lower case, 3+ letters, no question words): what a keyword hit must contain. */
     fun contentWords(question: String): List<String> =
         question.lowercase().split(Regex("[^a-z0-9']+")).map { it.trim('\'') }.filter { it.length > 2 && it !in STOP }.distinct()
 
-    /** A keyword query for an fts4 table: any content word, each also as a prefix ("key" finds "keys"). */
-    fun ftsQuery(words: List<String>): String? = words.takeIf { it.isNotEmpty() }?.joinToString(" OR ") { "$it*" }
+    /**
+     * A crude English stem so "losing" finds "lose", "selling" finds "sell", "keys" finds "key" (EYKO-177). Matching is by
+     * prefix, so the stem only has to be the start of the word that was said or written.
+     */
+    fun stem(word: String): String = when {
+        word.length >= 6 && word.endsWith("ing") -> word.dropLast(3)
+        word.length >= 5 && word.endsWith("ed") -> word.dropLast(2)
+        word.length >= 5 && word.endsWith("es") -> word.dropLast(2)
+        word.length >= 4 && word.endsWith("s") && !word.endsWith("ss") -> word.dropLast(1)
+        else -> word
+    }
+
+    fun stems(words: List<String>): List<String> = words.map(::stem).distinct()
+
+    /** The words of [text], lower case, in order. */
+    fun tokens(text: String): List<String> = text.lowercase().split(Regex("[^a-z0-9']+")).map { it.trim('\'') }.filter { it.isNotEmpty() }
+
+    /** Which of [stems] appear in [text] as the start of a word. */
+    fun matched(text: String?, stems: List<String>): Set<String> =
+        if (text.isNullOrEmpty()) emptySet() else tokens(text).let { t -> stems.filter { s -> t.any { it.startsWith(s) } }.toSet() }
+
+    /** The index, among the space-separated words of [text], of the first word that starts with one of [stems]; -1 if none. */
+    fun firstMatchIndex(text: String, stems: List<String>): Int =
+        text.split(" ").indexOfFirst { w -> tokens(w).any { t -> stems.any { t.startsWith(it) } } }
+
+    /** A keyword query for an fts4 table: any content word's stem, as a prefix ("key*" finds "keys", "los*" finds "lose"). */
+    fun ftsQuery(words: List<String>): String? = stems(words).takeIf { it.isNotEmpty() }?.joinToString(" OR ") { "$it*" }
 
     /** Keyword hits ranked by how many different content words they contain (stable: ties keep their order). */
     fun <T> byWordsMatched(hits: List<T>, words: List<String>, text: (T) -> String): List<T> =
-        hits.sortedByDescending { h -> text(h).lowercase().let { t -> words.count { w -> Regex("\\b${Regex.escape(w)}").containsMatchIn(t) } } }
+        stems(words).let { st -> hits.sortedByDescending { h -> matched(text(h), st).size } }
 
     fun videoKey(videoId: String, atS: Double) = "video:$videoId:${floor(atS / SLOT_S).toInt()}"
 
@@ -69,10 +98,11 @@ object AskAnswer {
         for ((_, list) in lists) list.forEachIndexed { rank, p ->
             score[p.key] = (score[p.key] ?: 0.0) + 1.0 / (RRF_K + rank + 1)
             merged[p.key] = merged[p.key]?.let { m ->
-                m.copy(framePath = m.framePath ?: p.framePath, quote = m.quote ?: p.quote, text = m.text ?: p.text, atS = m.atS ?: p.atS)
+                m.copy(framePath = m.framePath ?: p.framePath, quote = m.quote ?: p.quote, text = m.text ?: p.text, atS = m.atS ?: p.atS,
+                    matched = m.matched + p.matched)
             } ?: p
         }
-        return score.entries.sortedByDescending { it.value }.map { merged.getValue(it.key) }
+        return merged.values.sortedWith(compareByDescending<Proof> { it.matched.size }.thenByDescending { score.getValue(it.key) })
     }
 
     fun answer(lists: Map<String, List<Proof>>, deciding: Set<String>): Answer {
@@ -107,7 +137,7 @@ object AskAnswer {
     /** The part of [text] around the first content word, about [width] characters, for a quote. */
     fun snippet(text: String, words: List<String>, width: Int = 160): String {
         val lower = text.lowercase()
-        val at = words.map { lower.indexOf(it) }.filter { it >= 0 }.minOrNull() ?: 0
+        val at = stems(words).map { lower.indexOf(it) }.filter { it >= 0 }.minOrNull() ?: 0
         val from = (at - width / 3).coerceAtLeast(0).let { s -> if (s == 0) 0 else text.indexOf(' ', s).let { if (it < 0 || it > at) s else it + 1 } }
         val to = (from + width).coerceAtMost(text.length).let { e -> if (e == text.length) e else text.lastIndexOf(' ', e).let { if (it <= at) e else it } }
         return (if (from > 0) "…" else "") + text.substring(from, to).trim() + (if (to < text.length) "…" else "")

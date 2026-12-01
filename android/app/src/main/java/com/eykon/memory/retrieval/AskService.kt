@@ -6,6 +6,7 @@ import com.eykon.memory.MemoryApp
 import com.eykon.memory.data.MemoryDao
 import com.eykon.memory.ml.embedder.BgeEmbedder
 import com.eykon.memory.video.VideoSearch
+import com.eykon.memory.video.VideoSpeech
 import com.eykon.memory.video.VideoVectors
 import java.io.File
 
@@ -54,31 +55,52 @@ class AskService(private val dao: MemoryDao, private val db: () -> SupportSQLite
         val query = AskAnswer.ftsQuery(words) ?: return emptyList()
         // More of the question's words first, as in videoWords (fts4 returns matches unranked; found on the Pixel, 30 Nov)
         return AskAnswer.byWordsMatched(dao.searchFts(query, POOL * 5), words) { it.text }.take(POOL).map { n ->
-            Proof("note:${n.id}", Kind.NOTE, "notes", AskAnswer.whenText(n.timestamp), text = n.text)
+            Proof("note:${n.id}", Kind.NOTE, "notes", AskAnswer.whenText(n.timestamp), text = n.text, matched = AskAnswer.matched(n.text, AskAnswer.stems(words)))
         }
     }
 
     private fun frames(words: List<String>): List<Proof> {
         if (words.isEmpty()) return emptyList()
         val database = db()
+        val stems = AskAnswer.stems(words)
         return VideoSearch.frames(database, words.joinToString(" ")).filter { it.score >= FRAME_CUTOFF }.map { h ->
+            val heard = said(database, h.videoId, h.tS)
             Proof(AskAnswer.videoKey(h.videoId, h.tS), Kind.VIDEO, "frames", AskAnswer.whenText(h.recordedAt, h.tS), text = h.caption,
-                videoId = h.videoId, atS = h.tS, framePath = h.file.absolutePath, quote = said(database, h.videoId, h.tS, words))
+                videoId = h.videoId, atS = h.tS, framePath = h.file.absolutePath, quote = heard?.let { AskAnswer.snippet(it, words) },
+                matched = AskAnswer.matched(h.caption, stems) + AskAnswer.matched(heard, stems))
         }
     }
 
-    private class TextRow(val id: Long, val videoId: String, val source: String, val startS: Double, val text: String, val recordedAt: String, val filePath: String)
+    private class TextRow(
+        val id: Long, val videoId: String, val source: String, val startS: Double, val text: String, val recordedAt: String, val filePath: String,
+        val wordStarts: String?,
+    )
 
     private fun rows(database: SupportSQLiteDatabase, where: String, args: Array<Any?>): List<TextRow> = database.query(
-        "SELECT t.video_id, t.source, t.start_s, t.text, v.recorded_at, v.file_path, t.id FROM video_texts t JOIN videos v ON v.video_id = t.video_id " +
+        "SELECT t.video_id, t.source, t.start_s, t.text, v.recorded_at, v.file_path, t.id, c.word_starts FROM video_texts t " +
+            "JOIN videos v ON v.video_id = t.video_id LEFT JOIN transcript_chunks c ON t.source = 'transcript' AND c.id = t.ref_id " +
             "WHERE v.status = 'ready' AND $where", args,
-    ).use { c -> buildList { while (c.moveToNext()) add(TextRow(c.getLong(6), c.getString(0), c.getString(1), c.getDouble(2), c.getString(3), c.getString(4), c.getString(5))) } }
+    ).use { c ->
+        buildList {
+            while (c.moveToNext()) add(TextRow(c.getLong(6), c.getString(0), c.getString(1), c.getDouble(2), c.getString(3), c.getString(4), c.getString(5),
+                if (c.isNull(7)) null else c.getString(7)))
+        }
+    }
 
-    private fun textProof(database: SupportSQLiteDatabase, r: TextRow, channel: String, words: List<String>) = Proof(
-        AskAnswer.videoKey(r.videoId, r.startS), Kind.VIDEO, channel, AskAnswer.whenText(r.recordedAt, r.startS),
-        text = if (r.source == "caption") r.text else null, videoId = r.videoId, atS = r.startS, framePath = frameNear(database, r),
-        quote = if (r.source == "transcript") AskAnswer.snippet(r.text, words) else null,
-    )
+    /**
+     * A caption is at its frame's second. A transcript chunk (195 words) is at its first word the question matched
+     * (EYKO-178), not at the chunk's start; chunks written before word times existed fall back to the chunk's start.
+     */
+    private fun textProof(database: SupportSQLiteDatabase, r: TextRow, channel: String, words: List<String>): Proof {
+        val stems = AskAnswer.stems(words)
+        val atS = if (r.source != "transcript") r.startS
+            else VideoSpeech.decodeStarts(r.wordStarts).getOrNull(AskAnswer.firstMatchIndex(r.text, stems)) ?: r.startS
+        return Proof(
+            AskAnswer.videoKey(r.videoId, atS), Kind.VIDEO, channel, AskAnswer.whenText(r.recordedAt, atS),
+            text = if (r.source == "caption") r.text else null, videoId = r.videoId, atS = atS, framePath = frameNear(database, r.videoId, r.filePath, atS),
+            quote = if (r.source == "transcript") AskAnswer.snippet(r.text, words) else null, matched = AskAnswer.matched(r.text, stems),
+        )
+    }
 
     /** Keyword hits, the ones with more of the question's words first (fts4 on the phone has no bm25; EYKO-21 is later). */
     private fun videoWords(words: List<String>): List<Proof> {
@@ -98,15 +120,15 @@ class AskService(private val dao: MemoryDao, private val db: () -> SupportSQLite
             .sortedBy { order[it.id] ?: Int.MAX_VALUE }.map { textProof(database, it, "video_meaning", words) }
     }
 
-    /** The transcript said around [atS] in this video, if any. */
-    private fun said(database: SupportSQLiteDatabase, videoId: String, atS: Double, words: List<String>): String? =
+    /** The whole transcript chunk said around [atS] in this video, if any. */
+    private fun said(database: SupportSQLiteDatabase, videoId: String, atS: Double): String? =
         database.query("SELECT text FROM transcript_chunks WHERE video_id = ? AND start_s <= ? AND end_s >= ? ORDER BY start_s LIMIT 1", arrayOf(videoId, atS + 5, atS - 5))
-            .use { c -> if (c.moveToFirst()) AskAnswer.snippet(c.getString(0), words) else null }
+            .use { c -> if (c.moveToFirst()) c.getString(0) else null }
 
-    /** The kept frame nearest [TextRow.startS], as a file (frames.path is relative to the folder of all videos). */
-    private fun frameNear(database: SupportSQLiteDatabase, r: TextRow): String? {
-        val videosDir = File(r.filePath).parentFile?.parentFile ?: return null
-        return database.query("SELECT path FROM frames WHERE video_id = ? AND kept = 1 ORDER BY ABS(t_s - ?) LIMIT 1", arrayOf(r.videoId, r.startS))
+    /** The kept frame nearest [atS], as a file (frames.path is relative to the folder of all videos). */
+    private fun frameNear(database: SupportSQLiteDatabase, videoId: String, filePath: String, atS: Double): String? {
+        val videosDir = File(filePath).parentFile?.parentFile ?: return null
+        return database.query("SELECT path FROM frames WHERE video_id = ? AND kept = 1 ORDER BY ABS(t_s - ?) LIMIT 1", arrayOf(videoId, atS))
             .use { c -> if (c.moveToFirst()) File(videosDir, c.getString(0)).absolutePath else null }
     }
 }

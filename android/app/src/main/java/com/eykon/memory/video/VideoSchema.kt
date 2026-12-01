@@ -58,7 +58,8 @@ object VideoSchema {
           id INTEGER PRIMARY KEY,
           video_id TEXT NOT NULL REFERENCES videos(video_id) ON DELETE CASCADE,
           start_s REAL NOT NULL, end_s REAL NOT NULL,
-          language TEXT, speaker TEXT, confidence REAL, text TEXT NOT NULL
+          language TEXT, speaker TEXT, confidence REAL, text TEXT NOT NULL,
+          word_starts TEXT
         )
         """,
         """
@@ -163,9 +164,12 @@ object VideoSchema {
         }
         // EYKO-73: what the filter measured on each frame; NULL for frames filtered before this existed.
         val frameColumns = db.query("PRAGMA table_info(frames)").use { cursor -> buildSet { while (cursor.moveToNext()) add(cursor.getString(1)) } }
-        if (frameColumns.isEmpty()) return
-        for (column in listOf("brightness", "sharpness")) {
+        if (frameColumns.isNotEmpty()) for (column in listOf("brightness", "sharpness")) {
             if (column !in frameColumns) db.execSQL("ALTER TABLE frames ADD COLUMN $column REAL")
         }
+        // EYKO-178: each transcript word's start second, comma-separated, so a quote shows when its words were said;
+        // NULL for chunks written before this (VideoPipeline.VERSION 7 writes them again).
+        val chunkColumns = db.query("PRAGMA table_info(transcript_chunks)").use { cursor -> buildSet { while (cursor.moveToNext()) add(cursor.getString(1)) } }
+        if (chunkColumns.isNotEmpty() && "word_starts" !in chunkColumns) db.execSQL("ALTER TABLE transcript_chunks ADD COLUMN word_starts TEXT")
     }
 }
