@@ -53,6 +53,20 @@ class VideoSpeechTest {
     }
 
     @Test
+    fun eachChunkKeepsItsWordsStartTimes() {
+        // EYKO-178: a word 120 s into a chunk must be findable at its own second, not at the chunk's start.
+        val words = List(300) { Word("w$it", 10.0 + it, 10.5 + it, 0.9) }
+        val chunks = VideoSpeech.chunks(words)
+        assertEquals(chunks.first().text.split(" ").size, chunks.first().wordStarts.size)
+        assertEquals(130.0, chunks.first().wordStarts[120], 1e-9)
+        assertEquals(chunks[1].start, chunks[1].wordStarts.first(), 1e-9)
+        val stored = VideoSpeech.encodeStarts(listOf(12.345, 248.0, 0.0))
+        assertEquals("12.35,248.00,0.00", stored)
+        assertEquals(listOf(12.35, 248.0, 0.0), VideoSpeech.decodeStarts(stored))
+        assertEquals(emptyList<Double>(), VideoSpeech.decodeStarts(null))
+    }
+
+    @Test
     fun tokensBecomeWordsSpreadOverTheSegment() {
         val names = listOf("<unk>", "<s>", "</s>", "▁where", "▁are", "▁my", "▁ke", "ys", "<0x3F>")
         val tokens = listOf(3 to 0.9f, 4 to 0.8f, 5 to 0.7f, 6 to 1.0f, 7 to 0.6f, 8 to 0.5f)

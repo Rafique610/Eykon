@@ -1,0 +1,10 @@
+--------- beginning of main
+11-30 23:00:13.745 28101 28127 I EykonAsk: ask "my glasses" words=[glasses] hits={notes=0, frames=0, video_words=1, video_meaning=5} found=true proofs=[video_words] in 3339 ms
+--------- beginning of main
+11-30 23:02:46.109 28101 28307 I EykonAsk: ask "where are my keys" words=[keys] hits={notes=1, frames=0, video_words=7, video_meaning=16} found=true proofs=[video_words, video_words, video_words, video_words, notes] in 478 ms
+11-30 23:02:52.319 28101 28307 I EykonAsk: ask "where is my laptop" words=[laptop] hits={notes=0, frames=2, video_words=20, video_meaning=17} found=true proofs=[frames, video_words, video_words, video_words, frames] in 434 ms
+11-30 23:02:58.614 28101 28307 I EykonAsk: ask "did I wear a helmettop" words=[wear, helmettop] hits={notes=0, frames=0, video_words=0, video_meaning=20} found=false proofs=[] in 482 ms
+11-30 23:03:40.716 28101 28126 I EykonAsk: ask "a dog dancing in the garden" words=[dog, dancing, garden] hits={notes=3, frames=0, video_words=0, video_meaning=20} found=true proofs=[notes, notes, notes] in 275 ms
+11-30 23:03:46.997 28101 28126 I EykonAsk: ask "where is the giraffe" words=[giraffe] hits={notes=0, frames=0, video_words=0, video_meaning=20} found=false proofs=[] in 256 ms
+ask "did I wear a helmet" words=[wear, helmet] hits={notes=0, frames=1, video_words=3, video_meaning=20} found=true proofs=[frames, video_words] in 213 ms
+ask "a dog dancing in the garden" words=[dog, dancing, garden] hits={notes=3, frames=0, video_words=0, video_meaning=20} found=true proofs=[notes, notes, notes] in 1536 ms

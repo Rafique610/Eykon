@@ -45,7 +45,8 @@ CREATE TABLE IF NOT EXISTS transcript_chunks (
   id INTEGER PRIMARY KEY,
   video_id TEXT NOT NULL REFERENCES videos(video_id) ON DELETE CASCADE,
   start_s REAL NOT NULL, end_s REAL NOT NULL,
-  language TEXT, speaker TEXT, confidence REAL, text TEXT NOT NULL
+  language TEXT, speaker TEXT, confidence REAL, text TEXT NOT NULL,
+  word_starts TEXT                          -- EYKO-178: each word's start second, comma-separated
 );
 CREATE TABLE IF NOT EXISTS scene_records (
   frame_id INTEGER PRIMARY KEY REFERENCES frames(id) ON DELETE CASCADE,
@@ -112,6 +113,9 @@ def init_db(conn: sqlite3.Connection | None = None) -> None:
             for column in ("brightness", "sharpness"):  # EYKO-73
                 if frame_columns and column not in frame_columns:
                     conn.execute(f"ALTER TABLE frames ADD COLUMN {column} REAL")
+            chunk_columns = {row[1] for row in conn.execute("PRAGMA table_info(transcript_chunks)")}
+            if chunk_columns and "word_starts" not in chunk_columns:  # EYKO-178
+                conn.execute("ALTER TABLE transcript_chunks ADD COLUMN word_starts TEXT")
         conn.executescript(DDL)
     finally:
         if own:

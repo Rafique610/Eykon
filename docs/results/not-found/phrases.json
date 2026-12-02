@@ -1,0 +1,14 @@
+{
+ "written": "2026-11-30, before any score was computed (EYKO-151 / EYKO-138, owner chose 'measure it quickly')",
+ "clips": "the 8 EPIC-Kitchens-100 clips of D:/eykon-cache/datasets/epic100 (Head 4 set), every frame at 3 fps, MobileCLIP-S2 image vectors from cache/*.npz",
+ "present_rule": "objects named in the clips' person-written narrations (moments.csv)",
+ "absent_rule": "things that cannot be in these kitchens; checked against the full EPIC narrations of the 8 videos",
+ "split": "tuning = phrases at even positions, held out = odd positions",
+ "present": ["a fridge", "a cupboard", "a drawer", "a glass", "a bowl", "a plate", "a mug", "a pan", "a pot", "a spoon",
+             "milk", "cereal", "cheese", "pasta", "a chopping board", "a bin", "a bag", "a lid", "a spatula", "a wine glass"],
+ "absent": ["a dog", "a cat", "a horse", "an elephant", "a bicycle", "a car", "a bus", "a motorbike", "a helmet", "a guitar",
+            "a piano", "a football", "a tennis racket", "a skateboard", "a surfboard", "an umbrella", "a bed", "a sofa",
+            "a television", "a laptop", "a mountain", "a beach", "a tree", "snow", "a traffic light", "an airplane",
+            "a giraffe", "a teddy bear", "a baseball bat", "a basketball"],
+ "neutral": "a photo"
+}

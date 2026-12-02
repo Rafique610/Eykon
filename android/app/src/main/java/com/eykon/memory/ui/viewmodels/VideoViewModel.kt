@@ -4,7 +4,6 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.eykon.memory.video.FrameHit
 import com.eykon.memory.video.SavedVideo
 import com.eykon.memory.video.UploadException
 import com.eykon.memory.video.VideoCapture
@@ -44,13 +43,6 @@ data class VideoUiState(
     val totalVideos: Int = 0,
     /** The open per-video frame sheet, or null when it is closed. */
     val frameSheet: FrameSheetState? = null,
-    val query: String = "",
-    val isSearching: Boolean = false,
-    /** Null until a search has run; the phrase it ran for is [searchedFor]. */
-    val hits: List<FrameHit>? = null,
-    val searchedFor: String = "",
-    val searchMs: Long = 0,
-    val searchError: String? = null,
     /** "Your video from 7 Oct is ready to search.", shown once when a video finishes while the app is open. */
     val readyNotice: String? = null,
 )
@@ -59,7 +51,6 @@ class VideoViewModel(
     private val capture: VideoCapture,
     private val repository: VideoRepository,
     private val startProcessing: () -> Unit,
-    private val searchFrames: (String) -> List<FrameHit>,
     private val retryJob: (Long) -> Unit,
 ) : ViewModel() {
 
@@ -89,24 +80,6 @@ class VideoViewModel(
                 _uiState.update { it.copy(isSaving = false, errorMessage = "The video could not be saved (${e.javaClass.simpleName}).") }
             }
             watchJobs()
-        }
-    }
-
-    fun onQueryChanged(text: String) = _uiState.update { it.copy(query = text) }
-
-    /** Find the stored frames that best match the typed phrase. */
-    fun onSearch() {
-        val text = _uiState.value.query.trim()
-        if (text.isEmpty() || _uiState.value.isSearching) return
-        _uiState.update { it.copy(isSearching = true, searchError = null) }
-        viewModelScope.launch {
-            try {
-                val start = System.nanoTime()
-                val hits = withContext(Dispatchers.Default) { searchFrames(text) }
-                _uiState.update { it.copy(isSearching = false, hits = hits, searchedFor = text, searchMs = (System.nanoTime() - start) / 1_000_000) }
-            } catch (e: Exception) {
-                _uiState.update { it.copy(isSearching = false, hits = null, searchError = e.message ?: "The search failed (${e.javaClass.simpleName}).") }
-            }
         }
     }
 
@@ -171,13 +144,12 @@ class VideoViewModel(
             capture: VideoCapture,
             repository: VideoRepository,
             startProcessing: () -> Unit,
-            searchFrames: (String) -> List<FrameHit>,
             retryJob: (Long) -> Unit,
         ): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                    VideoViewModel(capture, repository, startProcessing, searchFrames, retryJob) as T
+                    VideoViewModel(capture, repository, startProcessing, retryJob) as T
             }
     }
 }
