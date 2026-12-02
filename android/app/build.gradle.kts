@@ -49,6 +49,10 @@ android {
         compose = true
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     // The on-phone tests read the same test pictures as the JVM tests (src/test/resources/filters).
     sourceSets {
         getByName("androidTest") {
@@ -109,6 +113,8 @@ dependencies {
 
     // Unit Testing
     testImplementation("junit:junit:4.13.2")
+    // EYKO-49: a JVM test of the frames query against real SQLite (Robolectric), not a mocked cursor.
+    testImplementation("org.robolectric:robolectric:4.14.1")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutinesVersion")
 
     // Instrumented Testing
