@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1330" viewBox="0 0 1000 1330" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4a5a6a"/></marker></defs>
+<text x="500.0" y="34" font-size="21" font-weight="700" fill="#16202b" text-anchor="middle">Eykon: removing repeated frames (stage 3, dedup)</text>
+<text x="500.0" y="56" font-size="13" font-weight="400" fill="#52606e" text-anchor="middle">From VideoDedup.kt. Input: the frames the filter kept. Output: unique frames and their vectors.</text>
+<rect x="215.0" y="76.0" width="330" height="48" rx="24" fill="#e3f6ee" stroke="#0b8a5a" stroke-width="1.6"/>
+<text x="380" y="95" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Start</text>
+<text x="380" y="115" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">video id</text>
+<rect x="165.0" y="153.0" width="430" height="54" rx="8" fill="#ffffff" stroke="#7a8ea5" stroke-width="1.6"/>
+<text x="380" y="175" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Undo an earlier run</text>
+<text x="380" y="195" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">frames marked &#x27;duplicate…&#x27; become kept again, so a retry is safe</text>
+<rect x="165.0" y="235.0" width="430" height="54" rx="8" fill="#ffffff" stroke="#7a8ea5" stroke-width="1.6"/>
+<text x="380" y="257" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Load the kept frames in time order</text>
+<text x="380" y="277" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">list of unique frames starts empty</text>
+<rect x="215.0" y="317.0" width="330" height="54" rx="8" fill="#eaf2fc" stroke="#1d6fd1" stroke-width="1.6"/>
+<text x="380" y="339" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Take the next frame</text>
+<text x="380" y="359" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">shrink to small grey picture</text>
+<rect x="215.0" y="397.0" width="330" height="54" rx="8" fill="#ffffff" stroke="#7a8ea5" stroke-width="1.6"/>
+<text x="380" y="419" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Compute its dHash</text>
+<text x="380" y="439" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">9×8 grey values → 64 bits</text>
+<path d="M380,475.0L580.0,530L380,585.0L180.0,530Z" fill="#fff7ec" stroke="#d9660f" stroke-width="1.8"/>
+<text x="380" y="515" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Within 6 bits of any</text>
+<text x="380" y="535" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">unique frame&#x27;s hash?</text>
+<text x="380" y="555" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">closest one by Hamming distance</text>
+<rect x="215.0" y="635.0" width="330" height="54" rx="8" fill="#fdf0e6" stroke="#d9660f" stroke-width="1.6"/>
+<text x="380" y="657" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Run MobileCLIP-S2</text>
+<text x="380" y="677" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">picture → 512 numbers, length 1</text>
+<path d="M380,723.0L580.0,778L380,833.0L180.0,778Z" fill="#fff7ec" stroke="#d9660f" stroke-width="1.8"/>
+<text x="380" y="763" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Cosine ≥ 0.95 with any</text>
+<text x="380" y="783" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">unique frame&#x27;s vector?</text>
+<text x="380" y="803" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">most similar one</text>
+<rect x="215.0" y="883.0" width="330" height="54" rx="8" fill="#e3f6ee" stroke="#0b8a5a" stroke-width="1.6"/>
+<text x="380" y="905" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">New unique frame</text>
+<text x="380" y="925" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">remember id, hash and vector</text>
+<path d="M380,970.0L530.0,1010L380,1050.0L230.0,1010Z" fill="#fff7ec" stroke="#d9660f" stroke-width="1.8"/>
+<text x="380" y="1015" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">More frames?</text>
+<rect x="665.0" y="498.0" width="270" height="64" rx="8" fill="#fbecec" stroke="#b64040" stroke-width="1.6"/>
+<text x="800" y="515" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Duplicate (same look)</text>
+<text x="800" y="535" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">&#x27;duplicate of frame N&#x27;</text>
+<text x="800" y="555" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">the model is not run</text>
+<rect x="665.0" y="746.0" width="270" height="64" rx="8" fill="#fbecec" stroke="#b64040" stroke-width="1.6"/>
+<text x="800" y="763" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Duplicate (same thing)</text>
+<text x="800" y="783" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">&#x27;duplicate of frame M&#x27;</text>
+<text x="800" y="803" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">its vector is not kept</text>
+<path d="M380,124 L380,153" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M380,207 L380,235" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M380,289 L380,317" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M380,371 L380,397" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M380,451 L380,475" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M380,585 L380,635" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="398" y="614" font-size="13" font-weight="700" fill="#d9660f" text-anchor="middle">no</text>
+<path d="M380,689 L380,723" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M380,833 L380,883" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="398" y="862" font-size="13" font-weight="700" fill="#d9660f" text-anchor="middle">no</text>
+<path d="M380,937 L380,970" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M580,530 L665,530" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="612" y="520" font-size="13" font-weight="700" fill="#d9660f" text-anchor="middle">yes</text>
+<path d="M580,778 L665,778" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="612" y="768" font-size="13" font-weight="700" fill="#d9660f" text-anchor="middle">yes</text>
+<path d="M935,530 L960,530 L960,1010" fill="none" stroke="#4a5a6a" stroke-width="1.6"/>
+<path d="M935,778 L960,778" fill="none" stroke="#4a5a6a" stroke-width="1.6"/>
+<path d="M960,1010 L530,1010" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M230,1010 L90,1010 L90,344 L215,344" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="195" y="1000" font-size="13" font-weight="700" fill="#d9660f" text-anchor="middle">yes</text>
+<path d="M380,1050 L380,1083" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="398" y="1072" font-size="13" font-weight="700" fill="#d9660f" text-anchor="middle">no</text>
+<rect x="165.0" y="1085.0" width="430" height="54" rx="8" fill="#ffffff" stroke="#7a8ea5" stroke-width="1.6"/>
+<text x="380" y="1107" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Write clip_vectors.bin</text>
+<text x="380" y="1127" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">unique frames only; later stages reuse these vectors</text>
+<rect x="165.0" y="1161.0" width="430" height="66" rx="8" fill="#ffffff" stroke="#7a8ea5" stroke-width="1.6"/>
+<text x="380" y="1179" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">Save to the database in one transaction</text>
+<text x="380" y="1199" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">frames.phash for every frame looked at</text>
+<text x="380" y="1219" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">duplicates: kept = 0 and drop_reason</text>
+<rect x="215.0" y="1248.0" width="330" height="48" rx="24" fill="#e3f6ee" stroke="#0b8a5a" stroke-width="1.6"/>
+<text x="380" y="1267" font-size="15" font-weight="600" fill="#16202b" text-anchor="middle">End</text>
+<text x="380" y="1287" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="middle">log: kept, dropped by hash, dropped by vector</text>
+<path d="M380,1139 L380,1161" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M380,1227 L380,1248" fill="none" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="640" y="1096" width="320" height="150" rx="8" fill="#f4f6f9" stroke="#d8dee6"/>
+<text x="656" y="1120" font-size="13" font-weight="700" fill="#16202b" text-anchor="start">Recorded run (10 s clip, TECNO LC8)</text>
+<text x="656" y="1142" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="start">3 frames came in from the filter.</text>
+<text x="656" y="1161" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="start">0.7 s: first one, so unique; model ran.</text>
+<text x="656" y="1180" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="start">5.0 s: 2 bits from it → duplicate.</text>
+<text x="656" y="1199" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="start">8.7 s: 1 bit from it → duplicate.</text>
+<text x="656" y="1218" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="start">Model ran once. Bit counts recomputed</text>
+<text x="656" y="1237" font-size="12.5" font-weight="400" fill="#52606e" text-anchor="start">on the laptop; drop counts from the log.</text>
+</svg>
