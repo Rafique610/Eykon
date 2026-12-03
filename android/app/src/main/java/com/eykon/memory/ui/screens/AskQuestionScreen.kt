@@ -1,6 +1,10 @@
 package com.eykon.memory.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +21,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -34,16 +39,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.core.content.ContextCompat
 import com.eykon.memory.retrieval.AskAnswer
 import com.eykon.memory.retrieval.Kind
 import com.eykon.memory.retrieval.Proof
 import com.eykon.memory.ui.components.MemoryHeaderBar
-import com.eykon.memory.ui.components.VoiceRecordButton
 import com.eykon.memory.ui.viewmodels.AskQuestionViewModel
+import com.eykon.memory.ui.viewmodels.Voice
 import java.io.File
 
 /** The one Ask screen (EYKO-151): one question searches notes and videos; one answer, then the proofs behind it. */
@@ -68,14 +75,19 @@ fun AskQuestionScreen(viewModel: AskQuestionViewModel, modifier: Modifier = Modi
                         )
                         Spacer(Modifier.height(12.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                            VoiceRecordButton(isRecording = false, isTranscribing = false, onSpeechResult = viewModel::onSpeechResult,
-                                onError = viewModel::onSpeechError, modifier = Modifier.weight(1f))
-                            Button(onClick = { viewModel.askQuestion() }, modifier = Modifier.weight(1f), enabled = !state.isLoading && state.query.isNotBlank()) {
+                            SpeakButton(state.voice, enabled = !state.isLoading, onTap = viewModel::onVoiceTapped,
+                                onDenied = { viewModel.onSpeechError("Eykon needs the microphone to hear a question. Type it instead.") },
+                                modifier = Modifier.weight(1f))
+                            Button(onClick = { viewModel.askQuestion() }, modifier = Modifier.weight(1f),
+                                enabled = !state.isLoading && state.voice == Voice.IDLE && state.query.isNotBlank()) {
                                 Text("Ask")
                             }
                         }
                     }
                 }
+            }
+            if (state.voice == Voice.LISTENING) item {
+                Text("Listening… say your question, then tap Stop.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
             }
             if (state.isLoading) item {
                 Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -106,6 +118,35 @@ fun AskQuestionScreen(viewModel: AskQuestionViewModel, modifier: Modifier = Modi
         }
     }
     opened?.let { proof -> FrameDialog(proof) { opened = null } }
+}
+
+/** EYKO-179: Speak → Stop → Understanding…; the question is written down on the phone, no network. */
+@Composable
+private fun SpeakButton(voice: Voice, enabled: Boolean, onTap: () -> Unit, onDenied: () -> Unit, modifier: Modifier) {
+    val context = LocalContext.current
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) onTap() else onDenied() }
+    Button(
+        onClick = {
+            if (voice != Voice.IDLE || ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) onTap()
+            else permission.launch(Manifest.permission.RECORD_AUDIO)
+        },
+        modifier = modifier,
+        enabled = enabled && voice != Voice.UNDERSTANDING,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = if (voice == Voice.LISTENING) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primaryContainer,
+            contentColor = if (voice == Voice.LISTENING) MaterialTheme.colorScheme.onError else MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
+    ) {
+        when (voice) {
+            Voice.IDLE -> Text("🎤  Speak")
+            Voice.LISTENING -> Text("■  Stop")
+            Voice.UNDERSTANDING -> {
+                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                Spacer(Modifier.width(8.dp))
+                Text("Understanding…")
+            }
+        }
+    }
 }
 
 @Composable

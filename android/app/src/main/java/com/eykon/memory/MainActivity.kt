@@ -10,14 +10,18 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
+import com.eykon.memory.capture.AudioCaptureService
 import com.eykon.memory.retrieval.AskService
+import com.eykon.memory.retrieval.QuestionSpeech
 import com.eykon.memory.ui.navigation.AppNavigation
 import com.eykon.memory.ui.theme.EykonMemoryTheme
 import com.eykon.memory.ui.viewmodels.AddMemoryViewModel
 import com.eykon.memory.ui.viewmodels.AskQuestionViewModel
+import com.eykon.memory.ui.viewmodels.QuestionRecorder
 import com.eykon.memory.ui.viewmodels.VideoViewModel
 import com.eykon.memory.video.VideoCapture
 import com.eykon.memory.video.VideoRepository
+import java.io.File
 
 class MainActivity : ComponentActivity() {
 
@@ -30,7 +34,15 @@ class MainActivity : ComponentActivity() {
         val app = application as MemoryApp
         val dao = app.database.memoryDao()
         val askService = AskService(dao) { app.database.openHelper.writableDatabase }
-        AskQuestionViewModel.provideFactory(dao, askService::ask)
+        // EYKO-179: a spoken question is recorded here and written down on the phone (no Google recogniser, works offline)
+        val capture = AudioCaptureService()
+        val wav = File(cacheDir, "question.wav")
+        val recorder = object : QuestionRecorder {
+            override fun start() = capture.startRecording(wav)
+            override suspend fun stop() = capture.stopRecording()
+            override fun cancel() = capture.cancelRecording()
+        }
+        AskQuestionViewModel.provideFactory(dao, askService::ask, recorder) { file -> QuestionSpeech.transcribe(app, file) }
     }
 
     private val videoViewModel: VideoViewModel by viewModels {
