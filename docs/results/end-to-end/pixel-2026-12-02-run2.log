@@ -1,0 +1,14 @@
+--------- beginning of main
+12-02 20:53:42.193 18501 18549 I EykonVideo: read 0cb38849f0854c0c98cf8fd9ff177746: 186496596 bytes in place in 300 ms (no copy)
+12-02 20:53:58.032 18501 18549 I EykonVideo: split 0cb38849f0854c0c98cf8fd9ff177746: 224 frames in 7047 ms (one pass; 1038 ms to JPEG, 161 ms to write, the rest decoding), audio 74.5 s in 8642 ms
+12-02 20:53:59.084 18501 18549 I EykonVideo: filter 0cb38849f0854c0c98cf8fd9ff177746: kept 25 of 224 (less sharp 199) in 1041 ms
+12-02 20:54:05.044 18501 18549 I EykonVideo: dedup 0cb38849f0854c0c98cf8fd9ff177746: kept 10 of 25 (hash dropped 14, embedding dropped 1) in 5955 ms; embedded 11 frames, 530 ms each; memory java 75 MB, native 737 MB
+12-02 20:54:15.776 18501 18549 I EykonVideo: scene 0cb38849f0854c0c98cf8fd9ff177746: 10 frames described by option A in 10720 ms, 1072 ms each
+12-02 20:54:41.038 18501 18549 I EykonVideo: small_objects 0cb38849f0854c0c98cf8fd9ff177746: 10 frames looked at, 6 found, in 25248 ms
+12-02 20:54:41.107 18501 18549 I EykonVideo: embed_images 0cb38849f0854c0c98cf8fd9ff177746: 10 vectors stored (10 reused, 0 computed) in 2 ms
+12-02 20:54:41.968 18501 18549 I EykonVideo: speech 0cb38849f0854c0c98cf8fd9ff177746: 6 speech + 2 sound segments, 14.3 s of speech in 74.5 s, 860 ms
+12-02 20:54:45.551 18501 18549 I EykonVideo: transcribe 0cb38849f0854c0c98cf8fd9ff177746: 38 words in 1 chunks from 14.3 s of speech in 3581 ms (4.00 s of audio a second)
+12-02 20:54:45.965 18501 18549 I EykonVideo: embed_texts 0cb38849f0854c0c98cf8fd9ff177746: 11 texts (10 captions, 1 transcript chunks) in 412 ms
+12-02 20:54:45.970 18501 18549 I EykonVideo: link 0cb38849f0854c0c98cf8fd9ff177746: every row points at its video and moment
+12-02 20:55:14.606 18501 18549 I EykonVideo: latest 0cb38849f0854c0c98cf8fd9ff177746: 54 sightings (0 boxes too small) in 28635 ms
+12-02 20:55:14.623 18501 18549 I EykonVideo: finish 0cb38849f0854c0c98cf8fd9ff177746: ready; 214 dropped frame files deleted
