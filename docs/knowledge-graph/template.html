@@ -99,7 +99,7 @@ header h1{font-size:15px;margin:0}
 <header>
   <h1>Eykon</h1>
   <a href="animation.html">▶ Watch a video being processed</a>
-  <div class="tabs"><button id="vStory">Walkthrough</button><button id="vApp">Map: phone app</button><button id="vLab">Map: laptop code</button></div>
+  <div class="tabs"><button id="vStory">Walkthrough</button><button id="vApp">Map: phone app</button></div>
   <span class="only-story"><select id="scenario" aria-label="What to walk through"></select> <select id="run" aria-label="Recorded run"></select></span>
   <span class="only-map"><input id="find" list="names" placeholder="Find a file or function" size="26"><datalist id="names"></datalist>
     <label><input type="checkbox" id="code"> code references</label> <button id="fit">Show all</button></span>
@@ -289,7 +289,7 @@ let swapping = null;
 
 function tab(v) {
   document.body.classList.toggle("story", v === "story");
-  for (const [id, name] of [["vStory", "story"], ["vApp", "app"], ["vLab", "lab"]]) $(id).classList.toggle("on", v === name);
+  for (const [id, name] of [["vStory", "story"], ["vApp", "app"]]) $(id).classList.toggle("on", v === name);
 }
 
 function start(at = 0) {
@@ -422,7 +422,6 @@ $("find").addEventListener("change", e => {
 });
 $("vStory").onclick = () => { tab("story"); if (!sim) start(); };
 $("vApp").onclick = () => { pause(); load("app"); };
-$("vLab").onclick = () => { pause(); load("lab"); };
 $("code").onchange = () => paint();
 $("fit").onclick = fit;
 $("play").onclick = play;

@@ -35,7 +35,8 @@ const SRC = /*SRC*/null;
   const a = audio.getChannelData(0), bins = 240, wave = [];
   for (let b = 0; b < bins; b++) { let m = 0; for (let j = Math.floor(b * a.length / bins); j < Math.floor((b + 1) * a.length / bins); j++) m = Math.max(m, Math.abs(a[j])); wave.push(+m.toFixed(3)); }
   decide(frames);
-  out[key] = {width: W, height: H, duration: video.duration, audioSeconds: audio.duration, wave, frames: frames.map(({gray, ...f}) => f)};
+  for (const f of frames) f.hash = dHash(f.gray, f.gw, f.gh);
+  out[key] = {width: W, height: H, duration: video.duration, audioSeconds: audio.duration, wave, frames: frames.map(({gray, gw, gh, ...f}) => f)};
  }
  await fetch("/done", {method: "POST", body: JSON.stringify(out)});
 })().catch(e => fetch("/done", {method: "POST", body: JSON.stringify({error: String(e)})}));
@@ -45,7 +46,18 @@ function measure(d, W, H) {
  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let s = 0; for (let dy = 0; dy < k; dy++) for (let dx = 0; dx < k; dx++) { const i = 4 * ((y * k + dy) * W + x * k + dx); s += (d[i] * 9798 + d[i + 1] * 19235 + d[i + 2] * 3735 + 16384) >> 15; } p[y * w + x] = Math.floor((s + Math.floor(k * k / 2)) / (k * k)); }
  let sum = 0, sq = 0, bright = 0;
  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const up = (y === 0 ? 1 : y - 1) * w, down = (y === h - 1 ? h - 2 : y + 1) * w, row = y * w, l = x === 0 ? 1 : x - 1, r = x === w - 1 ? w - 2 : x + 1; const v = p[up + x] + p[down + x] + p[row + l] + p[row + r] - 4 * p[row + x]; sum += v; sq += v * v; bright += p[row + x]; }
- const N = w * h; return {brightness: bright / N, sharpness: sq / N - (sum / N) ** 2, gray: p};
+ const N = w * h; return {brightness: bright / N, sharpness: sq / N - (sum / N) ** 2, gray: p, gw: w, gh: h};
+}
+// FrameHash.kt: area-average to 9x8 gray values, one bit per value brighter than its left neighbour
+function dHash(p, w, h) {
+ const sx = w / 9, sy = h / 8, tiny = [];
+ for (let oy = 0; oy < 8; oy++) for (let ox = 0; ox < 9; ox++) {
+  const top = oy * sy, bottom = (oy + 1) * sy, left = ox * sx, right = (ox + 1) * sx; let s = 0;
+  for (let y = Math.floor(top); y < Math.min(h, Math.ceil(bottom)); y++) { const wy = Math.min(bottom, y + 1) - Math.max(top, y); for (let x = Math.floor(left); x < Math.min(w, Math.ceil(right)); x++) s += p[y * w + x] * (Math.min(right, x + 1) - Math.max(left, x)) * wy; }
+  tiny.push(Math.round(s / (sx * sy)));
+ }
+ let bits = ""; for (let y = 0; y < 8; y++) for (let x = 1; x < 9; x++) bits += tiny[y * 9 + x] > tiny[y * 9 + x - 1] ? "1" : "0";
+ return bits;
 }
 function hist(p) { const b = new Array(64).fill(0); for (const v of p) b[Math.floor(v * 64 / 256)]++; return b; }
 function still(a, b) { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); const x = hist(a), y = hist(b); let sh = 0; for (let i = 0; i < 64; i++) sh += Math.sqrt(x[i] * y[i]); return s / a.length < 6 && Math.sqrt(Math.max(0, 1 - sh / a.length)) < 0.10; }
@@ -123,6 +135,9 @@ def facts(lines, name):
     out.update(zip(("sightings",), find("latest", r"(\d+) sightings")))
     out.update(zip(("deleted",), find("finish", r"(\d+) dropped frame files")))
     out.update(zip(("audio",), find("split", r"audio ([\d.]+) s")))
+    out.update(zip(("javaMB", "nativeMB"), find("dedup", r"java (\d+) MB, native (\d+) MB")))
+    peak = [re.search(rf"{name}: .*peak (\d+) MB", x) for x in lines]
+    out["peakMB"] = next((int(m[1]) for m in peak if m), None)
     out["ms"] = {}
     for line in lines:
         m = re.search(rf" (\w+) {name}: .*?(\d+) ms", line)
@@ -145,6 +160,10 @@ def main():
         print(f"{key}: laptop frames/kept/still {got}, phone log {want}")
         if got != want:
             sys.exit("the laptop does not reproduce the phone's counts; nothing written")
+        kept = [x["hash"] for x in run["frames"] if x["reason"] is None]
+        run["hashDistances"] = [sum(a != b for a, b in zip(kept[0], h)) for h in kept[1:]]
+        if sum(dist <= 6 for dist in run["hashDistances"]) != f["kept"] - f["unique"]:
+            sys.exit(f"{key}: recomputed hash distances {run['hashDistances']} do not explain the phone's dedup; nothing written")
         run.update(facts=f, title=title)
     data["speech"]["transcript"] = next(x.split(": ", 1)[1] for x in log if x.startswith("transcript speech0:"))
     hits = (re.search(r'search \S+ "(.+?)" \((\d+) ms\): ([\d.]+) s ([\d.]+)', x) for x in log)

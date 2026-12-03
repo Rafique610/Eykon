@@ -16,7 +16,6 @@ goes out on the right. The layout stays put; only the contents change.
 | The ask, note and failure paths | pick them in the first list (they follow the code; no run was recorded) |
 | What any file is for, its inputs and outputs | **Map: phone app**, click its box |
 | To find a file or function | type in the map's search box |
-| The laptop's Python code | **Map: laptop code** |
 | A direct link | `index.html#sim=video:14` or `index.html#node=video/VideoSearch` |
 
 ## What is extracted and what is written by hand
@@ -40,6 +39,10 @@ its counts, times, transcript and scores are read from the log. The phone did no
 Caption text, vector values and speech positions were not recorded and are labelled as such. Remake the data with
 `python3 docs/knowledge-graph/animation_data.py path/to/speech0.mp4` (the speech clip is the test clip's picture with a
 6.7 s speech recording; it is not in the repository).
+
+The side panel ("technical side") shows the model at work with its file size and runtime, the speed-up used at that
+stage, and what is stored where on the phone so far. Model sizes are file sizes; speed-up measurements name their phone
+and card and were not taken in the animated run unless it says so.
 
 ## Keeping it true
 

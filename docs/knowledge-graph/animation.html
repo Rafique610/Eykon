@@ -16,7 +16,24 @@ button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px s
 #play{background:var(--hot);border-color:var(--hot);color:var(--panel);font-weight:600;min-width:108px}
 #title{text-align:center;margin:12px 0 0;font-size:21px}
 #say{text-align:center;margin:4px auto;max-width:760px;min-height:42px;color:var(--muted);padding:0 12px}
-#room{flex:1;position:relative;min-height:0}
+#main{flex:1;display:flex;min-height:0}#left{flex:1;display:flex;flex-direction:column;min-width:0}
+#room{flex:1;position:relative;min-height:0;overflow:hidden}
+#tech{width:380px;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:4px 12px 14px;font-size:12.5px}
+body.simple #tech{display:none}
+#tech .tag{white-space:normal}#tech code{overflow-wrap:anywhere}
+#tech h3{margin:12px 0 5px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.model{border:1px solid var(--line);border-radius:8px;padding:6px 9px;margin-bottom:5px}.model b{font-size:13px}
+.model .size{height:6px;background:var(--line);border-radius:3px;margin:4px 0}.model .size i{display:block;height:6px;background:var(--out);border-radius:3px;animation:grow .9s ease-out}
+@keyframes grow{from{width:0}}
+.idle{border-style:dashed;color:var(--muted)}
+.cmp{display:flex;align-items:center;gap:6px;margin:3px 0}.cmp span{width:92px;color:var(--muted)}.cmp i{height:12px;border-radius:3px;background:var(--muted);animation:grow 1.2s ease-out}.cmp.new i{background:var(--hot)}.cmp b{white-space:nowrap}
+.steps{display:flex;gap:4px;flex-wrap:wrap}.steps em{font-style:normal;border:1px solid var(--line);border-radius:5px;padding:2px 7px;animation:lit .5s both}
+@keyframes lit{from{opacity:0;transform:translateX(-6px)}}
+.hashes{display:flex;gap:12px;margin-top:5px;text-align:center}.hash{display:grid;grid-template-columns:repeat(8,7px);gap:1px;justify-content:center}.hash i{width:7px;height:7px;background:var(--line)}.hash i.on{background:var(--ink)}.hash i.diff{outline:1px solid var(--out)}
+.lanes{display:grid;grid-template-columns:42px repeat(4,1fr);gap:2px;align-items:center;margin-top:5px;font:11px ui-monospace,monospace}.lanes i{height:11px;background:var(--line);border-radius:2px;animation:pulse 2s infinite}
+@keyframes pulse{0%,60%,100%{background:var(--line)}25%{background:var(--hot)}}
+.tree{font:11.5px/1.5 ui-monospace,monospace}.tree div{display:flex;justify-content:space-between;gap:8px;padding:0 5px;border-radius:4px}.tree div.dir{font-weight:700;margin-top:4px}.tree div.new{background:var(--hotbg);animation:lit .6s both}.tree span:last-child{color:var(--muted);text-align:right}
+@media (max-width:900px){#main{flex-direction:column}#tech{width:auto;height:42%;border-left:0;border-top:1px solid var(--line)}}
 #stage{position:absolute;left:50%;top:0;width:960px;height:480px;transform-origin:top center}
 #stage>*{position:absolute;transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .6s,width .9s,height .9s,left .9s,top .9s,outline-color .4s}
 img.f{left:0;top:0;width:96px;height:54px;transform-origin:0 0;border-radius:3px;outline:3px solid transparent}
@@ -38,10 +55,12 @@ img.f{left:0;top:0;width:96px;height:54px;transform-origin:0 0;border-radius:3px
 </style>
 </head>
 <body>
-<header><b>What happens to a video</b><select id="pick" aria-label="Clip"></select><a href="index.html">Back to the knowledge graph</a></header>
+<header><b>What happens to a video on the phone</b><select id="pick" aria-label="Clip"></select><label><input type="checkbox" id="deep" checked> technical side</label><a href="index.html">Back to the knowledge graph</a></header>
+<div id="main"><div id="left">
 <h1 id="title"></h1>
 <p id="say" aria-live="polite"></p>
 <div id="room"><div id="stage"></div></div>
+</div><aside id="tech"></aside></div>
 <footer><button id="back">◀ Back</button><button id="play">▶ Play</button><button id="next">Next ▶</button><span id="dots"></span>
 <span style="color:var(--muted);font-size:12px">Real clips and phone log numbers. Which frames were dropped is recomputed on the laptop (counts match the phone).</span></footer>
 <script src="animation-data.js"></script>
@@ -167,12 +186,86 @@ function makeScenes() {
   return list;
 }
 
+// ── the technical side: models in memory, speed-ups, and where each thing is stored ──
+// Sizes are the model files' bytes on disk. Measured speed-ups name the phone and document they come from.
+const MODELS = {
+  clipImage: ["MobileCLIP-S2 image encoder", "mobileclip_s2_image.onnx", 143.0, "a 256×256 picture → 512 numbers", "ONNX Runtime, CPU, 4 threads"],
+  clipText: ["MobileCLIP-S2 text encoder", "mobileclip_s2_text.onnx", 253.8, "your words → 512 numbers", "ONNX Runtime, CPU, 4 threads"],
+  yolox: ["YOLOX-Tiny", "yolox_tiny.onnx", 20.2, "picture → 80 kinds of object, counts people", "ONNX Runtime, CPU, 4 threads"],
+  dfine: ["D-FINE S", "dfine_s_obj365.onnx", 42.1, "picture → 365 kinds of object", "ONNX Runtime, CPU, 4 threads"],
+  yoloe: ["YOLOE-11L", "yoloe_11l_own.onnx", 110.7, "picture → your small things (keys, earbuds)", "ONNX Runtime, CPU, 4 threads"],
+  silero: ["Silero VAD v4", "silero_vad.onnx", 0.6, "512 sound samples → is this talking?", "ONNX Runtime, CPU, 1 thread"],
+  moonshine: ["Moonshine base (English)", "moonshine-base-en/ · 4 files", 286.5, "speech → words", "ONNX Runtime, CPU, 4 threads · encoder and decoders int8"],
+  bge: ["bge-small-en-v1.5", "bge_small_en_v1.5.onnx", 133.1, "a sentence → 384 numbers", "ONNX Runtime, CPU, 4 threads"],
+};
+const model = (id, why = "") => { const [name, file, mb, io, how] = MODELS[id]; return `<div class="model"><b>${name}</b><div class="size"><i style="width:${Math.max(1, mb / 290 * 100)}%"></i></div>${mb} MB · <code>${file}</code><br>${io}<br><span class="tag">${how}${why ? " · " + why : ""}</span></div>`; };
+const idle = text => `<div class="model idle">${text}</div>`;
+const bars = (rows, unit, source) => { const top = Math.max(...rows.map(r => r[1])); return rows.map(([label, v], i) => `<div class="cmp ${i ? "new" : ""}"><span>${label}</span><i style="width:${v / top * 150}px"></i><b>${v} ${unit}</b></div>`).join("") + `<div class="tag">${source}</div>`; };
+const chain = items => `<div class="steps">${items.map((t, i) => `<em style="animation-delay:${i * .4}s">${t}</em>`).join("→")}</div>`;
+function hashes() {
+  const kept = run.frames.filter(x => !x.reason);
+  return `<div class="hashes">${kept.map((x, n) => `<div><div class="hash">${[...x.hash].map((b, i) => `<i class="${b === "1" ? "on" : ""} ${n && b !== kept[0].hash[i] ? "diff" : ""}"></i>`).join("")}</div>${x.t.toFixed(1)} s<br><span class="tag">${n ? `${run.hashDistances[n - 1]} bit${run.hashDistances[n - 1] === 1 ? "" : "s"} differ` : "first one"}</span></div>`).join("")}</div>`;
+}
+const lanes = () => `<div class="lanes">${[0, 1, 2, 3].map(r => `<span>row ${r + 1}</span>` + [0, 1, 2, 3].map(l => `<i style="animation-delay:${l * .18}s"></i>`).join("")).join("")}</div>`;
+
+function technical(n) {
+  const f = run.facts, talk = f.words > 0;
+  return [
+    {ram: idle("No model yet."), speed: ["The video is not duplicated", "When Android lets the app keep access, it reads your gallery file directly. Otherwise it makes a copy. It also fingerprints the file (SHA-256) so the same video cannot be added twice."]},
+    {ram: idle("No model: the phone's own hardware video decoder does this."), speed: ["One pass at full speed", "The decoder runs through the file once, asked for full speed, and pixel rows are copied in bulk.", bars([["before", 30.5], ["after", 9.2]], "s", "Split stage, Pixel 9 Pro XL, a 74.5 s clip; middle of the measured ranges (results of 17 Nov)")]},
+    {ram: idle("No model: plain arithmetic in Kotlin."), speed: ["Cheapest checks first", "A picture leaves at the first check it fails, so most never reach a model.", chain(["sharpest in its slot?", "too dark?", "too bright?", "blurry?", "same as last?"])]},
+    {ram: model("clipImage", `${f.javaMB} MB Java and ${f.nativeMB} MB native memory after this stage`), speed: ["Hash before model", `Each picture first gets a 64-bit fingerprint. At most 6 differing bits means "same look", and the model is skipped: it ran once, not ${f.kept} times.`, hashes() + `<div class="tag">Fingerprints recomputed on the laptop; they explain the phone's ${f.kept - f.unique} drops.</div>`]},
+    {ram: model("yolox") + model("dfine", "graph optimisation switched off in code"), speed: ["The picture's numbers are reused", "Place and action come from comparing the saved picture numbers with phrase numbers shipped inside the app. No text model is needed here.", chain(["clip_vectors.bin", "× phrase numbers", "place / action"])]},
+    {ram: idle(`<b>YOLOE-11L (110.7 MB) was not run.</b>`), speed: ["A gate in front of the big model", "YOLOE only looks at a picture whose numbers are at least 0.15 alike to “keys” or “earbuds”. This stage took 1 ms.", chain(["alike ≥ 0.15?", "no", "skip YOLOE"])]},
+    {ram: idle("No model run: the numbers already exist."), speed: ["Computed once, used twice", `Repeat removal had already made them: ${f.vectors} reused, 0 computed, ${f.ms.embed_images} ms.`, chain(["dedup writes clip_vectors.bin", "this stage reads it"])]},
+    {ram: model("silero"), speed: ["A tiny model guards a big one", "A 0.6 MB model finds the talking, so the 286.5 MB speech-to-text model only reads those parts.", chain(["sound", "Silero", talk ? "speech → Moonshine" : "no speech → stop"])]},
+    {ram: talk ? model("moonshine", `released after this stage · peak memory in this test ${f.peakMB} MB`) : idle("<b>Moonshine was not needed:</b> there is no speech."), speed: ["Smaller numbers, then let go", "The big parts are stored as 8-bit integers. When the stage ends the speech models are released so later stages have the memory.", chain(["load", "read speech", "release"])]},
+    {ram: model("bge"), speed: ["Two indexes from one text", "Saving a text also updates a word index by itself (SQLite FTS4, kept in step by triggers). The numbers allow search by meaning.", chain(["video_texts row", "word index", "text_vec"])]},
+    {ram: idle("No model: database checks."), speed: ["Catch broken rows before search sees them", "A failure here marks the job failed at once, without retrying what cannot be fixed."]},
+    {ram: idle("No model."), speed: ["Only look at what changed", "The latest-sighting table is rebuilt for the labels this video touches."]},
+    {ram: idle("No model."), speed: ["Delete what search never needs", `${f.deleted} picture files go; their rows stay with the reason. On Ego4D clips dropped pictures were about 90% of 8.8 MB of pictures per minute.`, bars([["before", f.frames], ["after", f.unique]], "files", "this run")]},
+  ][n] || (run.searches ? {ram: model("clipText", n === 13 ? "first search includes loading it" : "already loaded"), speed: ["Mapped file, four rows at once", "The numbers sit in a file mapped into memory, so they are not loaded into the app's own memory. C code with NEON instructions scores four rows together, four numbers per step.", lanes() + bars([["old way", 573.8], ["now", 102.5]], "ms", "100,000 rows, Samsung A32, EYKO-115. The old figure included a slow row count that was also removed.") + bars([["first search", run.searches[0].ms], ["second", run.searches[1].ms]], "ms", "this phone, this run")]}
+    : {ram: idle("No model: this is a word search."), speed: ["The word index answers", "SQLite's FTS4 index finds the word without reading every transcript."]});
+}
+
+function storage(n) {
+  const f = run.facts, rows = [];
+  const dir = name => rows.push(`<div class="dir"><span>${name}</span></div>`);
+  const item = (since, name, what, changed = []) => { if (n >= since) rows.push(`<div class="${n === since || changed.includes(n) ? "new" : ""}"><span>${name}</span><span>${what}</span></div>`); };
+  dir("videos/&lt;id&gt;/  (files)");
+  item(0, "the video", "gallery file or copy");
+  item(1, "frames/*.jpg", n >= 12 ? `${f.unique} left` : `${f.frames}, ≤640 px`, [12]);
+  item(1, "audio16k.wav", `${f.audio} s, 16 kHz mono`);
+  item(3, "clip_vectors.bin", `${f.unique} × 512 numbers`);
+  dir("memories.db  (SQLite)");
+  item(0, "videos", n >= 12 ? "status: ready" : "1 row", [12]);
+  item(0, "jobs", n >= 12 ? "done" : n ? "running" : "queued", [1, 12]);
+  item(1, "frames", n >= 3 ? `${f.frames} rows: kept, reason, hash` : n === 2 ? `${f.frames} rows: kept, reason` : `${f.frames} rows`, [2, 3]);
+  item(4, "scene_records", `${f.captions} caption, objects`, [5]);
+  item(6, "image_vec", `${f.vectors} × 2,048 bytes`);
+  item(7, "audio_segments", `${f.speech + f.sound} row`);
+  if (f.chunks) item(8, "transcript_chunks", `${f.chunks} row, ${f.words} words`);
+  item(9, "video_texts + _fts", `${f.texts} text${f.texts > 1 ? "s" : ""}, word index`);
+  item(9, "text_vec", `${f.texts} × 1,536 bytes`);
+  item(11, "object_sightings", `${f.sightings} rows`);
+  if (run.searches) { dir("next to the database"); if (n < 13) rows.push(`<div><span class="tag">made at the first search</span></div>`); item(13, "…image_vec.vec", "the numbers, mapped"); item(13, "…image_vec.ids", "which picture is which"); }
+  dir("models/  (copied to the phone by hand)");
+  rows.push(`<div><span>8 models</span><span>≈ 990 MB on disk</span></div>`);
+  return `<div class="tree">${rows.join("")}</div>`;
+}
+
+function deep(n) {
+  const t = technical(n), [head, text, visual = ""] = t.speed;
+  $("tech").innerHTML = `<h3>Model at work</h3>${t.ram}<h3>Speed-up here</h3><b>${head}</b><div style="margin:3px 0 7px">${text}</div>${visual}<h3>Stored on the phone</h3>${storage(n)}`;
+  $("tech").scrollTop = 0;
+}
+
 function show(n) {
   at = Math.max(0, Math.min(n, scenes.length - 1));
   reset(); F.forEach(x => x.style.transition = "");
   const [title, say, draw] = scenes[at];
   $("title").textContent = title; $("say").textContent = say;
-  draw();
+  draw(); deep(at);
   [...$("dots").children].forEach((d, i) => d.className = i === at ? "now" : i < at ? "done" : "");
 }
 function pause() { clearTimeout(timer); timer = null; $("play").textContent = "▶ Play"; }
@@ -186,6 +279,7 @@ function load(k, n = 0) {
 function size() { const r = $("room").getBoundingClientRect(); stage.style.transform = `translateX(-50%) scale(${Math.min(1.35, r.width / 980, r.height / 485)})`; }
 $("pick").innerHTML = Object.entries(RUNS).map(([k, r]) => `<option value="${k}">${r.title}</option>`).join("");
 $("pick").onchange = () => load($("pick").value);
+$("deep").onchange = () => { document.body.classList.toggle("simple", !$("deep").checked); size(); };
 $("play").onclick = play; $("next").onclick = () => { pause(); show(at + 1); }; $("back").onclick = () => { pause(); show(at - 1); };
 addEventListener("keydown", e => { if (e.target.tagName === "SELECT") return; if (e.key === "ArrowRight") $("next").onclick(); else if (e.key === "ArrowLeft") $("back").onclick(); else if (e.key === " ") { e.preventDefault(); play(); } });
 addEventListener("resize", size);
