@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eykon: what happens to a video</title>
+<style>
+:root{--bg:#f7f8fa;--panel:#fff;--ink:#16202b;--muted:#5c6b7a;--line:#d8dee6;--hot:#0b8a5a;--hotbg:#e3f6ee;--out:#d9660f;--wave:#1d6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#10151b;--panel:#171e26;--ink:#e6edf4;--muted:#93a4b5;--line:#2c3845;--hot:#3fd39a;--hotbg:#143a2d;--out:#f29a4e;--wave:#5aa2f0}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header,footer{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 14px;background:var(--panel)}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line)}
+a{color:var(--wave)}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
+#play{background:var(--hot);border-color:var(--hot);color:var(--panel);font-weight:600;min-width:108px}
+#title{text-align:center;margin:12px 0 0;font-size:21px}
+#say{text-align:center;margin:4px auto;max-width:760px;min-height:42px;color:var(--muted);padding:0 12px}
+#room{flex:1;position:relative;min-height:0}
+#stage{position:absolute;left:50%;top:0;width:960px;height:480px;transform-origin:top center}
+#stage>*{position:absolute;transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .6s,width .9s,height .9s,left .9s,top .9s,outline-color .4s}
+img.f{left:0;top:0;width:96px;height:54px;transform-origin:0 0;border-radius:3px;outline:3px solid transparent}
+.tag{font-size:12px;color:var(--muted);white-space:nowrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.big{background:var(--hotbg);border-radius:10px;padding:6px 18px;text-align:center;white-space:nowrap}.big b{display:block;font-size:22px}.big span{font-size:12px;color:var(--muted)}
+#wave{display:flex;align-items:center;gap:1px}
+#wave i{flex:1;background:var(--wave);border-radius:1px;min-height:2px}
+#shade{background:var(--hot);opacity:.2;border-radius:6px;height:96px}
+#scan{border:3px solid var(--out);border-radius:6px;width:100px;height:70px}
+#vec,#tvec,.squares{display:grid;grid-template-columns:repeat(32,8px);gap:2px}
+#vec i,#tvec i,.squares i{width:8px;height:8px;background:var(--hot);border-radius:1px;opacity:.55}
+#words span{display:inline-block;margin-right:5px;transition:opacity .3s,transform .3s}
+#bar{height:16px;background:var(--line);border-radius:8px;width:560px}
+#fill{position:absolute;left:0;top:0;height:16px;background:var(--out);border-radius:8px;width:0;transition:width 1.4s .9s}
+#cut{position:absolute;top:-6px;width:3px;height:28px;background:var(--ink)}
+#dots{display:flex;gap:6px}#dots button{width:13px;height:13px;padding:0;border-radius:50%}#dots button.done{background:var(--hotbg);border-color:var(--hot)}#dots button.now{background:var(--hot);border-color:var(--hot);transform:scale(1.35)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>What happens to a video</b><select id="pick" aria-label="Clip"></select><a href="index.html">Back to the knowledge graph</a></header>
+<h1 id="title"></h1>
+<p id="say" aria-live="polite"></p>
+<div id="room"><div id="stage"></div></div>
+<footer><button id="back">◀ Back</button><button id="play">▶ Play</button><button id="next">Next ▶</button><span id="dots"></span>
+<span style="color:var(--muted);font-size:12px">Real clips and phone log numbers. Which frames were dropped is recomputed on the laptop (counts match the phone).</span></footer>
+<script src="animation-data.js"></script>
+<script>
+const $ = id => document.getElementById(id), stage = $("stage"), CUTOFF = 0.2407; // AskService.FRAME_CUTOFF
+let run, key, at = 0, timer = null, flip = null, E = {}, F = [], scenes = [];
+const add = (id, html = "", cls = "") => { const d = document.createElement("div"); d.id = id; d.className = cls; d.innerHTML = html; stage.append(d); return E[id] = d; };
+const put = (e, x, y, o = 1, delay = 0) => Object.assign(e.style, {left: x + "px", top: y + "px", opacity: o, transitionDelay: delay + "s"});
+const frame = (i, x, y, scale = 1, o = 1, delay = 0, ring = "transparent") => Object.assign(F[i].style, {transform: `translate(${x}px,${y}px) scale(${scale})`, opacity: o, transitionDelay: delay + "s", outlineColor: ring, zIndex: scale > 1 || o === 1 ? 2 : 1});
+const big = (e, value, label) => e.innerHTML = `<b>${value}</b><span>${label}</span>`;
+const grid = i => [14 + (i % 9) * 104, 14 + Math.floor(i / 9) * 66];
+const secs = stageName => { const ms = run.facts.ms[stageName]; return ms == null ? "" : ms < 100 ? `${ms} ms on the phone` : `${(ms / 1000).toFixed(1)} s on the phone`; };
+
+function build() {
+  stage.replaceChildren(); E = {};
+  F = run.frames.map(f => { const i = document.createElement("img"); i.src = f.jpg; i.className = "f"; i.alt = `frame at ${f.t.toFixed(1)} s`; stage.append(i); return i; });
+  const w = add("wave"), top = Math.max(...run.wave);
+  w.innerHTML = run.wave.map(v => `<i style="height:${Math.max(2, v / top * 100)}%"></i>`).join("");
+  add("waveTag", "", "tag"); add("shade"); add("badge", "", "big"); add("took", "", "tag"); add("note", "", "card"); add("scan");
+  const squares = "<i></i>".repeat(512);
+  add("vec", squares); add("tvec", squares); add("bge1", "<i></i>".repeat(384), "squares"); add("bge2", "<i></i>".repeat(384), "squares"); add("vecTag", "", "tag"); add("tvecTag", "", "tag"); add("bge1Tag", "", "tag"); add("bge2Tag", "", "tag");
+  add("words", "", "card"); add("rows"); add("query", "", "card"); add("bar", `<div id="fill"></div><div id="cut"></div>`);
+  E.slots = Array.from({length: Math.ceil(F.length / 9)}, (_, s) => add("slot" + s, `3 s slot ${s + 1}`, "tag"));
+}
+
+// every scene starts from "everything hidden where it last was", then places what it needs
+function reset() {
+  clearInterval(flip); flip = null;
+  for (const e of Object.values(E)) if (e.style) { e.style.opacity = 0; e.style.transitionDelay = "0s"; }
+  for (const f of F) { f.style.opacity = 0; f.style.outlineColor = "transparent"; f.style.transitionDelay = "0s"; }
+  $("fill").style.width = "0";
+}
+const wave = (x, y, width, height, o = 1) => { put(E.wave, x, y, o); Object.assign(E.wave.style, {width: width + "px", height: height + "px"}); };
+const waveTag = (text, x, y) => { E.waveTag.textContent = text; put(E.waveTag, x, y); };
+const badge = (value, label, x = 380, y = 392, delay = .7) => { big(E.badge, value, label); put(E.badge, x, y, 1, delay); };
+const took = text => { E.took.textContent = text; put(E.took, 800, 455); };
+const note = (html, x, y, width, delay = .6) => { E.note.innerHTML = html; put(E.note, x, y, 1, delay); E.note.style.width = width + "px"; };
+const unique = () => run.frames.findIndex(f => !f.reason);
+const hero = (x = 40, y = 40, scale = 3.2) => frame(unique(), x, y, scale, 1, 0, "var(--hot)");
+const vectors = (id, x, y, delay, label) => { put(E[id], x, y, 1, delay); put(E[id + "Tag"], x, y - 22, 1, delay); E[id + "Tag"].textContent = label; };
+
+function makeScenes() {
+  const f = run.facts, kept = run.frames.map((x, i) => x.reason ? -1 : i).filter(i => i >= 0), one = unique(), t = run.frames[one].t.toFixed(1);
+  const speaks = f.words > 0;
+  const list = [
+    ["The video you add", `${run.title}, ${run.width}×${run.height}. The clip is a test pattern, not real footage.`, () => {
+      let i = 0; const show = () => { F.forEach(x => { x.style.transitionDelay = "0s"; x.style.transition = "none"; x.style.opacity = 0; }); frame(i, 288, 20, 4); i = (i + 1) % F.length; };
+      show(); flip = setInterval(show, 333);
+      wave(180, 270, 600, 90); waveTag("its sound", 180, 370);
+    }],
+    ["1. Split", `The app takes 3 pictures every second, ${f.frames} in all, and pulls the sound out into its own file.`, () => {
+      F.forEach((_, i) => frame(i, ...grid(i), 1, 1, i * .025));
+      wave(30, 300, 900, 70); waveTag(`${f.audio} s of sound`, 30, 376); took(secs("split"));
+    }],
+    ["2. Filter", `In each 3-second slot only the sharpest picture can stay. One that looks the same as the last kept one is dropped too.`, () => {
+      run.frames.forEach((x, i) => frame(i, ...grid(i), 1, x.reason ? (x.reason === "still" ? .5 : .14) : 1, x.reason ? .5 + i * .02 : 0, !x.reason ? "var(--hot)" : x.reason === "still" ? "var(--out)" : "transparent"));
+      badge(`${f.kept} of ${f.total}`, `pictures kept${f.still ? ` · ${f.still} dropped as "still" (orange)` : ""}`); took(secs("filter"));
+    }],
+    ["3. Remove repeats", `The ${f.kept} survivors are compared. They look alike, so ${f.kept - f.unique} are dropped.`, () => {
+      kept.forEach((i, n) => frame(i, 90 + n * 290, 60, 2.2, 1, 0, "var(--hot)"));
+      setTimeout(() => { if (at !== 3) return; kept.slice(1).forEach(i => frame(i, 90, 60, 2.2, 0)); frame(one, 374, 60, 2.2, 1, .4, "var(--hot)"); }, 2000);
+      badge(`${f.unique}`, "unique picture left", 410, 300, 2.4); took(secs("dedup"));
+    }],
+    ["4. Describe it", `A caption is written for the picture that is left, taken at ${t} s.`, () => {
+      hero(); note(`<b>Caption</b><br>${f.captions} caption written.<br><span class="tag">Its words were not recorded in this run.</span>`, 450, 70, 320);
+      took(secs("scene"));
+    }],
+    ["5. Look for small objects", `Only pictures flagged as likely to hold something small are searched closely.`, () => {
+      hero(); put(E.scan, 40, 40); setTimeout(() => at === 5 && put(E.scan, 247, 143), 700); setTimeout(() => at === 5 && put(E.scan, 140, 90), 1700);
+      badge(`${f.found}`, `small objects found in ${f.looked} picture`, 480, 90); took(secs("small_objects"));
+    }],
+    ["6. Turn the picture into numbers", `The picture becomes a list of 512 numbers. Search compares these, not the pixels.`, () => {
+      hero(); vectors("vec", 500, 60, .8, "512 numbers (squares are a drawing, values not recorded)"); badge(`${f.vectors}`, "picture vector saved", 580, 260, 1.3); took(secs("embed_images"));
+    }],
+    ["7. Find the speech", speaks ? `The sound is checked for talking.` : `The sound is checked for talking. This clip is only a tone.`, () => {
+      hero(40, 20, 1.6); wave(30, 170, 900, 100); put(E.shade, 30, 172, speaks ? .22 : 0, .8); E.shade.style.width = 900 * f.speechSeconds / run.audioSeconds + "px";
+      waveTag(speaks ? `shaded length = ${f.speechSeconds} s of speech out of ${f.audio} s (exact position not recorded)` : "no speech found", 30, 280);
+      badge(`${f.speech} speech · ${f.sound} sound`, "segments", 360, 340); took(secs("speech"));
+    }],
+    ["8. Write the speech down", speaks ? `A speech model on the phone turns the talking into text.` : `Nothing to write down, so this stage ends at once.`, () => {
+      hero(40, 20, 1.6); wave(30, 170, 900, 70, .5);
+      if (speaks) {
+        E.words.innerHTML = run.transcript.split(" ").map(w => `<span style="opacity:0">${w}</span>`).join("");
+        put(E.words, 130, 265); E.words.style.cssText += ";width:700px;font-size:19px";
+        [...E.words.children].forEach((w, i) => setTimeout(() => w.style.opacity = 1, 700 + i * 170));
+      }
+      badge(`${f.words} words`, `in ${f.chunks} chunk${f.chunks === 1 ? "" : "s"}`, 400, 365, speaks ? 3.4 : .6); took(secs("transcribe"));
+    }],
+    ["9. Turn the text into numbers", `The caption${speaks ? " and the transcript each" : ""} become a list of numbers too, so text can be searched by meaning.`, () => {
+      note("<b>Caption</b>", 70, 60, 200, 0); if (speaks) { E.words.textContent = "Transcript: " + run.transcript; put(E.words, 70, 190); E.words.style.cssText += ";width:300px;font-size:13px"; }
+      vectors("bge1", 500, 40, .6, "from the caption: 384 numbers (drawing)"); if (speaks) vectors("bge2", 500, 230, 1.1, "from the transcript: 384 numbers (drawing)");
+      badge(`${f.texts}`, `text vector${f.texts === 1 ? "" : "s"} saved`, 160, 340); took(secs("embed_texts"));
+    }],
+    ["10. Tie it together", `A check that every row points back to this video and to a moment in it.`, () => {
+      hero(330, 30, 3); wave(30, 330, 900, 50, .4);
+      put(E.shade, 30 + 900 * run.frames[one].t / run.audioSeconds, 307, .9); E.shade.style.width = "4px";
+      note(`picture, caption and vectors → <b>${t} s</b>${speaks ? "<br>transcript → its stretch of sound" : ""}`, 300, 215, 360);
+    }],
+    ["11. Where was it last seen?", `Objects found in the pictures are listed with the latest time each was seen.`, () => {
+      hero(330, 30, 3); badge(`${f.sightings}`, "sightings: nothing was detected in a test pattern", 300, 250); took(secs("latest"));
+    }],
+    ["12. Finish", `Pictures that were dropped are deleted. The video is marked ready to search.`, () => {
+      F.forEach((_, i) => i !== one && (Object.assign(F[i].style, {transform: `translate(${grid(i)[0]}px,470px) scale(.2)`, opacity: 0, transitionDelay: i * .02 + "s"})));
+      hero(330, 30, 3); badge("Ready", `${f.deleted} dropped picture files deleted`, 390, 260, 1);
+    }],
+  ];
+  // show the frames about to be deleted before they fall away
+  const last = list.length - 1, finish = list[last][2];
+  list[last][2] = () => { F.forEach((_, i) => frame(i, ...grid(i), 1, .5)); setTimeout(() => at === last && finish(), 1100); };
+  if (run.searches) for (const s of run.searches) list.push([`Search: “${s.query}”`,
+    `Your words become numbers and are compared with the picture's numbers. Best match: ${s.second} s, score ${s.score}.`, () => {
+      hero(660, 40, 2.4); E.query.innerHTML = `🔍 <b>${s.query}</b>`; put(E.query, 60, 70);
+      vectors("tvec", 60, 170, .5, "your words as numbers");
+      put(E.bar, 200, 340, 1, .8); $("cut").style.left = CUTOFF / .4 * 560 + "px"; setTimeout(() => $("fill").style.width = Number(s.score) / .4 * 560 + "px", 50);
+      note(`score <b>${s.score}</b> is below Ask's cut-off <b>${CUTOFF}</b> (black line), so the Ask screen would not call this found. Right: there is no ${s.query.replace(/^an? /, "")} here.`, 200, 375, 560, 1.8);
+      took(`${(s.ms / 1000).toFixed(1)} s on the phone`);
+    }]);
+  else list.push(["Search the speech", `A word from the talking can now find this video.`, () => {
+    hero(330, 20, 2.4); E.query.innerHTML = "🔍 <b>After</b>"; put(E.query, 400, 180);
+    E.words.textContent = run.transcript; put(E.words, 130, 250, 1, .6); E.words.style.cssText += ";width:700px;font-size:17px";
+    badge("1 hit", "keyword search in the phone test", 400, 350, 1.2);
+  }]);
+  return list;
+}
+
+function show(n) {
+  at = Math.max(0, Math.min(n, scenes.length - 1));
+  reset(); F.forEach(x => x.style.transition = "");
+  const [title, say, draw] = scenes[at];
+  $("title").textContent = title; $("say").textContent = say;
+  draw();
+  [...$("dots").children].forEach((d, i) => d.className = i === at ? "now" : i < at ? "done" : "");
+}
+function pause() { clearTimeout(timer); timer = null; $("play").textContent = "▶ Play"; }
+function tick() { timer = setTimeout(() => { if (at === scenes.length - 1) return pause(); show(at + 1); tick(); }, at === 8 && run.facts.words ? 8000 : 5000); }
+function play() { if (timer) return pause(); if (at === scenes.length - 1) show(0); $("play").textContent = "❚❚ Pause"; tick(); }
+function load(k, n = 0) {
+  pause(); key = k; run = RUNS[k]; at = n; build(); scenes = makeScenes();
+  $("dots").replaceChildren(...scenes.map((s, i) => Object.assign(document.createElement("button"), {title: s[0], ariaLabel: s[0], onclick: () => { pause(); show(i); }})));
+  stage.offsetWidth; show(n);
+}
+function size() { const r = $("room").getBoundingClientRect(); stage.style.transform = `translateX(-50%) scale(${Math.min(1.35, r.width / 980, r.height / 485)})`; }
+$("pick").innerHTML = Object.entries(RUNS).map(([k, r]) => `<option value="${k}">${r.title}</option>`).join("");
+$("pick").onchange = () => load($("pick").value);
+$("play").onclick = play; $("next").onclick = () => { pause(); show(at + 1); }; $("back").onclick = () => { pause(); show(at - 1); };
+addEventListener("keydown", e => { if (e.target.tagName === "SELECT") return; if (e.key === "ArrowRight") $("next").onclick(); else if (e.key === "ArrowLeft") $("back").onclick(); else if (e.key === " ") { e.preventDefault(); play(); } });
+addEventListener("resize", size);
+const [k0, n0] = location.hash.slice(1).split(":");
+$("pick").value = RUNS[k0] ? k0 : "clip10"; load($("pick").value, +n0 || 0); size();
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Real EykonVideo log lines, TECNO LC8 (Android 10, MT6765), 3 December 2026. Code: commit da80717 plus the uncommitted Android 10 trial changes.
+## run: test_clip.mp4 (10 s), VideoSearchTest#typedPhrasesOverARealClipWithTheRealModels
+12-03 14:26:48.247 I/EykonVideo( 2014): split real: 30 frames in 2163 ms (one pass; 366 ms to JPEG, 74 ms to write, the rest decoding), audio 10.0 s in 2785 ms
+12-03 14:26:48.887 I/EykonVideo( 2014): filter real: kept 3 of 30 (less sharp 26, still 1) in 610 ms
+12-03 14:26:53.511 I/EykonVideo( 2014): dedup real: kept 1 of 3 (hash dropped 2, embedding dropped 0) in 4603 ms; embedded 1 frames, 4523 ms each; memory java 10 MB, native 193 MB
+12-03 14:26:59.608 I/EykonVideo( 2014): scene real: 1 frames described by option A in 6078 ms, 6078 ms each
+12-03 14:26:59.675 I/EykonVideo( 2014): small_objects real: 1 frames looked at, 0 found, in 1 ms
+12-03 14:26:59.692 I/EykonVideo( 2014): embed_images real: 1 vectors stored (1 reused, 0 computed) in 3 ms
+12-03 14:27:01.319 I/EykonVideo( 2014): speech real: 0 speech + 1 sound segments, 0.0 s of speech in 10.0 s, 1625 ms
+12-03 14:27:01.330 I/EykonVideo( 2014): transcribe real: 0 words in 0 chunks from 0.0 s of speech in 1 ms (0.00 s of audio a second)
+12-03 14:27:03.838 I/EykonVideo( 2014): embed_texts real: 1 texts (1 captions, 0 transcript chunks) in 2500 ms
+12-03 14:27:03.876 I/EykonVideo( 2014): link real: every row points at its video and moment
+12-03 14:27:03.900 I/EykonVideo( 2014): latest real: 0 sightings (0 boxes too small) in 16 ms
+12-03 14:27:03.912 I/EykonVideo( 2014): finish real: ready; 29 dropped frame files deleted
+12-03 14:27:08.782 I/EykonVideo( 2014): search test_clip.mp4 "a laptop" (4856 ms): 0.7 s 0.157
+12-03 14:27:09.270 I/EykonVideo( 2014): search test_clip.mp4 "a red chair" (482 ms): 0.7 s 0.134
+## run: speech0.mp4 (test_clip video + a 6.7 s speech wav), VideoSpeechPhoneTest
+12-03 14:31:16.025 I/EykonVideo( 2849): split speech0: 20 frames in 1282 ms (one pass; 211 ms to JPEG, 44 ms to write, the rest decoding), audio 6.7 s in 691 ms
+12-03 14:31:16.448 I/EykonVideo( 2849): filter speech0: kept 3 of 20 (less sharp 17) in 399 ms
+12-03 14:31:20.951 I/EykonVideo( 2849): dedup speech0: kept 1 of 3 (hash dropped 2, embedding dropped 0) in 4482 ms; embedded 1 frames, 4403 ms each; memory java 18 MB, native 193 MB
+12-03 14:31:26.698 I/EykonVideo( 2849): scene speech0: 1 frames described by option A in 5726 ms, 5726 ms each
+12-03 14:31:26.764 I/EykonVideo( 2849): small_objects speech0: 1 frames looked at, 0 found, in 1 ms
+12-03 14:31:26.792 I/EykonVideo( 2849): embed_images speech0: 1 vectors stored (1 reused, 0 computed) in 13 ms
+12-03 14:31:27.809 I/EykonVideo( 2849): speech speech0: 1 speech + 0 sound segments, 6.3 s of speech in 6.7 s, 1015 ms
+12-03 14:31:44.209 I/EykonVideo( 2849): transcribe speech0: 18 words in 1 chunks from 6.3 s of speech in 16394 ms (0.38 s of audio a second)
+12-03 14:31:46.397 I/EykonVideo( 2849): embed_texts speech0: 2 texts (1 captions, 1 transcript chunks) in 2172 ms
+12-03 14:31:46.441 I/EykonVideo( 2849): link speech0: every row points at its video and moment
+12-03 14:31:46.477 I/EykonVideo( 2849): latest speech0: 0 sightings (0 boxes too small) in 31 ms
+12-03 14:31:46.492 I/EykonVideo( 2849): finish speech0: ready; 19 dropped frame files deleted
+12-03 14:31:46.532 I/EykonVideo( 2849): speech test speech0: 6.689s clip, job 32.5 s, 1 segments, 1 chunks, 1 searchable, keyword 'After' hits 1, peak 792 MB
+transcript speech0: After early nightfall, the yellow lamps would light up here and there the squalid quarter of the brothels.

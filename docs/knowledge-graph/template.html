@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eykon knowledge graph</title>
+<style>
+:root{--bg:#f7f8fa;--panel:#fff;--ink:#16202b;--muted:#5c6b7a;--line:#d8dee6;--node:#fff;--in:#1d6fd1;--out:#d9660f;--hot:#0b8a5a;--hotbg:#e3f6ee;--warn:#a15c00}
+@media (prefers-color-scheme:dark){:root{--bg:#10151b;--panel:#171e26;--ink:#e6edf4;--muted:#93a4b5;--line:#2c3845;--node:#1d2631;--in:#5aa2f0;--out:#f29a4e;--hot:#3fd39a;--hotbg:#143a2d;--warn:#e0a44a}}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;gap:14px;align-items:center;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+button,select,input{font:inherit;color:var(--ink);background:var(--node);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+button{cursor:pointer}button.on{border-color:var(--hot);background:var(--hotbg)}
+label{color:var(--muted);display:inline-flex;gap:4px;align-items:center}
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;min-width:0}
+svg{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+svg.drag{cursor:grabbing}
+aside{width:380px;overflow-x:hidden;overflow-wrap:anywhere;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:12px 14px}
+aside h2{font-size:15px;margin:0 0 4px;overflow-wrap:anywhere}
+aside h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 4px}
+.muted{color:var(--muted)}.warn{color:var(--warn)}
+a{color:var(--in)}
+.io{border-left:3px solid var(--in);padding:2px 0 2px 8px;margin:3px 0;cursor:pointer;overflow-wrap:anywhere}
+.io.out{border-color:var(--out)}
+.io b,.fn b{font-weight:600}
+.fn{padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+.fn.cur{background:var(--hotbg);outline:1px solid var(--hot)}
+code,pre{font:11.5px/1.4 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:4px 0}
+table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line);padding:2px 4px;vertical-align:top}
+.lane{fill:var(--muted);font-weight:600;font-size:13px}
+.node rect{fill:var(--node);stroke:var(--line);stroke-width:1.2}
+.node text{fill:var(--ink);font-size:12px;pointer-events:none}
+.node .sub{fill:var(--muted);font-size:10px}
+.node{cursor:pointer}
+.node.data rect{rx:17}.node.table rect{stroke-dasharray:none;stroke:#7a8ea5}.node.model rect,.node.asset rect{stroke-dasharray:4 3}
+.node.unwired{opacity:.55}
+.node{transition:opacity .35s}.node.dim{opacity:.22}
+.node.sel rect{stroke:var(--ink);stroke-width:2.2}
+.node.from rect{stroke:var(--in);stroke-width:2.2}.node.to rect{stroke:var(--out);stroke-width:2.2}
+.node.cur rect{stroke:var(--hot);stroke-width:3;fill:var(--hotbg)}
+.node.done rect{stroke:var(--hot)}
+.edge{fill:none;stroke:var(--muted);opacity:.08;stroke-width:1;transition:opacity .35s}
+.edge.code{stroke-dasharray:2 4}
+.edge.dim{opacity:.04}
+.edge.in{stroke:var(--in);opacity:.95;stroke-width:1.8}.edge.out{stroke:var(--out);opacity:.95;stroke-width:1.8}
+.elabel rect{fill:var(--panel);stroke-width:1}.elabel text{font-size:10.5px;fill:var(--ink)}
+.elabel.in rect{stroke:var(--in)}.elabel.out rect{stroke:var(--out)}
+#hint{position:absolute;left:10px;bottom:8px;color:var(--muted);font-size:11px;pointer-events:none}
+.tabs{display:flex;gap:4px}
+body.story .only-map,body.story #stage,body.story aside,body:not(.story) .only-story,body:not(.story) #story,body.quiet aside{display:none}
+#story{flex:1;display:flex;flex-direction:column;min-width:0}
+#rail{display:flex;flex-wrap:wrap;gap:4px;padding:10px 14px 4px;justify-content:center}
+#rail button{border-radius:999px;font-size:12px;padding:3px 10px;color:var(--muted);transition:background .4s,color .4s,border-color .4s}
+#rail button.done{border-color:var(--hot);color:var(--ink)}
+#rail button.now{background:var(--hot);border-color:var(--hot);color:var(--panel);font-weight:600}
+#scroll{flex:1;overflow:auto;padding:10px 14px}
+#scene{display:grid;grid-template-columns:minmax(150px,1fr) 44px minmax(260px,400px) 44px minmax(150px,1fr);gap:6px;max-width:1080px;margin:0 auto;align-items:center}
+.side{min-height:320px;display:flex;flex-direction:column;justify-content:center}
+.side h4{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--muted);text-align:center}
+.chip{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--in);border-radius:8px;padding:8px 10px;margin:5px 0}
+#sOut .chip{border-left-color:var(--out)}
+.chip b{display:block;font-weight:600}.chip span{color:var(--muted);font-size:12.5px}
+.chip em{display:block;font-style:normal;font-size:11px;color:var(--hot)}
+.empty{color:var(--muted);text-align:center;font-size:12px}
+.arrow{height:3px;background:repeating-linear-gradient(90deg,var(--in) 0 8px,transparent 8px 14px);background-size:14px 3px;animation:slide .9s linear infinite;border-radius:2px}
+.arrow.out{background-image:repeating-linear-gradient(90deg,var(--out) 0 8px,transparent 8px 14px)}
+.arrow.off{opacity:0}
+@keyframes slide{to{background-position-x:14px}}
+#sMain{background:var(--panel);border:2px solid var(--hot);border-radius:14px;padding:12px 18px;height:360px;display:flex;flex-direction:column;text-align:center}
+#sKicker{font-size:12px;color:var(--muted);min-height:18px}
+#sTitle{margin:2px 0;font-size:20px;line-height:1.25}
+#sFile{color:var(--muted);font-size:12.5px;margin-bottom:10px}
+#sBox{position:relative;text-align:left}
+#sFns{list-style:none;margin:0;padding:0;counter-reset:f;position:relative}
+#sFns li{height:32px;padding:0 10px;font:13px/32px ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);transition:color .4s}
+#sFns li::before{counter-increment:f;content:counter(f) "  "}
+#sFns li.cur{color:var(--ink);font-weight:700}#sFns li.ran{color:var(--ink)}
+#sGlow{position:absolute;left:0;right:0;top:0;height:32px;background:var(--hotbg);border-radius:8px;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+#sWhat{max-width:660px;margin:20px auto 0;text-align:center;font-size:16px;min-height:48px}
+#sResult{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;min-height:58px;margin-top:10px;align-items:center}
+.result{background:var(--hotbg);border-radius:10px;padding:6px 16px;text-align:center}.result b{display:block;font-size:19px}.result span{font-size:12px;color:var(--muted)}
+#sMore{max-width:660px;margin:12px auto 0}#sMore summary{cursor:pointer;color:var(--muted);text-align:center;font-size:12.5px}
+footer{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px;background:var(--panel);border-top:1px solid var(--line);flex-wrap:wrap}
+footer button{padding:7px 16px;font-size:14px}.primary{background:var(--hot);border-color:var(--hot);color:var(--panel);font-weight:600;min-width:108px}
+#where{min-width:92px;font-size:12px}
+.fade{transition:opacity .22s ease,transform .22s ease}
+.swap .fade{opacity:0;transform:translateY(5px)}
+aside details{margin-top:10px}aside summary{cursor:pointer;color:var(--muted);font-size:12px}
+@media (max-width:760px){#scene{grid-template-columns:1fr}.arrow{display:none}.side{min-height:0}#sMain{height:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header h1{font-size:15px;margin:0}
+@media (max-width:760px){main{flex-direction:column}aside{width:auto;height:45%;border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Eykon</h1>
+  <a href="animation.html">▶ Watch a video being processed</a>
+  <div class="tabs"><button id="vStory">Walkthrough</button><button id="vApp">Map: phone app</button><button id="vLab">Map: laptop code</button></div>
+  <span class="only-story"><select id="scenario" aria-label="What to walk through"></select> <select id="run" aria-label="Recorded run"></select></span>
+  <span class="only-map"><input id="find" list="names" placeholder="Find a file or function" size="26"><datalist id="names"></datalist>
+    <label><input type="checkbox" id="code"> code references</label> <button id="fit">Show all</button></span>
+</header>
+<main>
+  <div id="story">
+    <nav id="rail" aria-label="Progress"></nav>
+    <div id="scroll">
+      <div id="scene">
+        <section class="side"><h4>Comes in</h4><div id="sIn" class="fade"></div></section>
+        <div class="arrow in"></div>
+        <section id="sMain"><div id="sKicker" class="fade"></div><h2 id="sTitle" class="fade"></h2><div id="sFile" class="fade"></div>
+          <div id="sBox" class="fade"><div id="sGlow"></div><ol id="sFns"></ol></div></section>
+        <div class="arrow out"></div>
+        <section class="side"><h4>Goes out</h4><div id="sOut" class="fade"></div></section>
+      </div>
+      <p id="sWhat" class="fade"></p>
+      <div id="sResult" class="fade" aria-live="polite"></div>
+      <details id="sMore"><summary>Details: code line, log, everything so far</summary><div id="sDetail"></div></details>
+    </div>
+    <footer>
+      <button id="restart" title="Back to the start">⏮</button>
+      <button id="back" title="Previous (←)">◀ Back</button>
+      <button id="play" class="primary">▶ Play</button>
+      <button id="next" title="Next (→)">Next ▶</button>
+      <select id="speed" aria-label="Speed"><option value="3000">slow</option><option value="1900" selected>normal</option><option value="1000">fast</option></select>
+      <span id="where" class="muted"></span>
+    </footer>
+  </div>
+  <div id="stage"><svg id="svg"><g id="world"><g id="edges"></g><g id="nodes"></g><g id="labels"></g></g></svg>
+  <div id="hint">Click a box to see what goes into it and out of it. Drag to move, scroll to zoom.</div></div>
+  <aside id="side"></aside>
+</main>
+<script>
+const G = /*GRAPH*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const W = 196, H = 36, GAPX = 84, GAPY = 14;
+let view = "app", nodes, edges, byId, pos = {}, selected = null, sim = null, timer = null, cam = {x: 0, y: 0, k: 1};
+
+function load(v) {
+  view = v;
+  tab(v);
+  nodes = v === "app" ? G.nodes : G.lab.nodes;
+  edges = v === "app" ? G.edges : G.lab.edges;
+  byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const lanes = v === "app" ? G.lanes : [...new Set(nodes.map(n => n.lane))].sort().map(l => [l, l]);
+  pos = {};
+  const world = {nodes: $("nodes"), edges: $("edges")};
+  world.nodes.replaceChildren(); world.edges.replaceChildren();
+  let x = 0;
+  for (const [key, title] of lanes) {
+    const list = nodes.filter(n => n.lane === key);
+    if (v === "app" && key === "stages") {
+      const order = ["VideoSplit","VideoFilter","VideoDedup","VideoScene","VideoSmallObjects","VideoEmbedImages","VideoSpeech","VideoEmbedTexts","VideoLink","VideoLatest"];
+      list.sort((a, b) => order.indexOf(a.id.split("/").pop()) - order.indexOf(b.id.split("/").pop()));
+    }
+    const columns = v === "lab" ? Math.max(1, Math.ceil(list.length / 22)) : (list.length > 16 ? 2 : 1);
+    const per = Math.ceil(list.length / columns);
+    world.nodes.append(el("text", {x, y: -18, class: "lane"}, title));
+    list.forEach((n, i) => { pos[n.id] = {x: x + Math.floor(i / per) * (W + 14), y: (i % per) * (H + GAPY)}; });
+    x += columns * (W + 14) - 14 + GAPX;
+  }
+  for (const n of nodes) {
+    const p = pos[n.id], data = !["source", "lab"].includes(n.type);
+    const g = el("g", {class: `node ${data ? "data " + n.type : ""} ${n.lane === "unwired" ? "unwired" : ""}`, transform: `translate(${p.x},${p.y})`, tabindex: 0});
+    g.dataset.id = n.id;
+    g.append(el("rect", {width: W, height: H, rx: data ? 17 : 6}));
+    const name = n.name.replace(/\.(kt|py)$/, "");
+    g.append(el("text", {x: 10, y: 16}, name.length > 30 ? name.slice(0, 29) + "…" : name));
+    const sub = n.type === "source" || n.type === "lab" ? `${n.functions.length} functions · ${n.lines} lines${n.stale ? " · changed!" : ""}` : {table: "database table", file: "file on the phone", model: "model file", asset: "inside the app"}[n.type];
+    g.append(el("text", {x: 10, y: 29, class: "sub"}, sub));
+    g.append(el("title", {}, n.purpose || n.name));
+    g.onclick = ev => { ev.stopPropagation(); select(n.id); };
+    g.onkeydown = ev => { if (ev.key === "Enter") select(n.id); };
+    world.nodes.append(g);
+  }
+  for (const e of edges) {
+    e.dom = el("path", {d: route(e.from, e.to), class: `edge ${e.kind}`});
+    world.edges.append(e.dom);
+  }
+  $("names").replaceChildren(...[...new Set(nodes.flatMap(n => [n.name, ...n.functions.map(f => `${f.name}()  ${n.name}`)]))].map(t => Object.assign(document.createElement("option"), {value: t})));
+  selected = null;
+  paint(); home();
+}
+
+function route(a, b) {
+  const p = pos[a], q = pos[b];
+  if (!p || !q) return "";
+  const y1 = p.y + H / 2, y2 = q.y + H / 2;
+  if (Math.abs(p.x - q.x) < 20) { const x = p.x + W, bend = 28 + Math.min(70, Math.abs(y2 - y1) / 8); return `M${x},${y1} C${x + bend},${y1} ${x + bend},${y2} ${x},${y2}`; }
+  const right = q.x > p.x, x1 = right ? p.x + W : p.x, x2 = right ? q.x : q.x + W, dx = (x2 - x1) / 2;
+  return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`;
+}
+
+const nodeDom = id => $("nodes").querySelector(`[data-id="${CSS.escape(id)}"]`);
+
+function label(layer, text, x, y, kind) {
+  const short = text.length > 46 ? text.slice(0, 45) + "…" : text;
+  const g = el("g", {class: "elabel " + kind});
+  const t = el("text", {x, y, "text-anchor": "middle"}, short);
+  g.append(t, el("title", {}, text)); layer.append(g);
+  const b = t.getBBox();
+  g.insertBefore(el("rect", {x: b.x - 4, y: b.y - 2, width: b.width + 8, height: b.height + 4, rx: 4}), t);
+}
+
+// labels sit near the far end of each edge, so several edges of one box do not pile up on it
+function edgeLabels(list, focus) {
+  const taken = [];
+  for (const [from, to, what, kind] of list) {
+    const path = el("path", {d: route(from, to)});
+    $("edges").append(path);
+    const len = path.getTotalLength(), pt = path.getPointAtLength(len * (from === focus ? .72 : .28));
+    path.remove();
+    let y = pt.y - 4;
+    while (taken.some(([x, v]) => Math.abs(x - pt.x) < 190 && Math.abs(v - y) < 17)) y += 17;
+    taken.push([pt.x, y]);
+    label($("labels"), what, pt.x, y, kind);
+  }
+}
+
+function paint() {
+  $("labels").replaceChildren();
+  document.body.classList.toggle("quiet", !selected);
+  const showCode = $("code").checked || view === "lab";
+  document.querySelectorAll(".node").forEach(g => g.classList.remove("dim", "sel", "from", "to", "cur", "done"));
+  for (const e of edges) { e.dom.setAttribute("class", `edge ${e.kind}`); e.dom.style.display = e.kind === "code" && !showCode ? "none" : ""; }
+  if (!selected) return;
+  const near = new Map([[selected, "sel"]]), list = [];
+  for (const e of edges) {
+    if (e.kind === "code" && !showCode) { continue; }
+    const into = e.to === selected, out = e.from === selected;
+    if (!into && !out) { e.dom.classList.add("dim"); continue; }
+    e.dom.classList.add(into ? "in" : "out");
+    const other = into ? e.from : e.to;
+    if (!near.has(other)) near.set(other, into ? "from" : "to");
+    if (e.kind !== "code" || view === "lab") list.push([e.from, e.to, e.what, into ? "in" : "out"]);
+    $("edges").append(e.dom);
+  }
+  document.querySelectorAll(".node").forEach(g => g.classList.add(near.get(g.dataset.id) || "dim"));
+  if (list.length <= 24) edgeLabels(list, selected);
+  side();
+}
+
+function select(id) {
+  selected = id; paint();
+}
+
+const link = (path, line) => `<a href="../../${esc(path)}" target="_blank">${esc(path.replace("android/app/src/main/java/com/eykon/memory/", "app: ").replace("android/app/src/", ""))}</a>${line ? `:${line}` : ""}`;
+
+function fnRow(n, f, cur, mark) {
+  const t = (n.tables || []).filter(a => a.fn === f.name).map(a => `${a.kind}s ${a.table}`).join(", ");
+  return `<div class="fn ${cur ? "cur" : ""}">${mark || ""}<b>${esc(f.name)}()</b> <span class="muted">line ${f.line}</span>${f.doc ? `<div class="muted">${esc(f.doc)}</div>` : ""}${t ? `<div class="muted">SQL: ${esc(t)}</div>` : ""}</div>`;
+}
+
+function side() {
+  const n = byId[selected];
+  const io = (list, dir) => list.length ? list.map(e => { const other = byId[dir === "in" ? e.from : e.to]; return `<div class="io ${dir === "out" ? "out" : ""}" data-go="${esc(other.id)}"><b>${esc(other.name)}</b> · ${esc(e.what)}</div>`; }).join("") : `<div class="muted">none recorded</div>`;
+  const real = edges.filter(e => e.kind !== "code" || view === "lab"), code = view === "app" ? edges.filter(e => e.kind === "code") : [];
+  let h = `<h2>${esc(n.name)}</h2>${n.path ? `<div class="muted">${link(n.path)}</div>` : ""}<p>${esc(n.purpose) || '<span class="muted">no description in the file</span>'}</p>`;
+  if (view === "lab") h += `<div class="muted">Description taken from the file's own docstring.</div>`;
+  if (n.reached === false) h += `<p class="warn">Not reached from the app's entry points: it is in the source but the running app does not use it.</p>`;
+  if (n.note) h += `<p class="warn">${esc(n.note)}</p>`;
+  if (n.stale) h += `<p class="warn">This file changed after its description was last checked.</p>`;
+  h += `<h3>Inputs (into this ${n.type === "source" || n.type === "lab" ? "file" : "node"})</h3>${io(real.filter(e => e.to === n.id), "in")}`;
+  h += `<h3>Outputs (out of it)</h3>${io(real.filter(e => e.from === n.id), "out")}`;
+  const uses = code.filter(e => e.from === n.id), usedBy = code.filter(e => e.to === n.id);
+  if (uses.length) h += `<details><summary>Code it calls (${uses.length})</summary>${io(uses, "out")}</details>`;
+  if (usedBy.length) h += `<details><summary>Code that calls it (${usedBy.length})</summary>${io(usedBy, "in")}</details>`;
+  if (n.functions.length) h += `<details><summary>Functions (${n.functions.length})</summary>${n.functions.map(f => fnRow(n, f)).join("")}</details>`;
+  const loose = (n.tables || []).filter(a => !a.fn);
+  if (loose.length) h += `<h3>SQL outside any function</h3><div class="muted">${esc(loose.map(a => `${a.kind}s ${a.table}`).join(", "))}</div>`;
+  if (n.paths?.length) h += `<details><summary>Files it names (${n.paths.length})</summary>${n.paths.map(p => `<div><code>${esc(p)}</code></div>`).join("")}</details>`;
+  if (n.tests?.length) h += `<details><summary>Tests that mention it (${n.tests.length})</summary>${n.tests.map(p => `<div>${link(p)}</div>`).join("")}</details>`;
+  $("side").innerHTML = h; $("side").scrollTop = 0;
+}
+
+// ── walkthrough: a fixed layout; only the contents change ──────────────────
+const frames = sc => sc.steps.flatMap((s, i) => s.fns.map((fn, j) => ({step: s, i, fn, j})));
+const appNode = id => G.nodes.find(n => n.id === id);
+const shortName = n => n.name.replace(/\.kt$/, "");
+const chapterOf = s => s.chapter || s.title;
+const sentence = text => (text.match(/^.+?[.!?](?=\s|$)/) || [text])[0];
+let swapping = null;
+
+function tab(v) {
+  document.body.classList.toggle("story", v === "story");
+  for (const [id, name] of [["vStory", "story"], ["vApp", "app"], ["vLab", "lab"]]) $(id).classList.toggle("on", v === name);
+}
+
+function start(at = 0) {
+  const sc = G.scenarios.find(s => s.id === $("scenario").value);
+  sim = {sc, list: frames(sc), at: Math.max(0, Math.min(at, frames(sc).length - 1)), shown: -1};
+  const names = [...new Set(sc.steps.map(chapterOf))];
+  $("rail").replaceChildren(...names.map(name => {
+    const b = Object.assign(document.createElement("button"), {textContent: name});
+    b.onclick = () => { pause(); sim.at = sim.list.findIndex(f => chapterOf(f.step) === name); render(); };
+    return b;
+  }));
+  tab("story"); render();
+}
+
+function move(d) {
+  if (!sim) return start();
+  sim.at = Math.max(0, Math.min(sim.list.length - 1, sim.at + d));
+  if (sim.at === sim.list.length - 1) pause();
+  render();
+}
+
+function pause() { clearTimeout(timer); timer = null; $("play").textContent = "▶ Play"; }
+function tick() {
+  const f = sim.list[sim.at], ahead = sim.list[sim.at + 1];
+  // a new step gets extra time to be read before it moves on
+  const wait = +$("speed").value * (f.j === 0 ? 1.8 : 1) * (ahead && ahead.i !== f.i ? 1.3 : 1);
+  timer = setTimeout(() => { move(1); if (timer) tick(); }, wait);
+}
+function play() {
+  if (timer) return pause();
+  if (sim.at === sim.list.length - 1) { sim.at = 0; render(); }
+  $("play").textContent = "❚❚ Pause"; tick();
+}
+
+// the highlight slides inside the same step; only a new step fades the contents
+function render() {
+  const f = sim.list[sim.at];
+  clearTimeout(swapping);
+  progress(f);
+  if (sim.shown === f.i) return light(f);
+  if (sim.shown < 0) { fill(f); return light(f); }
+  $("story").classList.add("swap");
+  swapping = setTimeout(() => { fill(f); light(f); $("story").classList.remove("swap"); }, 220);
+}
+
+function progress(f) {
+  const names = [...new Set(sim.sc.steps.map(chapterOf))], now = names.indexOf(chapterOf(f.step));
+  [...$("rail").children].forEach((b, i) => b.className = i === now ? "now" : i < now ? "done" : "");
+  $("where").textContent = `step ${f.i + 1} of ${sim.sc.steps.length}`;
+}
+
+function light(f) {
+  [...$("sFns").children].forEach((li, j) => li.className = j === f.j ? "cur" : j < f.j ? "ran" : "");
+  $("sGlow").style.transform = `translateY(${f.j * 32}px)`;
+  if ($("sMore").open) detail(f);
+}
+
+function fill(f) {
+  const {sc} = sim, s = f.step, n = appNode(s.node), run = $("run").value, before = sc.steps[f.i - 1], after = sc.steps[f.i + 1];
+  sim.shown = f.i;
+  const chips = list => list.length ? list.map(([id, what]) => `<div class="chip"><b>${esc(shortName(appNode(id)))}</b><span>${esc(what)}</span>${before && before.node === id && id !== s.node ? "<em>from the step before</em>" : ""}</div>`).join("") : `<div class="empty">nothing</div>`;
+  $("sIn").innerHTML = chips(s.take); $("sOut").innerHTML = chips(s.give);
+  document.querySelector(".arrow.in").classList.toggle("off", !s.take.length);
+  document.querySelector(".arrow.out").classList.toggle("off", !s.give.length);
+  $("sKicker").textContent = !before ? "Start here" : before.node === s.node ? "Same file, next job" : `After: ${before.title}`;
+  $("sTitle").textContent = s.title;
+  $("sFile").textContent = n.name;
+  $("sFns").innerHTML = s.fns.map(name => `<li>${esc(name.replace(/^Java_com_eykon_memory_video_VectorNative_/, ""))}()</li>`).join("");
+  $("sWhat").textContent = s.what ? sentence(s.what) : "";
+  const news = Object.entries(s.state).map(([k, v]) => [k, typeof v === "string" ? v : v[run]]).filter(x => x[1] != null);
+  $("sResult").innerHTML = news.length && sc.runs.length ? news.map(([k, v]) => `<div class="result"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("")
+    : `<span class="empty">${after ? `Next: ${esc(after.title)}` : "End of the walkthrough"}</span>`;
+}
+
+function detail(f) {
+  const {sc} = sim, s = f.step, n = appNode(s.node), run = $("run").value, fn = n.functions.filter(x => x.name === f.fn).pop();
+  let h = `<p>${esc(s.what)}</p><h3>Function running now</h3>${fnRow(n, fn, true)}<div class="muted">${link(n.path, fn.line)}</div>`;
+  if (sc.runs.length) {
+    h += `<h3>Log line from the run</h3>${s.log[run] ? `<pre>${esc(s.log[run])}</pre>` : `<div class="muted">none for this step</div>`}`;
+    const state = {};
+    sc.steps.slice(0, f.i + 1).forEach(x => Object.entries(x.state).forEach(([k, v]) => { const val = typeof v === "string" ? v : v[run]; if (val != null) state[k] = val; }));
+    h += `<h3>Everything so far</h3><table>${Object.entries(state).map(([k, v]) => `<tr><td>${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join("")}</table><p class="muted">${esc(G.runs[run])}. <a href="${esc(G.log_file)}" target="_blank">log file</a></p>`;
+  } else h += `<p class="muted">This walk follows the code. No run of it was recorded.</p>`;
+  h += `<p><button id="toMap">Show this file on the map</button></p><p class="muted">Built from commit ${esc(G.commit)}. If this and the source disagree, the source is right.</p>`;
+  $("sDetail").innerHTML = h;
+  $("toMap").onclick = () => { pause(); load("app"); select(s.node); focus(around(s.node)); };
+}
+
+// ── camera ─────────────────────────────────────────────────────────────────
+function apply() { $("world").setAttribute("transform", `translate(${cam.x},${cam.y}) scale(${cam.k})`); }
+let gliding = 0, still = false;
+function glide(to) {
+  const from = {...cam}, t0 = performance.now(), id = ++gliding;
+  if (still || matchMedia("(prefers-reduced-motion: reduce)").matches) { cam = to; return apply(); }
+  const step = t => { if (id !== gliding) return; const p = Math.max(0, Math.min(1, (t - t0) / 550)), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; cam = {x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, k: from.k + (to.k - from.k) * e}; apply(); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function frame(x1, y1, x2, y2, max) {
+  const r = $("svg").getBoundingClientRect(), k = Math.min(max, (r.width - 30) / (x2 - x1), (r.height - 30) / (y2 - y1));
+  glide({k, x: (r.width - (x1 + x2) * k) / 2, y: (r.height - (y1 + y2) * k) / 2});
+}
+function bounds(ids, extra) {
+  const boxes = ids.filter(i => pos[i]).map(i => ({x: pos[i].x, y: pos[i].y, width: W, height: H}));
+  if (extra) boxes.push(extra);
+  return [Math.min(...boxes.map(b => b.x)), Math.min(...boxes.map(b => b.y)) - 30, Math.max(...boxes.map(b => b.x + b.width)), Math.max(...boxes.map(b => b.y + b.height))];
+}
+// opening view: the top left at a readable size (Fit all shows everything)
+function home() { gliding++; cam = {x: 24, y: 46, k: .72}; apply(); }
+function fit() { frame(...bounds(nodes.map(n => n.id)), 1.2); }
+function focus(ids) {
+  const [a, b, c, d] = bounds(ids), padx = Math.max(0, 900 - (c - a)) / 2, pady = Math.max(0, 460 - (d - b)) / 2;
+  frame(a - padx, b - pady, c + padx, d + pady, 1.1);
+}
+const around = id => [id, ...edges.filter(x => x.kind !== "code" && (x.from === id || x.to === id)).flatMap(x => [x.from, x.to])];
+
+let drag = null;
+$("svg").addEventListener("pointerdown", e => { gliding++; drag = {x: e.clientX, y: e.clientY, moved: false}; });
+window.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.moved && Math.hypot(dx, dy) < 4) return; drag.moved = true; $("svg").classList.add("drag"); cam.x += dx; cam.y += dy; drag.x = e.clientX; drag.y = e.clientY; apply(); });
+window.addEventListener("pointerup", () => { $("svg").classList.remove("drag"); setTimeout(() => drag = null, 0); });
+$("svg").addEventListener("click", e => { if (drag?.moved) return; if (!e.target.closest(".node")) { selected = null; paint(); } });
+$("svg").addEventListener("wheel", e => { e.preventDefault(); gliding++; const r = $("svg").getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, k = Math.max(.12, Math.min(3, cam.k * Math.exp(-e.deltaY * .0012))); cam.x = mx - (mx - cam.x) * k / cam.k; cam.y = my - (my - cam.y) * k / cam.k; cam.k = k; apply(); }, {passive: false});
+
+$("side").addEventListener("click", e => { const t = e.target.closest("[data-go]"); if (t) { select(t.dataset.go); focus(around(t.dataset.go)); } });
+$("find").addEventListener("change", e => {
+  const v = e.target.value.trim(), m = v.match(/^(\w+)\(\)\s+(\S+)$/);
+  const q = (m ? m[2] : v).toLowerCase();
+  const n = nodes.find(x => x.name.toLowerCase() === q) || nodes.find(x => x.name.toLowerCase().includes(q)) || nodes.find(x => x.functions.some(f => f.name.toLowerCase() === q.replace("()", "")));
+  if (!n) return;
+  select(n.id); focus(around(n.id));
+});
+$("vStory").onclick = () => { tab("story"); if (!sim) start(); };
+$("vApp").onclick = () => { pause(); load("app"); };
+$("vLab").onclick = () => { pause(); load("lab"); };
+$("code").onchange = () => paint();
+$("fit").onclick = fit;
+$("play").onclick = play;
+$("next").onclick = () => { pause(); move(1); };
+$("back").onclick = () => { pause(); move(-1); };
+$("restart").onclick = () => { pause(); start(); };
+$("speed").onchange = () => { if (timer) { pause(); play(); } };
+$("sMore").ontoggle = () => { if ($("sMore").open) detail(sim.list[sim.at]); };
+function runs() { const sc = G.scenarios.find(s => s.id === $("scenario").value); $("run").innerHTML = sc.runs.map((r, i) => `<option value="${r}" title="${esc(G.runs[r])}">${r === "clip10" ? "Run: 10 s clip" : r === "speech" ? "Run: clip with speech" : "Run " + (i + 1)}</option>`).join(""); $("run").style.display = sc.runs.length ? "" : "none"; }
+$("scenario").innerHTML = G.scenarios.map(s => `<option value="${s.id}">${esc(s.name.replace(/ \(.*\)$/, ""))}</option>`).join("");
+$("scenario").onchange = () => { pause(); runs(); start(); };
+$("run").onchange = () => { sim.shown = -1; render(); };
+window.addEventListener("keydown", e => {
+  if (/INPUT|SELECT/.test(e.target.tagName)) return;
+  if (document.body.classList.contains("story")) {
+    if (e.key === "ArrowRight") { pause(); move(1); } else if (e.key === "ArrowLeft") { pause(); move(-1); } else if (e.key === " ") { e.preventDefault(); play(); }
+  } else if (e.key === "Escape") { selected = null; paint(); home(); }
+});
+runs();
+// open at a given place: index.html#sim=video:12 or index.html#node=video/VideoSearch ; otherwise the walkthrough
+const hash = decodeURIComponent(location.hash.slice(1));
+if (hash.startsWith("node=")) { load("app"); select(hash.slice(5)); still = true; focus(around(hash.slice(5))); still = false; runs(); }
+else { const [id, k] = hash.startsWith("sim=") ? hash.slice(4).split(":") : ["video", 0]; $("scenario").value = id; runs(); start(+k || 0); }
+</script>
+</body>
+</html>
