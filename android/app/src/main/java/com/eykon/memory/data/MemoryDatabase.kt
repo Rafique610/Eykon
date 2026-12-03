@@ -96,16 +96,18 @@ abstract class MemoryDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * EYKO-183: no fallbackToDestructiveMigration. A version bump without a Migration must fail loudly on open,
+         * never drop the tables and lose every note. Every bump of [Database.version] ships a Migration (security.md).
+         */
+        internal fun build(context: Context, name: String = DATABASE_NAME): MemoryDatabase =
+            Room.databaseBuilder(context.applicationContext, MemoryDatabase::class.java, name)
+                .addCallback(roomCallback)
+                .build()
+
         fun getInstance(context: Context): MemoryDatabase {
             return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
-                    MemoryDatabase::class.java,
-                    DATABASE_NAME
-                )
-                    .fallbackToDestructiveMigration()
-                    .addCallback(roomCallback)
-                    .build()
+                val instance = build(context)
                 INSTANCE = instance
                 instance
             }
