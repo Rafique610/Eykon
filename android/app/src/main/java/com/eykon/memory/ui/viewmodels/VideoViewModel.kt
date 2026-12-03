@@ -96,7 +96,9 @@ class VideoViewModel(
     fun onDelete(videoId: String) {
         viewModelScope.launch {
             try {
+                val sourceUri = withContext(Dispatchers.IO) { repository.get(videoId)?.sourceUri }
                 if (withContext(Dispatchers.IO) { repository.delete(videoId) }) {
+                    capture.releaseReadPermission(sourceUri) // EYKO-66 review: the gallery grant is given back too
                     _uiState.update { state ->
                         state.copy(
                             videos = state.videos.filterNot { it.video.videoId == videoId },

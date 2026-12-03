@@ -181,6 +181,19 @@ class VideoCapture(
         }
     }
 
+    /**
+     * EYKO-66: give back the kept read grant of a deleted video's gallery file. Android caps how many grants an app
+     * may keep, so they must not pile up. Nothing to do for a copied video (no grant was kept).
+     */
+    fun releaseReadPermission(sourceUri: String?) {
+        if (sourceUri == null) return
+        try {
+            context.contentResolver.releasePersistableUriPermission(Uri.parse(sourceUri), Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        } catch (e: SecurityException) {
+            Log.w(TAG, "no kept read permission to give back for $sourceUri (${e.message})")
+        }
+    }
+
     /** Keeps the picker's read grant across restarts and reboots; false when the phone refuses (then the file is copied). */
     private fun keepReadPermission(uri: Uri): Boolean = try {
         context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
