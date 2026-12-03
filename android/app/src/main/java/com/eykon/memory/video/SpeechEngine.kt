@@ -191,7 +191,7 @@ object SpeechEngine {
             if (texts.isEmpty() || piece.startsWith("▁")) texts += java.io.ByteArrayOutputStream() to mutableListOf()
             texts.last().first.write(bytes); texts.last().second += p
         }
-        val words = texts.map { (b, ps) -> b.toString(Charsets.UTF_8).trim() to ps.average() }.filter { it.first.isNotEmpty() }
+        val words = texts.map { (b, ps) -> String(b.toByteArray(), Charsets.UTF_8).trim() to ps.average() }.filter { it.first.isNotEmpty() }
         if (words.isEmpty()) return emptyList()
         val step = (endS - startS) / words.size
         return words.mapIndexed { i, (t, p) -> Word(t, startS + i * step, startS + (i + 1) * step, p) }
