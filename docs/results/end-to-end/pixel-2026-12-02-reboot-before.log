@@ -1,0 +1,6 @@
+--------- beginning of main
+12-02 20:58:12.867 18501 18549 I EykonVideo: read f1660c474de54afab611aa9eaf5f4ea0: 186496612 bytes in place in 180 ms (no copy)
+12-02 20:58:28.266 18501 18549 I EykonVideo: split f1660c474de54afab611aa9eaf5f4ea0: 224 frames in 6648 ms (one pass; 976 ms to JPEG, 158 ms to write, the rest decoding), audio 74.5 s in 8620 ms
+12-02 20:58:29.228 18501 18549 I EykonVideo: filter f1660c474de54afab611aa9eaf5f4ea0: kept 25 of 224 (less sharp 199) in 950 ms
+12-02 20:58:34.962 18501 18549 I EykonVideo: dedup f1660c474de54afab611aa9eaf5f4ea0: kept 10 of 25 (hash dropped 14, embedding dropped 1) in 5728 ms; embedded 11 frames, 510 ms each; memory java 68 MB, native 739 MB
+12-02 20:58:45.720 18501 18549 I EykonVideo: scene f1660c474de54afab611aa9eaf5f4ea0: 10 frames described by option A in 10749 ms, 1074 ms each
