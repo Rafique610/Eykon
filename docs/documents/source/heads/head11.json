@@ -1,0 +1,126 @@
+{
+  "title": "Head 11 · Retrieval and answer",
+  "subtitle": "One question searches pictures, captions, transcripts and notes; the lists are fused; the answer is shown only with proof, or the app says it could not find it.",
+  "header": "Eykon · Head 11 · Retrieval and answer",
+  "date": "5 December 2026",
+  "meta": [
+    ["Status", "A minimum version is built and merged (30 Nov – 1 Dec): four search channels, RRF fusion, a measured \"not found\" cut-off, a template answer with proof, ranking by question words. Not built: date questions, BM25, re-ranking, the language-model answer, notes search parity with the laptop, newest-sighting answers."],
+    ["Covers", "The channels and how they are fused, the \"not found\" cut-off, the two ranking fixes found on the phone, what each Head 11 card got and what it did not."],
+    ["Cards", "Built inside EYKO-151 (Head 12): the minimum of EYKO-17, 20, 21, 23, 24 and EYKO-138. Fixes EYKO-177, 178. Open: EYKO-18, 21 (BM25), 24 (LLM answer), 148, 149, 150, 184, and EYKO-138's second signal."],
+    ["Commits", "b18bd13 (one Ask screen), 1503434 (EYKO-177, 178) on feature/video-memory."],
+    ["Main sources", "docs/results/2026-11-30-one-ask-screen.md, 2026-11-30-search-not-found.md, 2026-12-01-ask-fixes.md, 2026-11-26-decision-recheck.md § 9, docs/results/not-found/"]
+  ],
+  "sections": [
+    {"title": "Summary", "blocks": [
+      "A question now goes through one function, AskService.ask, and four search channels:",
+      {"table": {"cols": ["Channel", "How it searches", "May it answer alone?"], "widths": [2, 4.6, 2.4], "rows": [
+        ["notes", "Keywords (fts4) over typed and spoken notes", "Yes"],
+        ["frames", "MobileCLIP text-to-picture, only frames scoring ≥ 0.2407", "Yes"],
+        ["video_words", "Keywords over captions and transcripts", "Yes"],
+        ["video_meaning", "bge-small meaning match over the same texts", "No: ranks only (its cut-off is not measured)"]
+      ]}},
+      "The lists are fused with RRF (k = 60). Proofs are ordered first by how many different question words their texts contain, then by RRF. A frame and the words said in the same 15 s become one proof. If no deciding channel finds anything, the answer is \"I could not find that in your notes or videos.\"",
+      {"note": "**Verdict: works for the seven fixed questions on the Pixel (7 of 7 after two fixes, every answer under 0.3 s once models are loaded).** It is a minimum: seven questions judged by the agent, not 30 judged by a person, and several planned pieces are missing (see Gaps)."}
+    ]},
+    {"title": "Hard questions", "blocks": [
+      {"table": {"cols": ["#", "Question", "Status", "Short answer", "Source"], "widths": [0.4, 2.6, 1, 3.4, 2.2], "rows": [
+        ["Q1", "How accurate are the answers?", "**Partly**", "7 of 7 fixed questions right on the Pixel after EYKO-177/178 (4 of 7 before). Not a score: questions judged by the agent; no person-judged set of 30 per category.", "2026-12-01-ask-fixes.md"],
+        ["Q2", "How does it know to say \"not found\"?", "**Partly**", "Best frame score ≥ 0.2407, measured on 2,200 EPIC frames: keeps 90 % of present things, turns away 79 % (tuning) / 86 % (held out) of absent ones. About one call in six is wrong; a second signal is still owed.", "2026-11-30-search-not-found.md"],
+        ["Q3", "Why RRF and not a trained ranker?", "**Answered**", "No training data of our own. RRF needs no tuning; the one rule added (question words matched first) was written before coding and fixed the two wrong answers.", "2026-12-01-ask-fixes.md"],
+        ["Q4", "Does phone search equal the laptop's?", "**Partly**", "Videos: same channels and models. Notes: keyword only on the phone; the laptop's notes search (bge + RRF) reached Hit@5 93.3 %. Parity card not done.", "EYKO-148"],
+        ["Q5", "\"Where did I last leave my keys\": newest or best?", "**Open**", "Best match, not newest. The sightings table is written but not read by Ask (Zara's review, 3 Dec).", "EYKO-184"],
+        ["Q6", "Questions with dates (\"yesterday\", \"between 3 and 4 pm\")?", "**Open**", "Not read: \"yesterday\" is dropped as a question word.", "EYKO-18, 150"],
+        ["Q7", "Is the answer written by a language model?", "**Answered (no)**", "A template from the top proof, by choice (30 Nov). Gemma is on the phone but not in the answer path.", "2026-11-30-one-ask-screen.md"],
+        ["Q8", "How fast?", "**Answered**", "0.15–0.48 s a question on the Pixel; 1.1–3.3 s for the first question while models load.", "2026-11-30-one-ask-screen.md; ask-fixes"]
+      ]}}
+    ]},
+    {"title": "Approach", "blocks": [
+      {"bullets": [
+        "Question words (\"where\", \"my\", \"leave\", \"they\"…) are dropped; the rest are searched. Words match by a crude stem used as a prefix (\"losing\" → \"los\" finds \"lose\").",
+        "fts4 on the phone has no bm25, so keyword hits are ranked by how many different question words they contain (EYKO-21's BM25 is later).",
+        "Every proof shows its kind, date and time, the second in the video, the caption and the spoken quote; a video proof shows its frame and opens it full size. At most 5 proofs.",
+        "A channel that fails (a model file missing) is logged and left empty; the others still answer.",
+        "The Video tab's own search box was removed: there is one place to ask."
+      ]}
+    ]},
+    {"title": "Options considered", "blocks": [
+      {"table": {"cols": ["Option", "Result", "Kept?"], "widths": [3, 4.4, 1.6], "rows": [
+        ["\"Not found\" rule (a): best frame score", "79 % / 86 % of absent turned away, 10 % of present lost", "**Yes** (best of three)"],
+        ["Rule (b): best minus the phrase's mean", "21 % / 14 % absent turned away", "No"],
+        ["Rule (c): best minus \"a photo\" on that frame", "79 % / 93 %, but 20 % of present lost on held out", "No"],
+        ["One cut-off on COCO (Taha, 26 Nov)", "About one call in four wrong at the best cut-off", "Verdict: one score is not enough"],
+        ["Hybrid keywords + meaning on Ego4D captions", "Worse in every mix (hit@1 24.4 → 15–21 %)", "No for captions; used for transcripts"],
+        ["RRF alone (before EYKO-177)", "A \"remote\" frame beat the transcript holding all the words (Q3, Q4)", "Replaced by words-matched first"]
+      ]}}
+    ]},
+    {"title": "Tests and evidence", "blocks": [
+      {"h3": "E1 · The \"not found\" cut-off, EPIC-Kitchens frames (30 Nov)"},
+      {"image": "figures/head11-not-found.png", "caption": "Figure 1. Best-frame score of 20 present and 28 absent phrases. Right of the line the app answers. Five absent things still pass (each best frame is something that looks alike); three present things fall under it."},
+      {"table": {"cols": ["Rule", "Threshold", "Tuning: present lost / absent turned away", "Held out: present lost / absent turned away"], "widths": [2.6, 1.2, 2.8, 2.8], "rows": [
+        ["**(a) top score**", "**0.2407**", "10 % / **79 %** (11 of 14)", "10 % / **86 %** (12 of 14)"],
+        ["(b) top minus phrase mean", "0.0783", "10 % / 21 %", "10 % / 14 %"],
+        ["(c) top minus \"a photo\"", "0.0819", "10 % / 79 %", "20 % / 93 %"]
+      ]}},
+      "Phrases and split written before scoring (not-found/phrases.json). \"A sofa\" and \"a bed\" were removed from absent after their best frames showed a sofa-bed; before that correction rule (a) gave 73 % / 80 %. Source: docs/results/not-found/epic-not-found.json.",
+      {"h3": "E2 · Six questions on the Pixel's own library (30 Nov)"},
+      {"table": {"cols": ["Question", "Kind", "Top proof", "Time"], "widths": [2.4, 1.2, 4.4, 1], "rows": [
+        ["my glasses", "video", "12 Oct 21:04, at 2 s: glasses, cell phone and laptop", "3.3 s (models load)"],
+        ["where are my keys", "video + note", "14 Oct 14:46, at 46 s: pen, keys and desk; the note is 5th", "0.48 s"],
+        ["where is my laptop", "video", "12 Oct 21:04, at 1 s: laptop, desk and mouse", "0.43 s"],
+        ["did I wear a helmet", "video + speech", "13 Oct 11:25, at 3 s, with a spoken quote", "0.21 s"],
+        ["a dog dancing in the garden", "note", "the note naming the dog (first after the ranking fix)", "1.5 s"],
+        ["where is the giraffe", "absent", "\"I could not find that in your notes or videos.\"", "0.26 s"]
+      ]}},
+      "Source: docs/results/2026-11-30-one-ask-screen.md, ask/pixel-2026-11-30-*.png.",
+      {"h3": "E3 · Seven fixed questions, before and after EYKO-177/178 (1 Dec)"},
+      {"table": {"cols": ["#", "Question", "Before", "After"], "widths": [0.5, 3.2, 2.6, 3.2], "rows": [
+        ["Q1", "where are my keys", "✅ keys on the desk, 46 s", "✅ unchanged"],
+        ["Q2", "where are my glasses", "✅ 17 s, with quote", "✅ unchanged"],
+        ["Q3", "what is the selling price of the remote", "❌ a \"remote\" frame", "✅ meeting at 6 min 13 s, \"twenty five euro\""],
+        ["Q4", "what did they say about losing the remote", "❌ a \"remote\" frame", "✅ meeting at 9 min 11 s"],
+        ["Q5", "what was happening on the whiteboard", "❌ right words, wrong second, twice", "✅ 4 min 21 s, once"],
+        ["Q6", "where is my passport", "✅ not found", "✅ not found"],
+        ["Q7", "did I see a giraffe", "✅ not found", "✅ not found"],
+        ["", "**Total**", "**4 of 7**", "**7 of 7**"]
+      ]}},
+      "Answers were fixed before the run (docs/phone-kit/run-end-to-end.md). Source: docs/results/2026-12-01-ask-fixes.md, end-to-end/after-177-178/."
+    ]},
+    {"title": "Decisions", "blocks": [
+      {"table": {"cols": ["Decision", "Because", "Record"], "widths": [3, 4.4, 2.2], "rows": [
+        ["Template answer now, language model later", "An answer must never say more than its proof; time (owner, 30 Nov)", "EYKO-151"],
+        ["Cut-off 0.2407 on the best frame", "Best of three rules; an answer screen needs one", "EYKO-138 (light)"],
+        ["Meaning match never answers alone", "Its cut-off is not measured", "EYKO-151"],
+        ["Rank by question words matched, then RRF", "Fixed Q3 and Q4 without tuned weights", "EYKO-177"],
+        ["Quote at its first matched word", "Fixed Q5's wrong second and the doubled quote", "EYKO-178"]
+      ]}}
+    ]},
+    {"title": "Limits", "blocks": [
+      {"bullets": [
+        "**Seven questions judged by the agent**, answers fixed in advance; not a person-judged set (EYKO-157).",
+        "**The cut-off was tuned on kitchen frames and short phrases** (\"a mug\"); the app sends bare words (\"mug\"). It may behave differently in a home or street (Zara's review, point 6).",
+        "**Pixel only.** No A32 or Infinix timing of the Ask screen.",
+        "**One library** of 25 videos and 6 notes; duplicates from EYKO-152 show the same moment twice."
+      ]}
+    ]},
+    {"title": "Gaps and open items", "blocks": [
+      {"table": {"cols": ["Gap", "Card", "State on 5 Dec"], "widths": [5, 1.4, 3.2], "rows": [
+        ["Newest sighting for \"where is X\"", "EYKO-184", "Backlog (from Zara's review)"],
+        ["Date, latest-only and time-range questions", "EYKO-18, 150", "Not started"],
+        ["BM25 on the phone", "EYKO-21", "Not started (word count used instead)"],
+        ["Re-ranking with the cross-encoder", "EYKO-149", "Not started"],
+        ["Notes search parity (bge + RRF, laptop 93.3 %)", "EYKO-148", "Not started"],
+        ["Language-model answer", "EYKO-24", "Not started; template only"],
+        ["A second signal for \"not found\"", "EYKO-138", "Open"],
+        ["Board shows EYKO-17, 20, 23, 24, 177, 178 in Backlog", "EYKO-155", "Board not updated"]
+      ]}}
+    ]},
+    {"title": "References", "blocks": [
+      {"bullets": [
+        "android/app/src/main/java/com/eykon/memory/retrieval/AskService.kt, AskAnswer.kt: the phone code.",
+        "src/benchmarks/not_found.py (task not-found-epic): the cut-off run.",
+        "docs/phone-kit/run-end-to-end.md: the fixed questions and answers.",
+        "docs/documents/source/figures/heads9_13.py: draws Figure 1 from docs/results/not-found/."
+      ]}
+    ]}
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "title": "Head 9 · Audio and speech",
+  "subtitle": "The sound of a video becomes searchable text on the phone: find where people speak, write the words down, and keep them with their second in the video.",
+  "header": "Eykon · Head 9 · Audio and speech",
+  "date": "5 December 2026",
+  "meta": [
+    ["Status", "Built and merged (30 Nov – 3 Dec 2026): speech segments and transcripts run on the Pixel inside the video job. Not done: our own voices, the other two phones, and spoken questions with no network (in progress, EYKO-179)."],
+    ["Covers", "Choosing the speech detector and the speech-to-text model by measurement, running them on the phone without a second runtime, phone against laptop, word times, what happens when speech fails, limits."],
+    ["Cards", "EYKO-144 (choose the models), EYKO-7 (speech segments), EYKO-8 (transcripts), EYKO-145 (no made-up transcript), EYKO-178 (word times), EYKO-182 (speech failure no longer hides a video). Open: EYKO-143 (own clips), EYKO-179 (offline voice questions), EYKO-13 and 22 (sounds with CLAP, later)."],
+    ["Commits", "38cbe89 (choice), ac0a0af (phone), 1503434 (word times), 2e6f242 (Android 12), 5b9b350 (speech optional), all on feature/video-memory."],
+    ["Main sources", "docs/results/2026-11-27-speech-models-laptop.md, 2026-11-30-speech-on-phone.md, 2026-12-01-ask-fixes.md, docs/adr/0002-speech-engine.md, docs/results/speech/"]
+  ],
+  "sections": [
+    {"title": "Summary", "blocks": [
+      "Before this head a video's sound was cut out as a WAV file and nothing read it. Now two models run on the phone, in the same background job as the picture stages:",
+      {"bullets": [
+        "**Silero VAD** (0.6 MB) finds the stretches where someone speaks.",
+        "**Moonshine base** (287 MB, English) writes those stretches down as words.",
+        "The words are cut into chunks like the notes, given a time, embedded like the captions, and put in the keyword index. A question can then find a moment by what was said in it."
+      ]},
+      {"note": "**Verdict: works on one phone.** On two public test clips the phone wrote the same words as the laptop (identical on the quiet clip, 3 % different on the meeting), at about 4× real time. Our own voices were never recorded, so how well it hears the real user is not known."}
+    ]},
+    {"title": "Hard questions", "blocks": [
+      {"table": {"cols": ["#", "Question", "Status", "Short answer", "Source"], "widths": [0.4, 2.6, 1, 3.4, 2.2], "rows": [
+        ["Q1", "Why these two models and not Whisper?", "**Answered**", "Pass rule and choosing rule written before any run. All four candidates passed; Moonshine base had the lowest error in every condition (quiet 3.4 %, meeting 28.9 %) and invented no words on silence. Whisper invented up to 34 words a minute on silence.", "2026-11-27-speech-models-laptop.md; speech/choice.json"],
+        ["Q2", "Does the phone give the same text as the laptop?", "**Answered**", "Quiet clip: 0 % different. Meeting clip: 3.1 % different. Speech segments identical (8 of 8, 0.000 s apart) on both.", "2026-11-30-speech-on-phone.md; speech/phone/score.json"],
+        ["Q3", "Is it fast enough on a phone?", "**Partly**", "Pixel: 3.7–4.3× real time (9.5× on the 10-minute meeting in the end-to-end run). The A32 and Infinix were not run.", "2026-11-30-speech-on-phone.md; 2026-12-01-end-to-end-pixel.md"],
+        ["Q4", "How well does it hear the real user?", "**Open**", "Not measured. Public read speech and meetings only; no own recordings (owner's decision, 25 Nov).", "EYKO-143"],
+        ["Q5", "Does the answer point at the second the words were said?", "**Answered**", "Yes since EYKO-178: every word keeps its start second; a quote is shown at its first matched word (Q5 of the end-to-end run moved from 2:04 to 4:21, inside the right window).", "2026-12-01-ask-fixes.md"],
+        ["Q6", "What if speech fails on a phone (missing model, bad audio)?", "**Answered**", "Since EYKO-182 the video stays searchable by its frames and captions; speech is skipped and logged. Tested on the laptop (SpeechOptionalTest), not on a phone.", "EYKO-182 card; SpeechOptionalTest.kt"],
+        ["Q7", "Can a question be spoken with no network?", "**Partly**", "No in the 2 Dec build: the Ask tab used Google's recogniser, which failed in airplane mode. The app's own model now writes spoken questions (EYKO-179, committed 3b9198a, not merged, not yet run in airplane mode).", "2026-12-01-end-to-end-pixel.md; EYKO-179"],
+        ["Q8", "Other languages, or Urdu mixed with English?", "**Open**", "English only by decision (14 Nov). Mixed speech not tested.", "ADR 0002"]
+      ]}}
+    ]},
+    {"title": "Approach", "blocks": [
+      {"h3": "Laptop first (EYKO-144)"},
+      "The models were measured on the laptop with the phone's settings (CPU only, 4 threads), through sherpa-onnx, because the same model files run in its Android library. Rules fixed before any run:",
+      {"bullets": [
+        "A model may be chosen only if its error is at most 20 % on quiet speech, it is faster than real time, and it has a phone form on ONNX Runtime (the app's runtime).",
+        "Among those, the lowest error on the meeting (headset) set wins; a model twice as slow as the fastest must be 5 points better to win.",
+        "The speech detector is the one that finds more speech while marking at most 10 % of non-speech as speech."
+      ]},
+      {"table": {"cols": ["Set", "What it is", "Tuning (choose)", "Held out (report once)"], "widths": [2.2, 2.6, 2.4, 2.4], "rows": [
+        ["LibriSpeech test-clean", "Read books, one speaker, quiet", "200 utterances, first 20 speakers", "200 utterances, other 20 speakers"],
+        ["AMI, headset mix", "Meetings, several people, close microphones", "ES2004a, ES2004b (10 min each)", "IS1009a, TS3003a"],
+        ["AMI, far microphone", "Same meetings, room noise", "ES2004a, ES2004b", "IS1009a, TS3003a"],
+        ["AMI gaps ≥ 5 s", "Silence and room noise", "From the word times", "From the word times"]
+      ]}},
+      {"h3": "On the phone (EYKO-7, EYKO-8)"},
+      {"bullets": [
+        "Two new stages in the video job, \"speech\" and \"transcribe\", between the image vectors and the text vectors. Older videos were redone automatically (pipeline version 6, then 7).",
+        "**No sherpa-onnx in the app.** Its Android library brings a second copy of ONNX Runtime. The same model files run on the app's own ONNX Runtime 1.31.1, with sherpa's decoding rules copied over. Proven on the laptop first: 40 of 40 utterances gave identical text; Silero segments matched on 8 of 8 recordings within 0.13 s.",
+        "One Kotlin file (SpeechEngine.kt) knows the engine. Models load on first use and are freed after each video (about 0.8 GB while loaded).",
+        "Each chunk keeps every word's start second (EYKO-178), so a proof can point at the moment the words were said."
+      ]}
+    ]},
+    {"title": "Options considered", "blocks": [
+      {"table": {"cols": ["Option", "Result", "Why not chosen"], "widths": [2.4, 3.6, 3.6], "rows": [
+        ["Energy threshold (no model)", "Found 52.5 % of speech on headsets, about 5 % on a far microphone", "Half the speech at the same false-alarm level; almost nothing far away"],
+        ["Whisper tiny.en / base.en", "Quiet 5.4 / 4.2 %; meeting 36.3 / 33.5 %", "Higher error everywhere and invents words on silence (up to 34 a minute)"],
+        ["Moonshine tiny", "Quiet 4.0 %; meeting 34.7 %; fastest", "5.8 points worse on meetings. Kept as the fallback if base is too slow"],
+        ["faster-whisper small.en", "Not run (model file failed to load)", "Reference only: no Android build, so it could never be chosen"],
+        ["Google's on-phone recogniser for spoken questions", "Worked on Wi-Fi, failed in airplane mode (no en-PK offline pack)", "Not offline. Replaced by the app's own model (EYKO-179)"]
+      ]}}
+    ]},
+    {"title": "Decisions", "blocks": [
+      {"table": {"cols": ["Decision", "Because", "Record"], "widths": [3, 4.4, 2.2], "rows": [
+        ["Silero VAD for speech segments", "84 % of speech found at 8.6 % false alarms on headsets; the energy rule found 52.5 %", "ADR 0002"],
+        ["Moonshine base, English, int8", "Lowest error in every condition; no invented words on silence", "ADR 0002"],
+        ["Run it on the app's own ONNX Runtime", "No second runtime in the app; identical text proven on the laptop", "2026-11-30-speech-on-phone.md"],
+        ["English only", "Owner's decision, 14 Nov", "memory / card EYKO-8"],
+        ["Speech is optional in the job", "A speech failure must not hide a video's frames (Zara's review, 3 Dec)", "EYKO-182, 5b9b350"],
+        ["Spoken questions use the same model", "Google's recogniser needs the network for en-PK", "EYKO-179 (option B, 2 Dec)"]
+      ]}}
+    ]},
+    {"title": "Tests and evidence", "blocks": [
+      {"h3": "E1 · Speech detector, AMI tuning meetings (27–30 Nov)"},
+      {"image": "figures/head9-speech-detector.png", "caption": "Figure 1. Silero finds far more speech than a fixed loudness rule, at about the same false-alarm level on headsets. On the far microphone it marks more noise (18 % on ES2004b)."},
+      {"table": {"cols": ["Meeting / mic", "Silero found", "Silero false", "Energy found", "Energy false"], "widths": [2.6, 1.6, 1.6, 1.6, 1.6], "rows": [
+        ["ES2004a headset", "83.5 %", "7.8 %", "43.8 %", "6.9 %"],
+        ["ES2004b headset", "85.1 %", "9.4 %", "61.1 %", "12.8 %"],
+        ["**Headset mean (choosing set)**", "**84.3 %**", "**8.6 %**", "**52.5 %**", "**9.8 %**"],
+        ["ES2004a far", "60.1 %", "7.2 %", "5.0 %", "2.3 %"],
+        ["ES2004b far", "88.4 %", "17.8 %", "4.6 %", "3.7 %"]
+      ]}},
+      "Source: docs/results/speech/vad-tuning.json",
+      {"h3": "E2 · Speech-to-text models, tuning sets (30 Nov)"},
+      {"image": "figures/head9-speech-models.png", "caption": "Figure 2. Word error rate of the four phone candidates. All are far under the 20 % mark on quiet speech; meetings are much harder for every model, and Moonshine base is lowest in all three."},
+      {"table": {"cols": ["Model", "Size", "Quiet", "Meeting headset", "Meeting far", "Invented words / min on silence", "× real time", "Peak memory"], "widths": [2, 0.9, 0.9, 1.1, 1.1, 1.5, 1, 1.1], "rows": [
+        ["Whisper tiny.en", "103 MB", "5.4 %", "36.3 %", "57.0 %", "8.9 / 25.9", "3.9", "571 MB"],
+        ["Whisper base.en", "160 MB", "4.2 %", "33.5 %", "51.9 %", "20.5 / 6.4", "8.4", "885 MB"],
+        ["Moonshine tiny", "124 MB", "4.0 %", "34.7 %", "52.2 %", "0 / 0", "8.5", "614 MB"],
+        ["**Moonshine base**", "**287 MB**", "**3.4 %**", "**28.9 %**", "**47.8 %**", "**0 / 1.2**", "**7.4**", "**799 MB**"],
+        ["Moonshine base, held out (run once)", "", "3.7 %", "26.8 %", "47.7 %", "0", "16.3", "831 MB"]
+      ]}},
+      "Source: docs/results/speech/asr-tuning-*.json, asr-held-moonshine-base.json. Laptop speed is noisy (7.4× and 16.3× for the same model): it shows every model is far faster than real time, not a ranking.",
+      {"h3": "E3 · Phone against laptop, Pixel 9 Pro XL (30 Nov)"},
+      {"table": {"cols": ["Clip", "Speech / length", "Error, phone", "Error, laptop", "Phone vs laptop", "Segments phone / laptop", "Speed", "Whole job"], "widths": [2.2, 1.2, 1, 1, 1.1, 1.3, 0.9, 0.9], "rows": [
+        ["Quiet (LibriSpeech, held-out speakers)", "55.5 / 64.5 s", "7.95 %", "7.95 %", "**0 %**", "8 / 8 (0.000 s)", "3.7×", "19.9 s"],
+        ["Meeting (AMI IS1009a, first 3 min, held out)", "108.2 / 180 s", "23.2 %", "25.7 %", "**3.1 %**", "8 / 8 (0.000 s)", "4.3×", "42.5 s"]
+      ]}},
+      "Peak memory of the whole job 1,184 MB. A word from each transcript was found through the keyword index. The quiet clip's 7.95 % is above the 3.7 % per utterance because the utterances were joined and re-cut by Silero, as in a real video. Source: docs/results/speech/phone/score.json, result-*.json, pixel-2026-11-30-logcat.txt.",
+      {"h3": "E4 · Speech inside the end-to-end run (1–2 Dec)"},
+      {"bullets": [
+        "C1 (74.5 s, own narration): 6 speech segments, 14.3 s of speech, 38 words, transcribed in 3.6 s.",
+        "C3 (10-minute meeting): 39 segments, 443 s of speech, 1,098 words, 9.5× real time.",
+        "Spoken quotes answered three of the seven fixed questions after EYKO-177/178 (\"selling price is supposed to be twenty five euro\" at 6 min 13 s)."
+      ]},
+      "Source: docs/results/2026-12-01-end-to-end-pixel.md, end-to-end/pixel-2026-12-01-run.log."
+    ]},
+    {"title": "Limits", "blocks": [
+      {"bullets": [
+        "**No own voices.** Public English sets only; the user's voice, room and phone microphone are untested.",
+        "**One phone, four minutes of test audio** in E3; the A32 and Infinix were not run.",
+        "**Meetings are hard:** about one word in four is wrong on a headset and one in two on a far microphone. Keyword search on transcripts depends on the right word being heard.",
+        "**Word times are spread evenly** inside a segment (Moonshine gives none), so a quote's second can be a few seconds off.",
+        "**A transcript failure is silent on screen:** only the phone log says a video has no transcript (EYKO-182)."
+      ]}
+    ]},
+    {"title": "Gaps and open items", "blocks": [
+      {"table": {"cols": ["Gap", "Card", "State on 5 Dec"], "widths": [5, 1.4, 3.2], "rows": [
+        ["Own clips with hand-written transcripts (quiet, noisy, two people)", "EYKO-143", "Not started; no own recordings"],
+        ["Spoken questions and notes offline, with the app's own model", "EYKO-179", "Ask tab done and committed (3b9198a), notes mic and airplane-mode run left; not merged"],
+        ["Speed and memory on the A32 and Infinix", "EYKO-153, 154", "Not run"],
+        ["Sounds that are not speech (CLAP)", "EYKO-13, 22", "Later, optional"],
+        ["Board shows EYKO-8, 86 in Backlog though built", "EYKO-155", "Board not updated"]
+      ]}}
+    ]},
+    {"title": "References", "blocks": [
+      {"bullets": [
+        "docs/adr/0002-speech-engine.md: the decision record.",
+        "android/app/src/main/java/com/eykon/memory/video/SpeechEngine.kt, VideoSpeech.kt: the phone code.",
+        "src/benchmarks/speech_models.py, speech_plain_ort.py: laptop runs (task speech-models, task speech-parity).",
+        "docs/documents/source/figures/heads9_13.py: draws Figures 1 and 2 from docs/results/speech/."
+      ]}
+    ]}
+  ]
+}

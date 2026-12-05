@@ -1,0 +1,100 @@
+{
+  "title": "Head 13 · Final evaluation and defense",
+  "subtitle": "Score the finished pipeline honestly, prove it on three phones, compare it with a VLM, and package what a panel can check.",
+  "header": "Eykon · Head 13 · Final evaluation and defense",
+  "date": "5 December 2026",
+  "meta": [
+    ["Status", "Mostly not done. What exists: the Ego4D scores from Head 8 with their 95 % intervals (26 Nov), the Pixel end-to-end run (Head 12), a clean-clone reproduction of the early setup (6–7 Nov), VLM licence checks (14 Oct), and these documents. The cost-and-accuracy comparison with a VLM, the three-phone gate, the person-judged answers and the demo script are not done."],
+    ["Covers", "What the final evaluation was meant to prove, what is measured today and how sure it is, what is not, and what the final report must say is incomplete."],
+    ["Cards", "EYKO-33 (harness), 34 (gate), 35 (defense package), 87 (parity, in 34), 88 (licences), 156 (golden set), 157 (people judge answers), 158 (reproduce), 159 (demo), 160 (these documents)."],
+    ["Main sources", "docs/results/2026-11-26-decision-recheck.md § 10, 2026-10-20-ego4d-baseline.md, 2026-10-21-ego4d-improvements.md, 2026-11-06-clean-clone-reproduction.md, 2026-12-01-end-to-end-pixel.md, docs/report/2026-12-05-final-report-not-completed.md"]
+  ],
+  "sections": [
+    {"title": "Summary", "blocks": [
+      "Head 13 was planned as the proof stage: a question set written before any run, the cheap pipeline and a VLM scored on the same videos and questions for accuracy and cost, answers judged blind by people, and the final build run on the Pixel, the Infinix and the A32. With the team down to the owner from 25 Nov and a deadline of about 6 Dec, the owner chose a complete working pipeline first (Heads 9, 11, 12). The proof stage did not run.",
+      {"note": "**Verdict: open.** The app works end to end on one phone (Head 12). How accurate it is on our own footage, and whether it matches a VLM at lower cost, is **not measured**. The final report must say so (section \"For the final report\")."}
+    ]},
+    {"title": "Hard questions", "blocks": [
+      {"table": {"cols": ["#", "Question", "Status", "Short answer", "Source"], "widths": [0.4, 2.6, 1, 3.4, 2.2], "rows": [
+        ["Q1", "Is the cheap path as good as a VLM, and cheaper?", "**Open**", "Not measured. No VLM runs in the pipeline; the harness (EYKO-33) and the VLM variants (EYKO-26) did not start.", "EYKO-26, 33"],
+        ["Q2", "How accurate is search on outside data?", "**Partly**", "Ego4D set A: hit@1 24.4 % (95 % interval 16–35 %), last seen 46.2 % (32–61 %); set B (held out) last seen 34.3 %. Random is 3.4 %. Laptop copy of the phone pipeline; Pixel matched it on 4 clips.", "Head 8; decision-recheck § 10"],
+        ["Q3", "How accurate is it on your own footage?", "**Open**", "No own recordings or person labels (EYKO-50, 142, 143). Seven fixed questions on the Pixel: 7 of 7 after two fixes, judged by the agent.", "Head 12"],
+        ["Q4", "Did people judge the answers?", "**Open**", "No. Blind judging with agreement between judges not done.", "EYKO-157"],
+        ["Q5", "Does it run on all three phones?", "**Partly**", "Pixel end to end. The Infinix and A32 ran earlier heads (intake, vectors, background), not the final build with speech and Ask.", "EYKO-34, 153, 154"],
+        ["Q6", "Can someone else reproduce your results?", "**Partly**", "Zara reproduced the setup and the vector-storage numbers from a clean clone on her laptop (6–7 Nov): same order of methods. The final results were not reproduced.", "2026-11-06-clean-clone-reproduction.md; EYKO-158"],
+        ["Q7", "May you use these models?", "**Partly**", "For an academic project yes. MobileCLIP is research-only and YOLOE is AGPL: both must be re-decided before any release.", "EYKO-88; 2026-10-14-vlm-licence-and-format-check.md"],
+        ["Q8", "Are your Ego4D gains real or noise?", "**Answered**", "Pooled A + B, the window, any-object crop and action wording gains may be real (best-case p 0.0001–0.008, so not proven until per-question results exist); the ±6 s smoothing and the 0.85 setting are not shown by anything.", "decision-recheck § 10"]
+      ]}}
+    ]},
+    {"title": "What is measured today", "blocks": [
+      {"table": {"cols": ["Measure", "Value", "How sure", "Source"], "widths": [3, 1.6, 2.4, 2.6], "rows": [
+        ["Ego4D objects, hit@1 (set A, 78 questions)", "24.4 %", "95 % interval 16–35 %", "ego4d-baseline; recheck § 10"],
+        ["Ego4D last seen (set A, after any-object crops)", "46.2 %", "32–61 %", "ego4d-improvements"],
+        ["Ego4D last seen (set B, held out)", "34.3 %", "small set (35)", "ego4d-improvements"],
+        ["Ego4D actions F1 (set B, held out)", "16.7 %", "gain over 15.4 % is inside the noise", "ego4d-improvements"],
+        ["Speech word error, quiet / meeting (held out, laptop)", "3.7 % / 26.8 %", "public sets", "Head 9"],
+        ["Phone vs laptop transcript difference", "0 % / 3.1 %", "two clips, Pixel", "Head 9"],
+        ["\"Not found\" absent turned away (held out)", "86 %", "14 phrases; ~1 in 6 calls wrong overall", "Head 11"],
+        ["Fixed questions right on the Pixel", "7 of 7", "agent-judged, answers fixed beforehand", "Head 12"],
+        ["74.5 s clip ready (Pixel)", "59 s / 92 s", "one run / three runs, conditions differ", "Head 12"],
+        ["App storage per camera hour", "about 126 MB", "calculated from one clip; audio 115 MB of it", "2026-11-13-read-from-gallery.md"]
+      ]}}
+    ]},
+    {"title": "Planned approach (not done)", "blocks": [
+      {"steps": [
+        "**Freeze the code and the questions** (EYKO-33): 30 questions per category, written before any run, with their right answers.",
+        "**Golden test set** (EYKO-156): the same frames, audio and questions checked on the laptop and on every phone.",
+        "**Cheap path against the VLM** (EYKO-26, 33): accuracy, seconds, memory and battery per minute of video on the same set.",
+        "**People judge** (EYKO-157): blind, two judges, agreement reported.",
+        "**Gate** (EYKO-34): the final build on the Pixel and Infinix, one pass on the A32; worst case and P90.",
+        "**Defense package** (EYKO-35, 158, 159): citation check, a clean-clone reproduction of the final numbers, an offline demo with a backup phone and recording."
+      ], "ref": "head13plan"}
+    ]},
+    {"title": "For the final report: what is not complete", "blocks": [
+      "Say these plainly in the report's limitations and future work. Each line has its card so a reader can check it. The full list, with suggested wording, is docs/report/2026-12-05-final-report-not-completed.md.",
+      {"table": {"cols": ["Area", "Not complete", "Cards"], "widths": [2, 5.6, 2], "rows": [
+        ["Central claim", "Cheap models against a VLM: accuracy and cost not compared", "26, 33"],
+        ["Own data", "No own recordings with person labels; thresholds not tuned on own clips", "50, 142, 143, 77, 78, 79"],
+        ["Judging", "Answers judged by the agent on 7 questions, not by people on a 30-per-category set", "33, 157"],
+        ["Phones", "Final build only on the Pixel; Infinix and A32 not run end to end", "34, 153, 154"],
+        ["Actions", "Fixed phrase list; held-out F1 16.7 %; no VLM captions", "Head 10"],
+        ["Questions", "No dates or time ranges; best match not newest sighting; no re-ranking; template answer only", "18, 150, 184, 149, 24"],
+        ["Notes search", "Keyword only on the phone (laptop: meaning + keywords, Hit@5 93.3 %)", "148"],
+        ["Voice", "Spoken questions offline only in an unmerged branch; notes mic still uses Google", "179"],
+        ["\"Not found\"", "One score; about one call in six wrong; a second signal is owed", "138"],
+        ["Known defects", "Old videos can be added twice; a missing transcript is only logged", "152, 182"],
+        ["Release", "MobileCLIP research-only, YOLOE AGPL; models installed by adb, no setup for a user", "88"],
+        ["Reproduction", "Final numbers not reproduced on a second machine", "158"],
+        ["Later scope", "Sounds (CLAP), live capture, faces, named places, meetings", "13, 22, 161, 27, 28, 29"]
+      ]}}
+    ]},
+    {"title": "Limits", "blocks": [
+      {"bullets": [
+        "Every accuracy number above comes from public data or from seven questions; none is a score on the user's own life.",
+        "The Ego4D licence ran until 1 November 2026; no new Ego4D run may be made until it is checked (EYKO-139).",
+        "Several gains from Heads 5–8 are inside the noise on the held-out set (decision re-check § 10)."
+      ]}
+    ]},
+    {"title": "Gaps and open items", "blocks": [
+      {"table": {"cols": ["Gap", "Card", "State on 5 Dec"], "widths": [5, 1.4, 3.2], "rows": [
+        ["Question set and cost-and-accuracy harness", "EYKO-33", "Not started"],
+        ["Gate on three phones (with parity re-check)", "EYKO-34, 87", "Not started"],
+        ["Golden test set", "EYKO-156", "Not started"],
+        ["People judge the answers", "EYKO-157", "Not started"],
+        ["Reproduce final results", "EYKO-158", "Not started"],
+        ["Offline demo script, backup phone, backup recording", "EYKO-159", "Not started"],
+        ["Licences before release", "EYKO-88", "Ready, not done"],
+        ["Defense package and citation check", "EYKO-35", "Not started; Zara's review (EYKO-35 comments) is its first input"],
+        ["Hard-question tables in Heads 4–8; stale parts of Heads 2, 3, 7", "EYKO-160 steps 3–4", "Not done in this pass"]
+      ]}}
+    ]},
+    {"title": "References", "blocks": [
+      {"bullets": [
+        "docs/report/2026-12-05-final-report-not-completed.md: the full \"not complete\" list with wording for the report.",
+        "docs/results/2026-11-26-decision-recheck.md § 10 and score-intervals/: how sure each number is.",
+        "docs/plans/phase-8-final/: the original final-evaluation plan (background, not the active list).",
+        "Synverk board, project Eykon: the cards named above."
+      ]}
+    ]}
+  ]
+}
