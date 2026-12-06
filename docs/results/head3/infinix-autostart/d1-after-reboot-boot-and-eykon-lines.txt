@@ -1,0 +1,5 @@
+12-07 00:16:26.226 I/ActivityManager( 1495): User 0 state changed from BOOTING to RUNNING_LOCKED
+12-07 00:16:32.624 I/ActivityManager( 1495): User 0 state changed from RUNNING_LOCKED to RUNNING_UNLOCKING
+12-07 00:16:32.783 I/ActivityManager( 1495): User 0 state changed from RUNNING_UNLOCKING to RUNNING_UNLOCKED
+12-07 00:16:32.888 I/ActivityManager( 1495): Posting BOOT_COMPLETED user #0
+(no line mentions com.eykon.memory in the 10 minutes after boot: 0 matches)

@@ -1,0 +1,2 @@
+12-07 00:31:45.200 I/EykonVideo(16613): latest e4d805f5eabc472dafc580e57c0d612f: 65 sightings (16 boxes too small) in 35613 ms
+12-07 00:31:45.272 I/EykonVideo(16613): finish e4d805f5eabc472dafc580e57c0d612f: ready; 853 dropped frame files deleted

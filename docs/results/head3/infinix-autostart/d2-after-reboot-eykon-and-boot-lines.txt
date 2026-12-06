@@ -1,0 +1,27 @@
+12-07 00:38:22.409 I/ActivityManager( 1490): User 0 state changed from BOOTING to RUNNING_LOCKED
+12-07 00:38:27.075 I/ActivityManager( 1490): User 0 state changed from RUNNING_LOCKED to RUNNING_UNLOCKING
+12-07 00:38:27.268 I/ActivityManager( 1490): User 0 state changed from RUNNING_UNLOCKING to RUNNING_UNLOCKED
+12-07 00:38:27.400 I/ActivityManager( 1490): Posting BOOT_COMPLETED user #0
+12-07 00:39:17.462 I/ActivityManager( 1490): Start proc 12412:com.eykon.memory/u0a199 for broadcast {com.eykon.memory/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+12-07 00:39:19.054 I/ActivityManager( 1490): Finished processing BOOT_COMPLETED for u0
+12-07 00:39:19.087 I/ActivityManager( 1490): Background started FGS: Allowed [callingPackage: com.eykon.memory; callingUid: 10199; uidState: TRNB; intent: Intent { act=ACTION_START_FOREGROUND cmp=com.eykon.memory/androidx.work.impl.foreground.SystemForegroundService (has extras) }; code:SYSTEM_ALLOW_LISTED; tempAllowListReason:<
+12-07 00:39:19.109 W/ActivityManager( 1490): Foreground service started from background can not have location/camera/microphone access: service com.eykon.memory/androidx.work.impl.foreground.SystemForegroundService
+12-07 00:39:19.114 W/ActivityManager( 1490): Foreground service started from background can not have location/camera/microphone access: service com.eykon.memory/androidx.work.impl.foreground.SystemForegroundService
+12-07 00:39:24.258 I/EykonVideo(12412): filter 9c407a1fda4c44eebc83276bfd8c64dd: kept 87 of 901 (less sharp 800, still 12, blurry 2) in 5070 ms
+12-07 00:40:08.655 I/EykonVideo(12412): dedup 9c407a1fda4c44eebc83276bfd8c64dd: kept 73 of 87 (hash dropped 9, embedding dropped 5) in 44351 ms; embedded 78 frames, 557 ms each; memory java 6 MB, native 190 MB
+12-07 00:41:50.649 I/EykonVideo(12412): scene 9c407a1fda4c44eebc83276bfd8c64dd: 73 frames described by option A in 101940 ms, 1396 ms each
+12-07 00:43:08.887 I/EykonVideo(12412): small_objects 9c407a1fda4c44eebc83276bfd8c64dd: 73 frames looked at, 0 found, in 78053 ms
+12-07 00:43:08.977 I/EykonVideo(12412): embed_images 9c407a1fda4c44eebc83276bfd8c64dd: 73 vectors stored (73 reused, 0 computed) in 21 ms
+12-07 00:43:09.190 W/EykonVideo(12412): speech 9c407a1fda4c44eebc83276bfd8c64dd skipped, the video stays searchable without it: IllegalStateException: speech model missing: push silero_vad.onnx to /storage/emulated/0/Android/data/com.eykon.memory/files/models
+12-07 00:43:09.191 I/EykonVideo(12412): transcribe 9c407a1fda4c44eebc83276bfd8c64dd: 0 words in 0 chunks from 0.0 s of speech in 0 ms (0.00 s of audio a second)
+12-07 00:43:11.670 I/EykonVideo(12412): embed_texts 9c407a1fda4c44eebc83276bfd8c64dd: 73 texts (73 captions, 0 transcript chunks) in 2476 ms
+12-07 00:43:11.677 I/EykonVideo(12412): link 9c407a1fda4c44eebc83276bfd8c64dd: every row points at its video and moment
+12-07 00:44:18.786 I/EykonVideo(12412): latest 9c407a1fda4c44eebc83276bfd8c64dd: 126 sightings (39 boxes too small) in 67108 ms
+12-07 00:44:18.844 I/EykonVideo(12412): finish 9c407a1fda4c44eebc83276bfd8c64dd: ready; 828 dropped frame files deleted
+12-07 00:45:24.906 I/ActivityManager( 1490): Killing 12412:com.eykon.memory/u0a199 (adj 965): empty for 65s
+12-07 00:45:27.816 I/ActivityManager( 1490): Force stopping com.eykon.memory appid=10199 user=0: from pid 14596
+12-07 00:45:40.078 I/ActivityManager( 1490): Start proc 14715:com.eykon.memory/u0a199 for next-top-activity {com.eykon.memory/com.eykon.memory.MainActivity}
+12-07 00:45:40.123 I/ActivityManager( 1490): Applaunch from com.transsion.XOSLauncher to com.eykon.memory
+12-07 00:45:49.413 I/ActivityManager( 1490): Applaunch from com.eykon.memory to com.transsion.XOSLauncher
+12-07 00:45:49.571 I/ActivityManager( 1490): Force stopping com.eykon.memory appid=10199 user=0: from pid 14816
+12-07 00:45:49.573 I/ActivityManager( 1490): Killing 14715:com.eykon.memory/u0a199 (adj 200): stop com.eykon.memory due to from pid 14816

@@ -1,0 +1,6 @@
+12-07 00:14:50.072 I/EykonVideo(25095): read e4d805f5eabc472dafc580e57c0d612f: 63540681 bytes in place in 98 ms (no copy)
+12-07 00:14:50.151 I/EykonVideo(25095): original location for content://com.android.providers.media.documents/document/video%3A1000189711: '' -> none
+12-07 00:15:45.738 I/EykonVideo(25095): split e4d805f5eabc472dafc580e57c0d612f: 901 frames in 54676 ms (one pass; 11093 ms to JPEG, 1634 ms to write, the rest decoding), audio 300.1 s in 709 ms
+12-07 00:14:50.072 I/EykonVideo(25095): read e4d805f5eabc472dafc580e57c0d612f: 63540681 bytes in place in 98 ms (no copy)
+12-07 00:14:50.151 I/EykonVideo(25095): original location for content://com.android.providers.media.documents/document/video%3A1000189711: '' -> none
+12-07 00:15:45.738 I/EykonVideo(25095): split e4d805f5eabc472dafc580e57c0d612f: 901 frames in 54676 ms (one pass; 11093 ms to JPEG, 1634 ms to write, the rest decoding), audio 300.1 s in 709 ms
