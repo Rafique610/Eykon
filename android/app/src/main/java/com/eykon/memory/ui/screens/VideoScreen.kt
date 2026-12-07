@@ -53,6 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eykon.memory.ui.viewmodels.FrameSheetState
 import com.eykon.memory.ui.viewmodels.VideoViewModel
+import com.eykon.memory.video.LastSeen
 import com.eykon.memory.video.MakerSettings
 import com.eykon.memory.video.PLACE_PERMISSIONS
 import com.eykon.memory.video.SavedVideo
@@ -69,7 +70,7 @@ import java.util.Locale
 
 private val WHEN = DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm", Locale.ENGLISH)
 
-private fun localTime(isoUtc: String): String =
+internal fun localTime(isoUtc: String): String =
     WHEN.format(Instant.parse(isoUtc).atZone(ZoneId.systemDefault()))
 
 /** Where the video's job stands, in plain words, from the stored job row. */
@@ -150,6 +151,13 @@ fun VideoScreen(
         )
     }
 
+    // EYKO-135: the "Last seen" list starts short, so the saved videos stay in reach.
+    var allSeen by rememberSaveable { mutableStateOf(false) }
+    var openedSighting by remember { mutableStateOf<LastSeen?>(null) }
+    openedSighting?.let { seen ->
+        FrameDialog(seen.framePath, "${localTime(seen.seenAt)} · at ${frameTime(seen.tS)} into the video", seen.label, ContentScale.Fit) { openedSighting = null }
+    }
+
     Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -219,6 +227,7 @@ fun VideoScreen(
                 Text("To find a moment, ask on the Ask tab: it searches what was seen and what was said.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            lastSeenSection(uiState.lastSeen, allSeen, onToggle = { allSeen = !allSeen }, onOpen = { openedSighting = it })
             item {
                 Text(
                     when {
