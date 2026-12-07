@@ -1,0 +1,17 @@
+--------- beginning of main
+12-07 14:31:02.562  5629  5668 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=65c63e77-336f-4045-ba5e-53b816b8b09f, tags={ com.eykon.memory.video.VideoJobWorker } ]
+12-07 14:31:22.737  5629  5668 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=6aad5c9d-beb7-452e-9c4e-fc780b778c59, tags={ com.eykon.memory.video.VideoJobWorker } ]
+12-07 14:31:23.073  5629  5658 I EykonVideo: read 2c1fc2081c134ef3ae84d3ed64badbb1: 186496580 bytes in place in 295 ms (no copy)
+12-07 14:31:45.667  5629  5658 I EykonVideo: split 2c1fc2081c134ef3ae84d3ed64badbb1: 224 frames in 12703 ms (one pass; 2779 ms to JPEG, 315 ms to write, the rest decoding), audio 74.5 s in 9715 ms
+12-07 14:31:46.617  5629  5658 I EykonVideo: filter 2c1fc2081c134ef3ae84d3ed64badbb1: kept 25 of 224 (less sharp 199) in 933 ms
+12-07 14:31:52.510  5629  5658 I EykonVideo: dedup 2c1fc2081c134ef3ae84d3ed64badbb1: kept 10 of 25 (hash dropped 14, embedding dropped 1) in 5886 ms; embedded 11 frames, 524 ms each; memory java 69 MB, native 738 MB
+12-07 14:32:03.332  5629  5658 I EykonVideo: scene 2c1fc2081c134ef3ae84d3ed64badbb1: 10 frames described by option A in 10815 ms, 1081 ms each
+12-07 14:32:26.509  5629  5658 I EykonVideo: small_objects 2c1fc2081c134ef3ae84d3ed64badbb1: 10 frames looked at, 6 found, in 23158 ms
+12-07 14:32:26.584  5629  5658 I EykonVideo: embed_images 2c1fc2081c134ef3ae84d3ed64badbb1: 10 vectors stored (10 reused, 0 computed) in 2 ms
+12-07 14:32:27.436  5629  5658 I EykonVideo: speech 2c1fc2081c134ef3ae84d3ed64badbb1: 6 speech + 2 sound segments, 14.3 s of speech in 74.5 s, 852 ms
+12-07 14:32:31.125  5629  5658 I EykonVideo: transcribe 2c1fc2081c134ef3ae84d3ed64badbb1: 38 words in 1 chunks from 14.3 s of speech in 3687 ms (3.89 s of audio a second)
+12-07 14:32:31.460  5629  5658 I EykonVideo: embed_texts 2c1fc2081c134ef3ae84d3ed64badbb1: 11 texts (10 captions, 1 transcript chunks) in 334 ms
+12-07 14:32:31.465  5629  5658 I EykonVideo: link 2c1fc2081c134ef3ae84d3ed64badbb1: every row points at its video and moment
+12-07 14:32:59.446  5629  5658 I EykonVideo: latest 2c1fc2081c134ef3ae84d3ed64badbb1: 54 sightings (0 boxes too small) in 27979 ms
+12-07 14:32:59.464  5629  5658 I EykonVideo: finish 2c1fc2081c134ef3ae84d3ed64badbb1: ready; 214 dropped frame files deleted
+12-07 14:32:59.471  5629  5666 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=f5f57bf6-15a9-4ae4-aeff-aa72cb96a9cf, tags={ com.eykon.memory.video.VideoJobWorker } ]

@@ -4,6 +4,7 @@ Head 12 acceptance run, following `docs/phone-kit/run-end-to-end.md` (clips and 
 before the run). Rafique ran the phone (picker, airplane mode, unplugged); the agent prepared, logged, typed the
 questions and judged them against the fixed answers. **Pixel only so far**; the A32 pass and the voice questions are not
 done yet. The three timed runs, the reboot check, duplicates, place and the frame list were added on 2 December (section below).
+The clean timing (unplugged, nothing playing, fixed library) and the reboot with the whole log kept were added on 7 December.
 
 **Verdict: the whole product works on one phone with no laptop and no network, but answers only 4 of 7 right.** The two
 "what did they say" questions lose to a visually similar frame, and a transcript proof shows the wrong second.
@@ -211,11 +212,78 @@ box to check, the owner fixed "keys" and saved it as an audio note (screenshot o
 is in the blue drawer.", was heard word for word, but Wi-Fi was on then, so it does not count as offline. No Google
 recogniser line (`SodaSpeech`, `NetworkSpeechRecognizer`) in the log.
 
+## 7 December: clean timing ×3, and the reboot with the whole log kept
+
+App built from `feature/video-memory` 6d46ec3. Backup first: 863 MB, 276 entries,
+`D:/eykon-cache/backups/eyko154-2026-12-07/app-data.tar` (sha256 `f9872f26…`); restored afterwards (below).
+
+### Three clean runs of C1 (card step 2)
+
+**Conditions:** phone **unplugged** (`AC powered: false`, `USB powered: false`), airplane mode on with the mobile radio
+off and Wi-Fi on only for wireless adb (the app sends nothing), no media playing (0 playing sessions), no battery saver,
+thermal status 0. Battery 66 → 64 %, 24.9 → 26.7 °C. The library was kept at **23 videos for every run**: both earlier
+C1 copies were deleted in the app first (EYKO-66), and each run's C1 was deleted again before the next, because since
+EYKO-152 a byte-different copy counts as the same video. Each run: the picker, C1, Home; nothing else touched.
+Raw logs `end-to-end/pixel-2026-12-07-run1…3.log`.
+
+| stage (s) | run 1 | run 2 | run 3 | median | worst | 2 Dec median | 1 Dec |
+|---|---|---|---|---|---|---|---|
+| **added → ready** | 101.4 | 95.4 | 96.4 | **96.4** | 101.4 | 92.4 | 59 |
+| split (frames + audio, one pass) | 12.9 | 10.8 | 12.7 | 12.7 | 12.9 | 8.6 | 7.4 |
+| filter | 1.3 | 1.1 | 0.9 | 1.1 | 1.3 | 1.0 | 1.0 |
+| dedup | 7.0 | 5.9 | 5.9 | 5.9 | 7.0 | 6.0 | 6.3 |
+| scene | 11.6 | 11.0 | 10.8 | 11.0 | 11.6 | 11.0 | 6.2 |
+| small_objects | 23.4 | 23.4 | 23.2 | 23.4 | 23.4 | 25.2 | 17.5 |
+| speech | 1.0 | 0.9 | 0.9 | 0.9 | 1.0 | | 0.9 |
+| transcribe | 4.2 | 3.8 | 3.7 | 3.8 | 4.2 | 3.6 | 3.6 |
+| embed_texts | 1.0 | 0.4 | 0.3 | 0.4 | 1.0 | 0.4 | |
+| latest | 28.0 | 28.0 | 28.0 | 28.0 | 28.0 | 28.6 | 9.5 |
+
+Same output every run: 10 of 224 frames kept (less sharp 199, duplicate 15), 6 speech + 2 sound segments, 38 words, 11
+texts, 54 sightings. Peak native memory 738 MB (dedup). No crash, no out-of-memory.
+
+**What this settles:** unplugged, nothing playing and a fixed library give the same time as 2 Dec (96 s against 92 s),
+so neither charging, the picture-in-picture video nor the growing library explains the gap. **The 1 Dec run is the odd
+one:** scene, small_objects and latest were faster then (scene 0.62 s a frame against 1.1 s; small_objects 17.5 s
+against 23.4 s; latest 9.5 s against 28.0 s), while filter, dedup and transcribe match. Not explained; what differed on
+1 Dec was the battery at 99 %, the app build (`b18bd13`) and C1 being the first job after the picker. **Quote 96 s (median of three) for C1 on the Pixel**, and 59 s only as a single earlier reading.
+
+### Reboot in the middle of a job, whole log kept
+
+The log was streamed to the laptop over USB from before the reboot and again from the moment adb came back, so the boot
+could not overwrite it (full log 17.6 MB, kept with the backup; the lines that matter in
+`end-to-end/pixel-2026-12-07-reboot.log`). Phone plugged in for this part, airplane mode on.
+
+| time | what |
+|---|---|
+| 14:35:14.8 | C1 picked (`read`), library 23 |
+| 14:35:55.1 | `scene` done; `small_objects` starts (it takes about 23 s) |
+| 14:36:04 | `adb reboot`: `small_objects` cut part-way, its line never written |
+| 14:36:48 | boot finished; the phone stays locked (`RUNNING_LOCKED`: the app's data is not readable before the first unlock) |
+| 14:36:52 | unlocked by the owner; Eykon **not** opened |
+| 14:37:24 | Android starts Eykon by itself: `Start proc … for broadcast …systemalarm.RescheduleReceiver` |
+| 14:37:25 | `Starting work for com.eykon.memory.video.VideoJobWorker` |
+| 14:39:01 | **first stage line after the boot is `small_objects`**: no `split`, `filter`, `dedup` or `scene` again |
+| 14:41:23 | `finish …: ready`; `Worker result SUCCESS` |
+
+- **Resumed at the stage that was cut, not from the start: now proven** (the 2 Dec gap).
+- Nothing written twice: 224 frames, 10 kept, 10 scene records, 8 audio segments, 1 transcript chunk, 11 texts,
+  54 sightings, the same as the clean runs; the job row is `done`, stage `finish`, `attempts` 0.
+- The stages after the boot were 4 to 6 times slower than in the clean runs (small_objects 92 s, speech 5.7 s,
+  transcribe 23 s, latest 106 s): the phone's own work after a boot. 3 min 59 s from Eykon starting to ready.
+
+### Restore
+
+App stopped; all of the app's folders replaced from the backup (copied to the phone first and checked: same sha256).
+276 entries, 844 MB; `memories.db` and its WAL identical to the backup. The app shows "Saved videos (25)" as before
+and "where are my keys" gives the same answer (14 Oct 14:46, at 46 s). Airplane mode turned off again; the copy on the
+phone deleted.
+
 ## Not done yet (card steps)
 
 - The A32 pass (clean install, models load, peak memory, one run) and the three-phone comparison: needs the A32 on the cable.
-- A clean re-run of the C1 timing (unplugged, airplane mode, nothing else playing) to explain the 59 s vs 92 s gap.
-- Deleting a video (EYKO-66) and "Last seen" (EYKO-135) do not exist yet.
+- Why the 1 Dec run was faster (see 7 December).
+- "Last seen" (EYKO-135) not checked against the clips here. Deleting a video (EYKO-66) exists and was used on 7 December.
 
 ## How this could be lying
 
