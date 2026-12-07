@@ -1,0 +1,17 @@
+--------- beginning of main
+12-07 14:25:46.433  5629  5666 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=5a4b8874-9be7-421f-8179-e84f48315c8a, tags={ com.eykon.memory.video.VideoJobWorker } ]
+12-07 14:25:46.878  5629  5658 I EykonVideo: read f6eacfac7ea84c398b51cca1742cfc6b: 186496580 bytes in place in 361 ms (no copy)
+12-07 14:26:10.503  5629  5657 I EykonVideo: split f6eacfac7ea84c398b51cca1742cfc6b: 224 frames in 12929 ms (one pass; 2867 ms to JPEG, 306 ms to write, the rest decoding), audio 74.5 s in 10483 ms
+12-07 14:26:11.802  5629  5657 I EykonVideo: filter f6eacfac7ea84c398b51cca1742cfc6b: kept 25 of 224 (less sharp 199) in 1272 ms
+12-07 14:26:18.848  5629  5657 I EykonVideo: dedup f6eacfac7ea84c398b51cca1742cfc6b: kept 10 of 25 (hash dropped 14, embedding dropped 1) in 7032 ms; embedded 11 frames, 618 ms each; memory java 23 MB, native 212 MB
+12-07 14:26:30.509  5629  5657 I EykonVideo: scene f6eacfac7ea84c398b51cca1742cfc6b: 10 frames described by option A in 11643 ms, 1164 ms each
+12-07 14:26:54.039  5629  5657 I EykonVideo: small_objects f6eacfac7ea84c398b51cca1742cfc6b: 10 frames looked at, 6 found, in 23448 ms
+12-07 14:26:54.108  5629  5657 I EykonVideo: embed_images f6eacfac7ea84c398b51cca1742cfc6b: 10 vectors stored (10 reused, 0 computed) in 3 ms
+12-07 14:26:55.124  5629  5657 I EykonVideo: speech f6eacfac7ea84c398b51cca1742cfc6b: 6 speech + 2 sound segments, 14.3 s of speech in 74.5 s, 1015 ms
+12-07 14:26:59.336  5629  5657 I EykonVideo: transcribe f6eacfac7ea84c398b51cca1742cfc6b: 38 words in 1 chunks from 14.3 s of speech in 4209 ms (3.41 s of audio a second)
+12-07 14:27:00.288  5629  5657 I EykonVideo: embed_texts f6eacfac7ea84c398b51cca1742cfc6b: 11 texts (10 captions, 1 transcript chunks) in 951 ms
+12-07 14:27:00.291  5629  5657 I EykonVideo: link f6eacfac7ea84c398b51cca1742cfc6b: every row points at its video and moment
+12-07 14:27:28.268  5629  5657 I EykonVideo: latest f6eacfac7ea84c398b51cca1742cfc6b: 54 sightings (0 boxes too small) in 27976 ms
+12-07 14:27:28.280  5629  5657 I EykonVideo: finish f6eacfac7ea84c398b51cca1742cfc6b: ready; 214 dropped frame files deleted
+12-07 14:27:28.287  5629  5668 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=bcb31f41-fce0-4b29-b646-af6fcb9abb13, tags={ com.eykon.memory.video.VideoJobWorker } ]
+12-07 14:27:31.177  5629  5655 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=382c6d63-90a9-45f4-8e20-cbae886a9d1f, tags={ com.eykon.memory.video.VideoJobWorker } ]
