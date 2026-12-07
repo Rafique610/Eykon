@@ -22,8 +22,8 @@ Built using a **feature-based file structure**:
 - `android/app/src/main/java/com/eykon/memory/capture/`:
   - `TextCaptureService.kt`: Input validation, token-bounded chunking, and `MemoryRecord` assembly (supports `sourceType = "text"` and `"audio"`).
   - `AudioCaptureService.kt`: Low-level 16kHz 16-bit Mono PCM audio capture using Android `AudioRecord` with RIFF/WAVE header assembly.
-  - `WhisperTranscriber.kt`: Resolves local Whisper model weights and transcribes recorded audio on background coroutines.
 - `android/app/src/main/java/com/eykon/memory/retrieval/`:
+  - `QuestionSpeech.kt`: Writes a spoken question or note on the phone (Silero VAD + Moonshine base), then deletes the recording and frees the model; no network (EYKO-179).
   - `QueryExpander.kt`: Zero-latency concept expansion dictionary for abstract queries.
   - `SearchService.kt`: Hybrid retrieval combining FTS SQLite search, vector similarity, RRF fusion, and score attribution.
 - `android/app/src/main/java/com/eykon/memory/assistant/`:

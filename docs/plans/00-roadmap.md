@@ -328,6 +328,8 @@ decided; none is decided here.
     "Voice memo (N s recorded)" and never runs the model. The user downloads
     the Whisper model to the phone; the missing piece is the inference call
     (Phase 5 Step 04, runtime chosen in Phase 3.1 Step 20).
+    Closed 7 Dec 2026: the file is deleted; voice now runs through
+    `QuestionSpeech` with Moonshine (EYKO-179, EYKO-145).
 11. (07 Oct 2026) `src/benchmarks/data.py` is 1,842 lines (300-line rule);
     `src/ui/app.py` is 458 lines (item 7). New code goes into new files.
 12. (07 Oct 2026) The project has no pytest although older plan docs list
