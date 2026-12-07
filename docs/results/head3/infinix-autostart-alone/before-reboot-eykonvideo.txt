@@ -1,0 +1,3 @@
+12-07 17:05:29.227 I/EykonVideo(30402): read 4424d8b1119e4c4c9f28508421ee6791: 63540681 bytes in place in 152 ms (no copy)
+12-07 17:05:29.303 I/EykonVideo(30402): original location for content://com.android.providers.media.documents/document/video%3A1000189776: '' -> none
+12-07 17:06:24.520 I/EykonVideo(30402): split 4424d8b1119e4c4c9f28508421ee6791: 901 frames in 54125 ms (one pass; 11210 ms to JPEG, 1637 ms to write, the rest decoding), audio 300.1 s in 855 ms

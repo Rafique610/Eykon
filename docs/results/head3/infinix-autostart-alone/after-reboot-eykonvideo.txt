@@ -1,0 +1,11 @@
+--------- beginning of main
+12-07 17:08:57.920 I/EykonVideo(13042): dedup 4424d8b1119e4c4c9f28508421ee6791: kept 48 of 78 (hash dropped 10, embedding dropped 20) in 39016 ms; embedded 68 frames, 562 ms each; memory java 8 MB, native 190 MB
+12-07 17:10:06.008 I/EykonVideo(13042): scene 4424d8b1119e4c4c9f28508421ee6791: 48 frames described by option A in 68054 ms, 1417 ms each
+12-07 17:10:30.683 I/EykonVideo(13042): small_objects 4424d8b1119e4c4c9f28508421ee6791: 48 frames looked at, 0 found, in 24520 ms
+12-07 17:10:30.764 I/EykonVideo(13042): embed_images 4424d8b1119e4c4c9f28508421ee6791: 48 vectors stored (48 reused, 0 computed) in 10 ms
+12-07 17:10:37.181 I/EykonVideo(13042): speech 4424d8b1119e4c4c9f28508421ee6791: 0 speech + 0 sound segments, 0.0 s of speech in 300.1 s, 6416 ms
+12-07 17:10:37.182 I/EykonVideo(13042): transcribe 4424d8b1119e4c4c9f28508421ee6791: 0 words in 0 chunks from 0.0 s of speech in 0 ms (0.00 s of audio a second)
+12-07 17:10:39.055 I/EykonVideo(13042): embed_texts 4424d8b1119e4c4c9f28508421ee6791: 48 texts (48 captions, 0 transcript chunks) in 1869 ms
+12-07 17:10:39.061 I/EykonVideo(13042): link 4424d8b1119e4c4c9f28508421ee6791: every row points at its video and moment
+12-07 17:11:13.549 I/EykonVideo(13042): latest 4424d8b1119e4c4c9f28508421ee6791: 65 sightings (16 boxes too small) in 34487 ms
+12-07 17:11:13.622 I/EykonVideo(13042): finish 4424d8b1119e4c4c9f28508421ee6791: ready; 853 dropped frame files deleted

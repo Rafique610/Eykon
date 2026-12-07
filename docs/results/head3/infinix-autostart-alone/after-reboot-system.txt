@@ -1,0 +1,5 @@
+12-07 17:07:11.499 I/ActivityManager( 1488): Posting BOOT_COMPLETED user #0
+12-07 17:08:12.706 I/ActivityManager( 1488): Start proc 13042:com.eykon.memory/u0a199 for broadcast {com.eykon.memory/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+12-07 17:08:13.992 I/ActivityManager( 1488): Background started FGS: Allowed [callingPackage: com.eykon.memory; callingUid: 10199; uidState: TRNB; intent: Intent { act=ACTION_START_FOREGROUND cmp=com.eykon.memory/android
+12-07 17:08:14.003 I/am_foreground_service_start( 1488): [0,com.eykon.memory/androidx.work.impl.foreground.SystemForegroundService,0,BOOT_COMPLETED,35,35,0,0,0,1,UNKNOWN]
+12-07 17:11:13.645 I/am_foreground_service_stop( 1488): [0,com.eykon.memory/androidx.work.impl.foreground.SystemForegroundService,0,BOOT_COMPLETED,35,35,1,1,179642,1,STOP_FOREGROUND]
