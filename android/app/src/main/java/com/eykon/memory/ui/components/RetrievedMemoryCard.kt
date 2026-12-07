@@ -1,5 +1,6 @@
 package com.eykon.memory.ui.components
 
+import com.eykon.memory.retrieval.AskAnswer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -103,7 +104,7 @@ fun RetrievedMemoryCard(
             if (record.timestamp.isNotBlank()) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = record.timestamp.take(19).replace('T', ' '),
+                    text = AskAnswer.whenText(record.timestamp),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.outline
                 )
