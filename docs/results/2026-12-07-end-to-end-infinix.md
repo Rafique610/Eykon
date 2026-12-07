@@ -40,6 +40,8 @@ Memory: native up to 731 MB in the stage logs; one sample of the whole process w
 | Q6 | where is my passport | "I could not find that in your notes or videos." | 278 ms | right |
 | Q7 | did I see a giraffe | the same | 307 ms | right |
 
+Q2 is wrong by the fixed rule. As a clue it was still useful: the top proof shows the glasses at the table in clip 2, and the second proof shows them lying on a desk. For finding an object, the app's aim is to give any clue to where it was left, so whether this rule is too strict is a question for the team.
+
 **5 of 7 right, 1 wrong, 1 borderline.** Both absent questions said "could not find". The first question of the session took 2,404 ms (before the recorded pass); the others 221 to 473 ms. Times are the app's own figure on screen.
 
 By voice (spoken by Zara, airplane mode): Q1 heard as "Where are my keys", Q3 as "What is the selling price of the remote"; both gave the same proof as typed (250 and 272 ms).
@@ -60,7 +62,7 @@ Airplane mode stayed on through processing, typing, voice and the reboot. Zara s
 
 ## Failures, for their own cards (nothing was fixed here)
 
-1. **Q2:** "where are my glasses" shows a moment of handling them, not where they were left.
+1. **Q2:** the top proof for "where are my glasses" is not the resting place (a useful clue all the same, see under the questions).
 2. **After delete:** a question whose answer no longer exists returns an unrelated moment instead of "could not find". Log: `infinix-answer-q3-after-delete.txt`.
 3. **Captions:** C1 at 20 s is captioned "inside a car" (it is a classroom desk).
 4. **Reboot:** the job does not resume until the app is opened while auto-start is Prohibited (known, EYKO-173).
