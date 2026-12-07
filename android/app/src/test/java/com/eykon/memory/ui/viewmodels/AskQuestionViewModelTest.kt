@@ -25,6 +25,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.io.File
 
 /** EYKO-151: the Ask screen's state around one `ask(question)` call (the search itself is AskAnswerTest and the phone run). */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -131,6 +132,74 @@ class AskQuestionViewModelTest {
         val state = viewModel.uiState.value
         assertFalse(state.isLoading)
         assertTrue(state.errorMessage!!.contains("model missing"))
+    }
+
+    // ---- EYKO-179: a spoken question, recorded and written down on the phone ----
+
+    private class FakeRecorder(var startFails: Boolean = false) : QuestionRecorder {
+        var starts = 0; var stops = 0; var cancels = 0
+        override fun start(): Result<Unit> = if (startFails) Result.failure(IllegalStateException("mic busy")) else Result.success(Unit).also { starts++ }
+        override suspend fun stop(): Result<File> = Result.success(File("question.wav")).also { stops++ }
+        override fun cancel() { cancels++ }
+    }
+
+    private fun voiceModel(recorder: FakeRecorder, heard: () -> String) =
+        AskQuestionViewModel(dao = fakeDao, ask = ::fakeAsk, ioDispatcher = testDispatcher, recorder = recorder, transcribe = { heard() })
+
+    @Test
+    fun testSpeakThenStopAsksWhatWasHeard() = runTest {
+        val rec = FakeRecorder()
+        val vm = voiceModel(rec) { "where are my keys" }
+        vm.onVoiceTapped()
+        assertEquals(Voice.LISTENING, vm.uiState.value.voice)
+        vm.onVoiceTapped()
+        assertEquals(Voice.UNDERSTANDING, vm.uiState.value.voice)
+        advanceUntilIdle()
+        assertEquals(Voice.IDLE, vm.uiState.value.voice)
+        assertEquals("where are my keys", vm.uiState.value.query)
+        assertEquals(listOf("where are my keys"), asked)
+        assertEquals(1 to 1, rec.starts to rec.stops)
+    }
+
+    @Test
+    fun testNothingHeardSaysSoAndAsksNothing() = runTest {
+        val vm = voiceModel(FakeRecorder()) { "" }
+        vm.onVoiceTapped(); vm.onVoiceTapped()
+        advanceUntilIdle()
+        assertEquals(Voice.IDLE, vm.uiState.value.voice)
+        assertTrue(vm.uiState.value.errorMessage!!.startsWith("I did not hear a question"))
+        assertTrue(asked.isEmpty())
+    }
+
+    @Test
+    fun testListeningStopsByItselfAfterTheLimit() = runTest {
+        val rec = FakeRecorder()
+        val vm = voiceModel(rec) { "did I see a giraffe" }
+        vm.onVoiceTapped()
+        testScheduler.advanceTimeBy(AskQuestionViewModel.MAX_LISTEN_MS - 1)
+        testScheduler.runCurrent()
+        assertEquals(Voice.LISTENING, vm.uiState.value.voice)
+        advanceUntilIdle()
+        assertEquals(1, rec.stops)
+        assertEquals(listOf("did I see a giraffe"), asked)
+    }
+
+    @Test
+    fun testMicrophoneFailureIsShownAndNothingStarts() = runTest {
+        val vm = voiceModel(FakeRecorder(startFails = true)) { "x" }
+        vm.onVoiceTapped()
+        assertEquals(Voice.IDLE, vm.uiState.value.voice)
+        assertTrue(vm.uiState.value.errorMessage!!.contains("mic busy"))
+    }
+
+    @Test
+    fun testATranscriptionFailureIsShownNotSwallowed() = runTest {
+        val vm = voiceModel(FakeRecorder()) { throw IllegalStateException("speech model missing") }
+        vm.onVoiceTapped(); vm.onVoiceTapped()
+        advanceUntilIdle()
+        assertEquals(Voice.IDLE, vm.uiState.value.voice)
+        assertTrue(vm.uiState.value.errorMessage!!.contains("speech model missing"))
+        assertTrue(asked.isEmpty())
     }
 
     private class FakeMemoryDao : MemoryDao {

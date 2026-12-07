@@ -42,8 +42,9 @@ import com.eykon.memory.retrieval.AskAnswer
 import com.eykon.memory.retrieval.Kind
 import com.eykon.memory.retrieval.Proof
 import com.eykon.memory.ui.components.MemoryHeaderBar
-import com.eykon.memory.ui.components.VoiceRecordButton
+import com.eykon.memory.ui.components.SpeakButton
 import com.eykon.memory.ui.viewmodels.AskQuestionViewModel
+import com.eykon.memory.ui.viewmodels.Voice
 import java.io.File
 
 /** The one Ask screen (EYKO-151): one question searches notes and videos; one answer, then the proofs behind it. */
@@ -68,14 +69,19 @@ fun AskQuestionScreen(viewModel: AskQuestionViewModel, modifier: Modifier = Modi
                         )
                         Spacer(Modifier.height(12.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                            VoiceRecordButton(isRecording = false, isTranscribing = false, onSpeechResult = viewModel::onSpeechResult,
-                                onError = viewModel::onSpeechError, modifier = Modifier.weight(1f))
-                            Button(onClick = { viewModel.askQuestion() }, modifier = Modifier.weight(1f), enabled = !state.isLoading && state.query.isNotBlank()) {
+                            SpeakButton(state.voice, enabled = !state.isLoading, onTap = viewModel::onVoiceTapped,
+                                onDenied = { viewModel.onSpeechError("Eykon needs the microphone to hear a question. Type it instead.") },
+                                modifier = Modifier.weight(1f))
+                            Button(onClick = { viewModel.askQuestion() }, modifier = Modifier.weight(1f),
+                                enabled = !state.isLoading && state.voice == Voice.IDLE && state.query.isNotBlank()) {
                                 Text("Ask")
                             }
                         }
                     }
                 }
+            }
+            if (state.voice == Voice.LISTENING) item {
+                Text("Listening… say your question, then tap Stop.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
             }
             if (state.isLoading) item {
                 Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
