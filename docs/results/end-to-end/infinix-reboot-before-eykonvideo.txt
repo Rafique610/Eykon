@@ -1,0 +1,9 @@
+12-07 11:57:36.316 I/EykonVideo(20637): read 6bcca30664a3421fb3c5792bb4e7c959: 5384464 bytes in place in 21 ms (no copy)
+12-07 11:57:36.400 I/EykonVideo(20637): original location for content://com.android.providers.media.documents/document/video%3A1000189748: '' -> none
+12-07 11:58:11.992 I/EykonVideo(20637): split 6bcca30664a3421fb3c5792bb4e7c959: 1856 frames in 14271 ms (one pass; 7394 ms to JPEG, 1181 ms to write, the rest decoding), audio 600.0 s in 20908 ms
+12-07 11:58:19.984 I/EykonVideo(20637): filter 6bcca30664a3421fb3c5792bb4e7c959: kept 0 of 1856 (dark 1856) in 7854 ms
+12-07 11:58:19.987 I/EykonVideo(20637): dedup 6bcca30664a3421fb3c5792bb4e7c959: kept 0 of 0 (hash dropped 0, embedding dropped 0) in 0 ms; embedded 0 frames, 0 ms each; memory java 21 MB, native 975 MB
+12-07 11:58:19.990 I/EykonVideo(20637): scene 6bcca30664a3421fb3c5792bb4e7c959: 0 frames described by option A in 0 ms, 0 ms each
+12-07 11:58:19.992 I/EykonVideo(20637): small_objects 6bcca30664a3421fb3c5792bb4e7c959: 0 frames looked at, 0 found, in 0 ms
+12-07 11:58:19.995 I/EykonVideo(20637): embed_images 6bcca30664a3421fb3c5792bb4e7c959: 0 vectors stored (0 reused, 0 computed) in 1 ms
+12-07 11:58:31.727 I/EykonVideo(20637): speech 6bcca30664a3421fb3c5792bb4e7c959: 39 speech + 39 sound segments, 443.1 s of speech in 600.0 s, 11731 ms
