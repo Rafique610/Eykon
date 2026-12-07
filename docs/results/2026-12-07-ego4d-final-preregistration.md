@@ -1,0 +1,89 @@
+# Ego4D final benchmark: pre-registration (EYKO-185), 7 December 2026
+
+Written and committed **before any set C clip was downloaded, processed or scored**. The download log
+(`D:\eykon-cache\ego4d\.lab22\logs\`) must be newer than this file's commit. Nothing below is changed after a
+result is seen; anything that has to change is added at the end under "Deviations", dated, with the reason.
+
+## Why a new set
+
+Sets A and B (October, `2026-10-20-ego4d-baseline.md`, `2026-10-21-ego4d-improvements.md`) were both used to keep or
+drop changes, so neither is unseen. The final numbers come from **set C** only. A and B stay development sets.
+
+## Set C
+
+- Rule: `task ego4d-select -- --nlq C A B` (`src/benchmarks/ego4d_select.py`, `main_nlq`, n_nlq 10, n_other 8):
+  among Ego4D EM **validation** videos used by neither A nor B, each video's NLQ clip with the most questions; the 10
+  of those with the most questions, one per video; then from the same 10 videos the 8 VQ clips with the most valid
+  queries and the 8 MQ clips with the most labels (only 3 exist). Ties go to the smaller clip uid. The rule reads
+  question counts only: no answers, no difficulty, none of our results.
+- Result: **21 clips from 10 videos, 267 min of video; 364 NLQ questions (10 People-template), 48 VQ queries,
+  26 MQ labels.** Clip and video ids: [`ego4d/set-C-clip_uids.txt`](ego4d/set-C-clip_uids.txt),
+  [`ego4d/set-C-video_uids.txt`](ego4d/set-C-video_uids.txt) (sha-256 of the clip list starts `22e10ff5cff101cb`).
+- Sized to one night on the Pixel (≈ 1.4 min per video minute in October, so ≈ 6 h).
+- Annotations: Ego4D v2_1 via Lab22 (licence: `2026-12-07-ego4d-licence-status.md`).
+
+## What runs where
+
+| Run | Code | Role |
+|---|---|---|
+| **Pixel 9 Pro XL** | app built from `1ecdaac` (`feature/video-memory`, 7 Dec) processes the clips, as any picked video; plugged in, airplane mode | **the result** |
+| Pixel, questions | a later build that adds only debug-only, read-only code (the question hook, and each answer's window carried into `Proof`); its hash is added under "Deviations" before it is installed (an addition, not a change); installed with `adb install -r`, data kept | asks the 364 questions through the Ask search |
+| Laptop | `task ego4d-pipeline` (October pipeline, unchanged since `6fb620f` except per-question output) on the same 21 clips | the "before", and a cross-check of the scorer |
+
+Dry run first: 2 clips of set C through phone processing, hook, pull and scorer. The dry run's numbers are not read
+as results and are not reported.
+
+## Measures (all fixed now)
+
+Times are seconds from the clip's start. An answer at second t without a window stands for [t − 1.5, t + 1.5].
+
+**NLQ ("where/when did I …?") — two ways, both reported:**
+- **A, headline: as a person sees it.** The question goes through the app's `AskService.ask`, exactly as on the Ask
+  screen (all videos on the phone searched together, the 0.2407 "not found" cut-off, fusion of frames, captions,
+  transcripts, notes). Its proofs, in order, are the answers. A proof is right if it is in the question's clip and:
+  - **hit@1 / hit@5:** its second lies inside the true window widened by 1.5 s each side, for the first / any of the 5 proofs the screen shows (`AskAnswer.TOP`);
+  - **R@1 / R@5 at tIoU 0.3 and 0.5:** its window overlaps the true window by at least that much;
+  - **not found:** the share of questions the app answers "I could not find that".
+  - The phone keeps the owner's own videos and notes; they stay, as distractors, and their count is recorded before the run.
+- **B, comparable: as October and Ego4D measure it.** The app's frame search (`VideoSearch.frames`, MobileCLIP text
+  vector, windows rule of `SearchWindows.kt`) over **the question's own clip only**, no cut-off, top 5 windows:
+  hit@1, hit@5, R@1 and R@5 at tIoU 0.3 and 0.5 (Ego4D's definitions). The laptop's October pipeline is scored the
+  same way on the same questions.
+- Object questions (Objects + Place templates) and People questions are reported separately; People is **reported,
+  not dropped** (the app has no faces by design, expected ≈ 0).
+- Random baseline for every NLQ hit@1: the share of the clip's kept frames inside the widened true window.
+
+**VQ ("when did I last see this?"):** from the pulled phone database: the query crop embedded with MobileCLIP; among the
+app's object crops before the query moment, the latest with cosine ≥ 0.87, else the most alike. **success** (answer
+frame inside the response track ± 1.5 s) and **seen**, as `ego4d_eval.py`.
+
+**MQ (actions):** from the pulled database, the app's per-frame action, as `ego4d_eval.py`: found, R@1 tIoU 0.5,
+precision. 26 labels in 3 clips: reported, with no claim drawn from it.
+
+**Cost (same run):** wall-clock per video minute (job created → ready), battery % used, database size, frames on disk,
+size of the model files.
+
+## Statistics
+
+- 95 % intervals: bootstrap **by video** (10 videos resampled with replacement, 10,000 times, seed 185), because
+  questions from one video are not independent. Wilson intervals are shown beside them for reference.
+- Before vs after: exact McNemar on per-question hit@1 and R@1 tIoU 0.3, measure B, laptop October pipeline vs Pixel.
+  Stated as "the app as a whole", not as the effect of any one change (several changed since October).
+- Scorer check: Ego4D's official NLQ evaluation script is run on measure B's predictions in its JSON format; its
+  R@1/R@5 at tIoU 0.3/0.5 must equal ours to 0.1 point, or the difference is reported and ours is not compared with
+  published numbers.
+
+## Rules of the run
+
+- One run. No change to code, constants or questions after any set C result is seen.
+- A clip the phone fails to process: its questions count as misses for A and B, and the failure is reported.
+- If the phone run cannot finish: the laptop result on set C is reported instead, labelled as the laptop copy, with
+  the October phone-parity check (`2026-10-20-ego4d-baseline.md`).
+- Comparison with published results: a table whose columns state the differences (val subset vs test server,
+  zero-shot vs trained on Ego4D, phone vs GPU); each published number checked against its paper first.
+- Licence: no Ego4D frame, clip, screenshot or question text in git, on the board or in a document; only ids and our
+  own scores. The clips are deleted from the phone after the run.
+
+## Deviations
+
+(none yet)

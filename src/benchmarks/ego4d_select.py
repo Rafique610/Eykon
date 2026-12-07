@@ -26,7 +26,7 @@ def load(task: str) -> list[dict]:
                     x = a.get(k)
                     if x:
                         items += x if isinstance(x, list) else list(x.values())
-            rows.append({"clip": c["clip_uid"], "video": v["video_uid"], "items": items})
+            rows.append({"clip": c["clip_uid"], "video": v["video_uid"], "items": items, "s": c["video_end_sec"] - c["video_start_sec"]})
     return rows
 
 
@@ -52,5 +52,36 @@ def main(name: str, earlier: list[str]) -> None:
           f"{sum(len(r['items']) for r in nlq_pick)} NLQ questions, {sum(len(r['items']) for r in vq_pick)} VQ queries")
 
 
+def main_nlq(name: str, earlier: list[str], n_nlq: int = 10, n_other: int = 8) -> None:
+    """Set C rule (EYKO-185, fixed before any set C clip was downloaded): sized for NLQ questions, not actions.
+    Among videos no earlier set used, each video's NLQ clip with the most questions; the n_nlq of those with the most
+    questions (one clip per video, so the set spans n_nlq videos); then, from those same videos, the n_other VQ clips
+    with the most valid queries and the n_other MQ clips with the most labels. Ties go to the smaller clip uid.
+    Nothing looks at answers, difficulty or our own results."""
+    used = {v for e in earlier for v in (set_dir(e) / "video_uids.txt").read_text().split()}
+    nlq, vq, mq = load("nlq"), load("vq"), load("moments")
+    best: dict[str, dict] = {}
+    for r in sorted(nlq, key=lambda r: (-len(r["items"]), r["clip"])):
+        if r["video"] not in used and r["video"] not in best:
+            best[r["video"]] = r
+    nlq_pick = sorted(best.values(), key=lambda r: (-len(r["items"]), r["clip"]))[:n_nlq]
+    vids = {r["video"] for r in nlq_pick}
+    vq_pick = sorted((r for r in vq if r["video"] in vids), key=lambda r: (-sum(1 for q in r["items"] if q.get("is_valid")), r["clip"]))[:n_other]
+    mq_pick = sorted((r for r in mq if r["video"] in vids), key=lambda r: (-len(r["items"]), r["clip"]))[:n_other]
+    picks = {r["clip"]: r for r in nlq_pick + vq_pick + mq_pick}
+    out = set_dir(name)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "clip_uids.txt").write_text("\n".join(sorted(picks)) + "\n", encoding="utf-8")
+    (out / "video_uids.txt").write_text("\n".join(sorted(vids)) + "\n", encoding="utf-8")
+    people = sum(1 for r in nlq_pick for q in r["items"] if "people" in q.get("template", "").lower())
+    print(f"set {name}: {len(picks)} clips from {len(vids)} videos (NLQ {len(nlq_pick)}, VQ {len(vq_pick)}, MQ {len(mq_pick)}), "
+          f"{sum(r['s'] for r in picks.values()) / 60:.0f} min of video; {sum(len(r['items']) for r in nlq_pick)} NLQ questions "
+          f"({people} people), {sum(1 for r in vq_pick for q in r['items'] if q.get('is_valid'))} VQ queries, "
+          f"{sum(len(r['items']) for r in mq_pick)} MQ labels")
+
+
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2:])
+    if sys.argv[1] == "--nlq":
+        main_nlq(sys.argv[2], sys.argv[3:])
+    else:
+        main(sys.argv[1], sys.argv[2:])
