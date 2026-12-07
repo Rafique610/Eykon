@@ -1,0 +1,40 @@
+12-07 11:31:48.035 I/EykonVideo(20637): read 26780baa2f834d19a4b2023b8435a5a7: 186496580 bytes in place in 556 ms (no copy)
+12-07 11:32:16.436 I/EykonVideo(20637): split 26780baa2f834d19a4b2023b8435a5a7: 224 frames in 15616 ms (one pass; 2500 ms to JPEG, 307 ms to write, the rest decoding), audio 74.5 s in 12483 ms
+12-07 11:32:18.016 I/EykonVideo(20637): read d0f5c5353b794d03944513f84334cbf2: 187772438 bytes in place in 698 ms (no copy)
+12-07 11:32:18.512 I/EykonVideo(20637): filter 26780baa2f834d19a4b2023b8435a5a7: kept 25 of 224 (less sharp 199) in 2045 ms
+12-07 11:32:25.895 I/EykonVideo(20637): dedup 26780baa2f834d19a4b2023b8435a5a7: kept 10 of 25 (hash dropped 14, embedding dropped 1) in 7369 ms; embedded 11 frames, 636 ms each; memory java 9 MB, native 213 MB
+12-07 11:32:41.520 I/EykonVideo(20637): scene 26780baa2f834d19a4b2023b8435a5a7: 10 frames described by option A in 15601 ms, 1560 ms each
+12-07 11:32:42.163 I/EykonVideo(20637): read 6b346aac0c634032a8bb791019f7bf3e: 5384464 bytes in place in 23 ms (no copy)
+12-07 11:32:42.326 I/EykonVideo(20637): original location for content://com.android.providers.media.documents/document/video%3A1000189748: '' -> none
+12-07 11:33:12.554 I/EykonVideo(20637): small_objects 26780baa2f834d19a4b2023b8435a5a7: 10 frames looked at, 6 found, in 30894 ms
+12-07 11:33:12.633 I/EykonVideo(20637): embed_images 26780baa2f834d19a4b2023b8435a5a7: 10 vectors stored (10 reused, 0 computed) in 7 ms
+12-07 11:33:14.378 I/EykonVideo(20637): speech 26780baa2f834d19a4b2023b8435a5a7: 6 speech + 2 sound segments, 14.3 s of speech in 74.5 s, 1743 ms
+12-07 11:33:20.682 I/EykonVideo(20637): transcribe 26780baa2f834d19a4b2023b8435a5a7: 38 words in 1 chunks from 14.3 s of speech in 6303 ms (2.28 s of audio a second)
+12-07 11:33:21.869 I/EykonVideo(20637): embed_texts 26780baa2f834d19a4b2023b8435a5a7: 11 texts (10 captions, 1 transcript chunks) in 1186 ms
+12-07 11:33:21.872 I/EykonVideo(20637): link 26780baa2f834d19a4b2023b8435a5a7: every row points at its video and moment
+12-07 11:33:49.876 I/EykonVideo(20637): latest 26780baa2f834d19a4b2023b8435a5a7: 53 sightings (0 boxes too small) in 28003 ms
+12-07 11:33:49.900 I/EykonVideo(20637): finish 26780baa2f834d19a4b2023b8435a5a7: ready; 214 dropped frame files deleted
+12-07 11:34:22.172 I/EykonVideo(20637): split d0f5c5353b794d03944513f84334cbf2: 225 frames in 17554 ms (one pass; 2791 ms to JPEG, 351 ms to write, the rest decoding), audio 74.9 s in 14652 ms
+12-07 11:34:23.700 I/EykonVideo(20637): filter d0f5c5353b794d03944513f84334cbf2: kept 25 of 225 (less sharp 200) in 1501 ms
+12-07 11:34:32.542 I/EykonVideo(20637): dedup d0f5c5353b794d03944513f84334cbf2: kept 16 of 25 (hash dropped 9, embedding dropped 0) in 8828 ms; embedded 16 frames, 532 ms each; memory java 9 MB, native 731 MB
+12-07 11:34:54.690 I/EykonVideo(20637): scene d0f5c5353b794d03944513f84334cbf2: 16 frames described by option A in 22119 ms, 1382 ms each
+12-07 11:35:36.268 I/EykonVideo(20637): small_objects d0f5c5353b794d03944513f84334cbf2: 16 frames looked at, 4 found, in 41526 ms
+12-07 11:35:36.341 I/EykonVideo(20637): embed_images d0f5c5353b794d03944513f84334cbf2: 16 vectors stored (16 reused, 0 computed) in 2 ms
+12-07 11:35:37.932 I/EykonVideo(20637): speech d0f5c5353b794d03944513f84334cbf2: 11 speech + 1 sound segments, 14.7 s of speech in 74.9 s, 1590 ms
+12-07 11:35:44.271 I/EykonVideo(20637): transcribe d0f5c5353b794d03944513f84334cbf2: 42 words in 1 chunks from 14.7 s of speech in 6337 ms (2.32 s of audio a second)
+12-07 11:35:44.767 I/EykonVideo(20637): embed_texts d0f5c5353b794d03944513f84334cbf2: 17 texts (16 captions, 1 transcript chunks) in 494 ms
+12-07 11:35:44.773 I/EykonVideo(20637): link d0f5c5353b794d03944513f84334cbf2: every row points at its video and moment
+12-07 11:36:56.744 I/EykonVideo(20637): latest d0f5c5353b794d03944513f84334cbf2: 134 sightings (2 boxes too small) in 71970 ms
+12-07 11:36:56.765 I/EykonVideo(20637): finish d0f5c5353b794d03944513f84334cbf2: ready; 209 dropped frame files deleted
+12-07 11:37:36.070 I/EykonVideo(20637): split 6b346aac0c634032a8bb791019f7bf3e: 1856 frames in 11680 ms (one pass; 5491 ms to JPEG, 922 ms to write, the rest decoding), audio 600.0 s in 27421 ms
+12-07 11:37:45.871 I/EykonVideo(20637): filter 6b346aac0c634032a8bb791019f7bf3e: kept 0 of 1856 (dark 1856) in 9667 ms
+12-07 11:37:45.875 I/EykonVideo(20637): dedup 6b346aac0c634032a8bb791019f7bf3e: kept 0 of 0 (hash dropped 0, embedding dropped 0) in 0 ms; embedded 0 frames, 0 ms each; memory java 13 MB, native 713 MB
+12-07 11:37:45.878 I/EykonVideo(20637): scene 6b346aac0c634032a8bb791019f7bf3e: 0 frames described by option A in 0 ms, 0 ms each
+12-07 11:37:45.880 I/EykonVideo(20637): small_objects 6b346aac0c634032a8bb791019f7bf3e: 0 frames looked at, 0 found, in 0 ms
+12-07 11:37:45.884 I/EykonVideo(20637): embed_images 6b346aac0c634032a8bb791019f7bf3e: 0 vectors stored (0 reused, 0 computed) in 1 ms
+12-07 11:38:03.552 I/EykonVideo(20637): speech 6b346aac0c634032a8bb791019f7bf3e: 39 speech + 39 sound segments, 443.1 s of speech in 600.0 s, 17668 ms
+12-07 11:43:14.585 I/EykonVideo(20637): transcribe 6b346aac0c634032a8bb791019f7bf3e: 1096 words in 7 chunks from 443.1 s of speech in 120242 ms (3.68 s of audio a second)
+12-07 11:43:16.661 I/EykonVideo(20637): embed_texts 6b346aac0c634032a8bb791019f7bf3e: 7 texts (0 captions, 7 transcript chunks) in 2072 ms
+12-07 11:43:16.668 I/EykonVideo(20637): link 6b346aac0c634032a8bb791019f7bf3e: every row points at its video and moment
+12-07 11:43:16.670 I/EykonVideo(20637): latest 6b346aac0c634032a8bb791019f7bf3e: 0 sightings (0 boxes too small) in 1 ms
+12-07 11:43:17.149 I/EykonVideo(20637): finish 6b346aac0c634032a8bb791019f7bf3e: ready; 1856 dropped frame files deleted
