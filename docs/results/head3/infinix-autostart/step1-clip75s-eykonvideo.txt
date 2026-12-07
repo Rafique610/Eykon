@@ -1,0 +1,15 @@
+--------- beginning of main
+12-07 00:09:41.973 I/EykonVideo(25095): read 588e14d01b5148c8a292b2fd0a4ab352: 185281492 bytes in place in 255 ms (no copy)
+12-07 00:09:42.042 I/EykonVideo(25095): original location for content://com.android.providers.media.documents/document/video%3A1000189710: '' -> none
+12-07 00:09:58.622 I/EykonVideo(25095): split 588e14d01b5148c8a292b2fd0a4ab352: 225 frames in 16150 ms (one pass; 2269 ms to JPEG, 274 ms to write, the rest decoding), audio 75.0 s in 263 ms
+12-07 00:10:00.554 I/EykonVideo(25095): filter 588e14d01b5148c8a292b2fd0a4ab352: kept 25 of 225 (less sharp 200) in 1910 ms
+12-07 00:10:12.645 I/EykonVideo(25095): dedup 588e14d01b5148c8a292b2fd0a4ab352: kept 16 of 25 (hash dropped 9, embedding dropped 0) in 12080 ms; embedded 16 frames, 728 ms each; memory java 9 MB, native 214 MB
+12-07 00:10:40.165 I/EykonVideo(25095): scene 588e14d01b5148c8a292b2fd0a4ab352: 16 frames described by option A in 27471 ms, 1716 ms each
+12-07 00:11:31.436 I/EykonVideo(25095): small_objects 588e14d01b5148c8a292b2fd0a4ab352: 16 frames looked at, 4 found, in 51109 ms
+12-07 00:11:31.553 I/EykonVideo(25095): embed_images 588e14d01b5148c8a292b2fd0a4ab352: 16 vectors stored (16 reused, 0 computed) in 10 ms
+12-07 00:11:31.640 W/EykonVideo(25095): speech 588e14d01b5148c8a292b2fd0a4ab352 skipped, the video stays searchable without it: IllegalStateException: speech model missing: push silero_vad.onnx to /storage/emulated/0/Android/data/com.eykon.memory/files/models
+12-07 00:11:31.642 I/EykonVideo(25095): transcribe 588e14d01b5148c8a292b2fd0a4ab352: 0 words in 0 chunks from 0.0 s of speech in 0 ms (0.00 s of audio a second)
+12-07 00:11:33.335 I/EykonVideo(25095): embed_texts 588e14d01b5148c8a292b2fd0a4ab352: 16 texts (16 captions, 0 transcript chunks) in 1691 ms
+12-07 00:11:33.343 I/EykonVideo(25095): link 588e14d01b5148c8a292b2fd0a4ab352: every row points at its video and moment
+12-07 00:13:01.203 I/EykonVideo(25095): latest 588e14d01b5148c8a292b2fd0a4ab352: 134 sightings (2 boxes too small) in 87859 ms
+12-07 00:13:01.228 I/EykonVideo(25095): finish 588e14d01b5148c8a292b2fd0a4ab352: ready; 209 dropped frame files deleted
