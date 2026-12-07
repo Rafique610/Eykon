@@ -174,6 +174,43 @@ card, not this one): (a) ask Google for US English with "prefer offline" and hav
 (b) transcribe the spoken question with the app's own speech model, already on the phone for video audio (EYKO-8), so
 voice needs no Google service at all; (c) at the least, say so on screen when voice fails.
 
+### 7 December: voice in airplane mode with the app's own model (EYKO-179)
+
+The owner chose (b). The Ask tab now records the question (`AudioCaptureService`, 16 kHz WAV in the app's cache),
+Silero VAD keeps the speech and Moonshine base writes it down, the same engine as the videos' speech; the recording is
+deleted straight after, and the model is freed (about 0.8 GB). The notes mic (Capture tab) now does the same; nothing in
+the app opens Google's recogniser any more (`git grep RecognizerIntent android/app/src/main` finds nothing).
+
+Airplane mode, no network. First round (owner, `EykonAsk` log): Q1 "where are my keys" heard as "There are my keys."
+twice and right once, all three answered with the keys, because the search only uses "keys"; Q3 heard word for word
+and answered at 6:13; one try came out as "Well, I'm a". Second round, Q1 five times with the recordings kept (a debug
+build only, removed again after):
+
+| Try | Speech found at | Heard |
+|---|---|---|
+| 1 | 1.86–2.89 s | "Where are my keys?" |
+| 2 | 0.87–1.95 s | "Where are my keys?" |
+| 3 | 0.90–2.37 s | "There are maggies." |
+| 4 | 0.77–1.87 s | "Where are my keys?" |
+| 5 | 0.84–2.11 s | "There are my keys." |
+
+Writing a question down takes 1.4–1.7 s on the phone; asking it, about 0.2 s.
+
+**Is the start cut?** No. Every recording has sound from 0.2–0.3 s in and the speech starts at 0.77 s or later, with
+the right and the wrong tries looking the same, so the mic is not clipping the "w".
+
+**Known limit:** Moonshine base sometimes hears "where" as "there" in the owner's accent (2 of 5, and 2 of 3 in the
+first round), and now and then a word at the end comes out wrong ("maggies"). With "keys" heard the answer is still
+right; with "maggies" it is not. Not checked: whether the speech detector drops the first few milliseconds of the
+"w" (the per-sample look at the kept recordings did not run). Possible later step (not built): show what was heard and
+let the person fix it before it is asked.
+
+**Spoken note (Capture tab).** Airplane mode on, Wi-Fi off (`ping 8.8.8.8`: "Network is unreachable"): "the spare key
+is under the mat" was heard as "The spare keys is under the mat." in 1.6 s (`EykonNote` log); the text is shown in the
+box to check, the owner fixed "keys" and saved it as an audio note (screenshot on EYKO-179). A first note, "My passport
+is in the blue drawer.", was heard word for word, but Wi-Fi was on then, so it does not count as offline. No Google
+recogniser line (`SodaSpeech`, `NetworkSpeechRecognizer`) in the log.
+
 ## Not done yet (card steps)
 
 - The A32 pass (clean install, models load, peak memory, one run) and the three-phone comparison: needs the A32 on the cable.

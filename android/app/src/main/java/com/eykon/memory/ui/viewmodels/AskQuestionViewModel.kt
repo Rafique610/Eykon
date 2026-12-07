@@ -20,7 +20,7 @@ import java.io.File
 /** EYKO-179: where a spoken question is. */
 enum class Voice { IDLE, LISTENING, UNDERSTANDING }
 
-/** Records a spoken question; the app's is `AudioCaptureService` into a cache file (MainActivity). */
+/** Records a spoken question or note; the app's is `AudioCaptureService` into a cache file (MainActivity). */
 interface QuestionRecorder {
     fun start(): Result<Unit>
     suspend fun stop(): Result<File>

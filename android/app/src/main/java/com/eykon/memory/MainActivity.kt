@@ -26,23 +26,26 @@ import java.io.File
 class MainActivity : ComponentActivity() {
 
     private val addMemoryViewModel: AddMemoryViewModel by viewModels {
-        val dao = (application as MemoryApp).database.memoryDao()
-        AddMemoryViewModel.provideFactory(dao, applicationContext)
+        val app = application as MemoryApp
+        AddMemoryViewModel.provideFactory(app.database.memoryDao(), recorder("note.wav")) { file -> QuestionSpeech.transcribe(app, file, tag = "EykonNote") }
     }
 
     private val askQuestionViewModel: AskQuestionViewModel by viewModels {
         val app = application as MemoryApp
         val dao = app.database.memoryDao()
         val askService = AskService(dao) { app.database.openHelper.writableDatabase }
-        // EYKO-179: a spoken question is recorded here and written down on the phone (no Google recogniser, works offline)
+        AskQuestionViewModel.provideFactory(dao, askService::ask, recorder("question.wav")) { file -> QuestionSpeech.transcribe(app, file) }
+    }
+
+    /** EYKO-179: speech is recorded into the cache and written down on the phone (no Google recogniser, works offline). */
+    private fun recorder(name: String): QuestionRecorder {
         val capture = AudioCaptureService()
-        val wav = File(cacheDir, "question.wav")
-        val recorder = object : QuestionRecorder {
+        val wav = File(cacheDir, name)
+        return object : QuestionRecorder {
             override fun start() = capture.startRecording(wav)
             override suspend fun stop() = capture.stopRecording()
             override fun cancel() = capture.cancelRecording()
         }
-        AskQuestionViewModel.provideFactory(dao, askService::ask, recorder) { file -> QuestionSpeech.transcribe(app, file) }
     }
 
     private val videoViewModel: VideoViewModel by viewModels {

@@ -16,8 +16,10 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.io.File
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AddMemoryViewModelTest {
@@ -62,6 +64,65 @@ class AddMemoryViewModelTest {
         assertNotNull(state.errorMessage)
         assertNull(state.savedMessage)
         assertEquals(0, fakeDao.records.size)
+    }
+
+    // ---- EYKO-179: a spoken note, recorded and written down on the phone ----
+
+    private class FakeRecorder : QuestionRecorder {
+        var stops = 0
+        override fun start(): Result<Unit> = Result.success(Unit)
+        override suspend fun stop(): Result<File> = Result.success(File("note.wav")).also { stops++ }
+        override fun cancel() {}
+    }
+
+    private fun voiceModel(rec: FakeRecorder = FakeRecorder(), heard: () -> String) =
+        AddMemoryViewModel(fakeDao, ioDispatcher = testDispatcher, recorder = rec, transcribe = { heard() })
+
+    @Test
+    fun testSpokenNoteIsShownToCheckNotSaved() = runTest {
+        val vm = voiceModel { "my passport is in the blue drawer" }
+        vm.onVoiceTapped()
+        assertEquals(Voice.LISTENING, vm.uiState.value.voice)
+        vm.onVoiceTapped()
+        advanceUntilIdle()
+        val state = vm.uiState.value
+        assertEquals(Voice.IDLE, state.voice)
+        assertEquals("my passport is in the blue drawer", state.inputText)
+        assertEquals("audio", state.currentSourceType)
+        assertEquals(0, fakeDao.records.size) // the person saves it after checking
+        vm.saveMemory()
+        advanceUntilIdle()
+        assertEquals("audio", fakeDao.records.single().sourceType)
+    }
+
+    @Test
+    fun testNothingHeardSaysSoAndKeepsTheText() = runTest {
+        val vm = voiceModel { "" }
+        vm.onInputTextChanged("typed before")
+        vm.onVoiceTapped(); vm.onVoiceTapped()
+        advanceUntilIdle()
+        assertEquals("typed before", vm.uiState.value.inputText)
+        assertTrue(vm.uiState.value.errorMessage!!.startsWith("I did not hear anything"))
+    }
+
+    @Test
+    fun testANoteStopsByItselfAfterTheLimit() = runTest {
+        val rec = FakeRecorder()
+        val vm = voiceModel(rec) { "keys on the hook" }
+        vm.onVoiceTapped()
+        testScheduler.advanceTimeBy(AddMemoryViewModel.MAX_LISTEN_MS + 1)
+        advanceUntilIdle()
+        assertEquals(1, rec.stops)
+        assertEquals("keys on the hook", vm.uiState.value.inputText)
+    }
+
+    @Test
+    fun testATranscriptionFailureIsShown() = runTest {
+        val vm = voiceModel { throw IllegalStateException("speech model missing") }
+        vm.onVoiceTapped(); vm.onVoiceTapped()
+        advanceUntilIdle()
+        assertEquals(Voice.IDLE, vm.uiState.value.voice)
+        assertTrue(vm.uiState.value.errorMessage!!.contains("speech model missing"))
     }
 
     private class FakeMemoryDao : MemoryDao {
