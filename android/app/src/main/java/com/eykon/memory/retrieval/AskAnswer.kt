@@ -26,6 +26,9 @@ data class Proof(
     val quote: String? = null,
     /** The question's word stems this proof's texts contain (EYKO-177): more of them ranks first. */
     val matched: Set<String> = emptySet(),
+    /** The stretch of the video a frame hit covers ([com.eykon.memory.video.SearchWindows]); null for other hits. */
+    val startS: Double? = null,
+    val endS: Double? = null,
 )
 
 /** The answer and the proofs behind it, best first. [found] is false when nothing passed its channel's cut-off. */
@@ -101,7 +104,7 @@ object AskAnswer {
             score[p.key] = (score[p.key] ?: 0.0) + 1.0 / (RRF_K + rank + 1)
             merged[p.key] = merged[p.key]?.let { m ->
                 m.copy(framePath = m.framePath ?: p.framePath, quote = m.quote ?: p.quote, text = m.text ?: p.text, atS = m.atS ?: p.atS,
-                    matched = m.matched + p.matched)
+                    startS = m.startS ?: p.startS, endS = m.endS ?: p.endS, matched = m.matched + p.matched)
             } ?: p
         }
         return merged.values.sortedWith(compareByDescending<Proof> { it.matched.size }.thenByDescending { score.getValue(it.key) })

@@ -198,4 +198,13 @@ class AskAnswerTest {
         assertEquals(listOf(68.0, 17.3), a.proofs.take(2).map { it.atS })
         assertTrue(a.text, a.text.contains("1 min 8 s"))
     }
+
+    @Test
+    fun aFrameHitsWindowSurvivesFusionWithTheWordsSaidThen() {
+        // EYKO-185: the benchmark scores the Ask answer's window, so merging a frame with a transcript hit must keep it
+        val frame = moment("v1", 48.0, "frames", "keys on a table").copy(startS = 40.5, endS = 55.5)
+        val words = moment("v1", 52.0, "video_words", quote = "my keys are here")
+        val top = AskAnswer.fuse(mapOf("video_words" to listOf(words), "frames" to listOf(frame))).single()
+        assertEquals(40.5 to 55.5, top.startS to top.endS)
+    }
 }

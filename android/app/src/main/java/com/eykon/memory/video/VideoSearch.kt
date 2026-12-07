@@ -37,8 +37,8 @@ object VideoSearch {
     /** How many hits a search returns: Phase 1's pool size. */
     const val POOL = 20
 
-    fun frames(db: SupportSQLiteDatabase, text: String, k: Int = POOL): List<FrameHit> =
-        frames(db, text, k) { TextEmbedder.embed(MemoryApp.instance, it) }
+    fun frames(db: SupportSQLiteDatabase, text: String, k: Int = POOL, onlyVideo: String? = null): List<FrameHit> =
+        frames(db, text, k, onlyVideo) { TextEmbedder.embed(MemoryApp.instance, it) }
 
     /**
      * [embed] turns the phrase into a vector of length 1; tests pass their own.
@@ -46,7 +46,7 @@ object VideoSearch {
      * read as id + video + time only, one sort of packed numbers ranks them, and the path and caption
      * are read for the hits alone. Measured before and after on two phones (Head 2 document).
      */
-    fun frames(db: SupportSQLiteDatabase, text: String, k: Int, embed: (String) -> FloatArray): List<FrameHit> {
+    fun frames(db: SupportSQLiteDatabase, text: String, k: Int, onlyVideo: String? = null, embed: (String) -> FloatArray): List<FrameHit> {
         if (text.isBlank()) return emptyList()
         val all = VideoVectors.scores(db, "image_vec", embed(text))
         if (all.ids.isEmpty()) return emptyList()
@@ -55,6 +55,7 @@ object VideoSearch {
         val videos = HashMap<String, Pair<File, String>>()
         db.query("SELECT video_id, file_path, recorded_at FROM videos WHERE status = 'ready'").use { c ->
             while (c.moveToNext()) {
+                if (onlyVideo != null && c.getString(0) != onlyVideo) continue // one video only (EYKO-185 benchmark)
                 // frames.path is relative to the folder that holds every video's own folder
                 val videosDir = File(c.getString(1)).parentFile?.parentFile ?: continue
                 videos[c.getString(0)] = videosDir to c.getString(2)

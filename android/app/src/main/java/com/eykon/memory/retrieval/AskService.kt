@@ -67,7 +67,7 @@ class AskService(private val dao: MemoryDao, private val db: () -> SupportSQLite
             val heard = said(database, h.videoId, h.tS)
             Proof(AskAnswer.videoKey(h.videoId, h.tS), Kind.VIDEO, "frames", AskAnswer.whenText(h.recordedAt, h.tS), text = h.caption,
                 videoId = h.videoId, atS = h.tS, framePath = h.file.absolutePath, quote = heard?.let { AskAnswer.snippet(it, words) },
-                matched = AskAnswer.matched(h.caption, stems) + AskAnswer.matched(heard, stems))
+                matched = AskAnswer.matched(h.caption, stems) + AskAnswer.matched(heard, stems), startS = h.startS, endS = h.endS)
         }
     }
 

@@ -86,4 +86,17 @@ size of the model files.
 
 ## Deviations
 
-(none yet)
+**7 Dec, after the dry run, before the full run (no set C result has been looked at):**
+
+1. *Addition, the question build:* the hook (`src/debug/…/debug/AskBench.kt`, debug builds only), each frame proof's
+   window carried into `Proof` (`startS`/`endS`, kept through fusion; new JVM test) and an optional one-video filter on
+   `VideoSearch.frames` (for measure B). Nothing that processes videos changed. Commit: see the next commit on this
+   branch. The scorer is `src/benchmarks/ego4d_final.py` (`task ego4d-final`).
+2. *Distractors recorded:* before the dry run the phone held the owner's 25 videos (all ready), 8 notes, 4,031 frames.
+3. *Dry run:* clips `a18c5454…` (NLQ, 20 min) and `0e3d78ad…` (VQ, 5 min), processed by build `1ecdaac` in about
+   12 min (≈ 0.5 min per video minute, against 1.4 in October), battery 39 → 36 % on the charger. Hook: 30 questions,
+   0 errors, 1 min. Scorer ran end to end with its numbers hidden; the output file was deleted unread.
+4. *Kept from the dry run:* those two clips stay processed and are part of the full run (same build; processing is
+   not a result). Their questions are asked again in the full run; the dry-run answers are not used.
+5. *Phone storage:* 4.5 GB free, so set C is added one clip at a time and each pushed copy is deleted once the app has
+   its own copy.

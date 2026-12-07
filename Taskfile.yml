@@ -158,6 +158,10 @@ tasks:
     desc: "EYKO-56 — compare the Pixel's run of the Ego4D sample with the laptop copy (give the pulled memories.db and the phone-video-to-clip map.json)"
     cmd: uv run --with open_clip_torch --with onnxruntime python -m src.benchmarks.ego4d_phone_compare {{.CLI_ARGS}}
 
+  ego4d-final:
+    desc: "EYKO-185 — the final Ego4D NLQ run on the phone: write the set C question list, or score the hook's answers"
+    cmd: uv run python -m src.benchmarks.ego4d_final {{.CLI_ARGS}}
+
   eval-perception:
     desc: "EYKO-9 — score the phone's perception results against the hand labels (give perception_bench.json and the labels csv)"
     cmd: uv run python src/benchmarks/perception_score.py {{.CLI_ARGS}}
