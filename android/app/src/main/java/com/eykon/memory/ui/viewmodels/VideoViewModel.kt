@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.eykon.memory.video.LastSeen
 import com.eykon.memory.video.SavedVideo
 import com.eykon.memory.video.UploadException
 import com.eykon.memory.video.VideoCapture
@@ -41,6 +42,8 @@ data class VideoUiState(
     val videos: List<VideoWithJob> = emptyList(),
     /** All saved videos; [videos] holds only the newest of them. */
     val totalVideos: Int = 0,
+    /** The latest sighting of each object (EYKO-135). */
+    val lastSeen: List<LastSeen> = emptyList(),
     /** The open per-video frame sheet, or null when it is closed. */
     val frameSheet: FrameSheetState? = null,
     /** "Your video from 7 Oct is ready to search.", shown once when a video finishes while the app is open. */
@@ -152,11 +155,12 @@ class VideoViewModel(
         watching = viewModelScope.launch {
             do {
                 val (videos, total) = withContext(Dispatchers.IO) { repository.listWithJobs() to repository.count() }
+                val lastSeen = withContext(Dispatchers.IO) { repository.lastSeen() }
                 val ready = videos.filter { it.video.status == "ready" }
                 val fresh = knownReady?.let { known -> ready.firstOrNull { it.video.videoId !in known } }
                 knownReady = ready.map { it.video.videoId }.toSet()
                 val notice = fresh?.let { "Your video from ${NOTICE_DATE.format(Instant.parse(it.video.recordedAt).atZone(ZoneId.systemDefault()))} is ready to search." }
-                _uiState.update { it.copy(videos = videos, totalVideos = total, readyNotice = notice ?: it.readyNotice) }
+                _uiState.update { it.copy(videos = videos, totalVideos = total, lastSeen = lastSeen, readyNotice = notice ?: it.readyNotice) }
                 val busy = videos.any { it.jobStatus == "queued" || it.jobStatus == "running" }
                 if (busy) delay(1000)
             } while (busy)

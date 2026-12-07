@@ -54,6 +54,19 @@ data class VideoFrames(
     val frames: List<VideoFrame>,
 )
 
+/** The newest sighting of one object (EYKO-135): when and where, and the frame that shows it. */
+data class LastSeen(
+    val sightingId: Long,
+    val label: String,
+    /** UTC, as the latest stage stored it. */
+    val seenAt: String,
+    val place: String?,
+    /** The frame picture's full path. */
+    val framePath: String,
+    /** Its second in the video. */
+    val tS: Double,
+)
+
 /** Plain SQL with ? parameters over the app's database, like the laptop's repository.py. */
 class VideoRepository(private val db: () -> SupportSQLiteDatabase) {
 
@@ -154,6 +167,34 @@ class VideoRepository(private val db: () -> SupportSQLiteDatabase) {
         }
         return VideoFrames(decoded = decoded, kept = kept, frames = frames)
     }
+
+    /**
+     * EYKO-135: one row per object, its latest sighting, from ready videos. The things a person carries
+     * ([VideoScene.PERSONAL]) come first, then the rest; newest first inside each group.
+     */
+    fun lastSeen(): List<LastSeen> =
+        db().query(
+            "SELECT s.id, s.label, s.seen_at, s.place, v.file_path, f.path, f.t_s FROM object_sightings s " +
+                "JOIN frames f ON f.id = s.frame_id JOIN videos v ON v.video_id = s.video_id " +
+                "WHERE s.is_latest = 1 AND v.status = 'ready' ORDER BY s.seen_at DESC, s.id DESC",
+        ).use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) {
+                    // frame paths are stored relative to the videos folder, two levels above the video file
+                    val videosDir = File(cursor.getString(4)).parentFile?.parentFile
+                    add(
+                        LastSeen(
+                            sightingId = cursor.getLong(0),
+                            label = cursor.getString(1),
+                            seenAt = cursor.getString(2),
+                            place = if (cursor.isNull(3)) null else cursor.getString(3),
+                            framePath = File(videosDir, cursor.getString(5)).path,
+                            tS = cursor.getDouble(6),
+                        ),
+                    )
+                }
+            }
+        }.sortedBy { it.label !in VideoScene.PERSONAL } // stable: time order stays inside each group
 
     /**
      * EYKO-66: delete one video with everything found in it. False, and nothing changes, while its job is running.

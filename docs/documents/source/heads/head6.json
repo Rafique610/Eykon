@@ -111,7 +111,8 @@
         ["G8", "The text-memory side has an fts4 trigger bug (FTS5 syntax); the same bug was fixed for video texts on 12 Oct.", "EYKO-67", "High", ""],
         ["G12", "Speech tables (transcript_chunks, audio_windows, audio_vec) exist, nothing writes them.", "EYKO-86", "Low", ""],
         ["—", "BM25 keyword search over the index.", "EYKO-21", "—", ""],
-        ["—", "Sound vectors with CLAP (optional).", "EYKO-13", "—", ""]
+        ["—", "Sound vectors with CLAP (optional).", "EYKO-13", "—", ""],
+        ["—", "Latest sighting is stored and never shown.", "EYKO-135", "High", "Video tab \"Last seen\" list On the Infinix (2 clips) 40 of 79 rows right, 22 wrong, 17 unsure (AI-judged); docs/results/2026-12-07-last-seen-list.md."]
       ]}}
     ]},
     {"title": "References", "blocks": [

@@ -111,7 +111,10 @@ fun AskQuestionScreen(viewModel: AskQuestionViewModel, modifier: Modifier = Modi
             }
         }
     }
-    opened?.let { proof -> FrameDialog(proof) { opened = null } }
+    opened?.let { proof ->
+        val at = proof.atS?.let { " · at ${AskAnswer.seconds(it)} into the video" }.orEmpty()
+        FrameDialog(proof.framePath, "${proof.whenText}$at", proof.text) { opened = null }
+    }
 }
 
 @Composable
@@ -135,23 +138,23 @@ private fun ProofCard(proof: Proof, onOpen: () -> Unit) {
 }
 
 @Composable
-private fun FrameImage(path: String?, modifier: Modifier, sampleSize: Int) {
+internal fun FrameImage(path: String?, modifier: Modifier, sampleSize: Int, scale: ContentScale = ContentScale.Crop) {
     val bitmap = remember(path, sampleSize) {
         path?.takeIf { File(it).exists() }?.let { BitmapFactory.decodeFile(it, BitmapFactory.Options().apply { inSampleSize = sampleSize }) }
     }
-    if (bitmap != null) Image(bitmap.asImageBitmap(), contentDescription = "Frame from the video", modifier = modifier, contentScale = ContentScale.Crop)
+    if (bitmap != null) Image(bitmap.asImageBitmap(), contentDescription = "Frame from the video", modifier = modifier, contentScale = scale)
     else Card(modifier, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {}
 }
 
-/** The proof's frame at full size, with when it was. */
+/** One frame at full size, with when it was; also used by the Video tab's "Last seen" list (EYKO-135). */
 @Composable
-private fun FrameDialog(proof: Proof, onClose: () -> Unit) = Dialog(onDismissRequest = onClose) {
+internal fun FrameDialog(framePath: String?, title: String, text: String?, scale: ContentScale = ContentScale.Crop, onClose: () -> Unit) = Dialog(onDismissRequest = onClose) {
     Card(shape = RoundedCornerShape(16.dp)) {
         Column(Modifier.padding(12.dp)) {
-            FrameImage(proof.framePath, Modifier.fillMaxWidth().height(260.dp), sampleSize = 1)
+            FrameImage(framePath, Modifier.fillMaxWidth().height(260.dp), sampleSize = 1, scale = scale)
             Spacer(Modifier.height(8.dp))
-            Text("${proof.whenText}${proof.atS?.let { " · at ${AskAnswer.seconds(it)} into the video" }.orEmpty()}", style = MaterialTheme.typography.labelLarge)
-            proof.text?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            Text(title, style = MaterialTheme.typography.labelLarge)
+            text?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             TextButton(onClick = onClose, modifier = Modifier.align(Alignment.End)) { Text("Close") }
         }
     }

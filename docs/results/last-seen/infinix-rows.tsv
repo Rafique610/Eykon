@@ -1,0 +1,80 @@
+row	label	clip	second	verdict
+1	glasses	2	68.0	right
+2	cell phone	2	63.0	wrong
+3	earbuds	2	55.0	wrong
+4	cell phone	2	55.0	wrong
+5	wallet	2	49.7	right
+6	cell phone	2	47.7	wrong
+7	wallet	2	40.0	right
+8	cell phone	2	29.7	wrong
+9	cell phone	2	29.7	wrong
+10	cell phone	2	24.0	wrong
+11	earbuds	2	17.3	wrong
+12	glasses	2	17.3	right
+13	cell phone	2	5.0	wrong
+14	pen	1	54.3	right
+15	cell phone	1	52.3	right
+16	remote	1	52.3	wrong
+17	keys	1	48.0	right
+18	cell phone	1	48.0	right
+19	pen	1	46.7	wrong
+20	cell phone	1	43.0	right
+21	keys	1	20.7	right
+22	remote	1	20.7	wrong
+23	chair	2	74.0	right
+24	chair	2	74.0	right
+25	chair	2	74.0	unsure
+26	desk	2	74.0	right
+27	chair	2	74.0	unsure
+28	chair	2	74.0	right
+29	dining table	2	74.0	unsure
+30	chair	2	74.0	right
+31	chair	2	74.0	right
+32	chair	2	69.0	unsure
+33	sneakers	2	69.0	right
+34	sneakers	2	69.0	right
+35	desk	2	69.0	right
+36	sneakers	2	69.0	right
+37	chair	2	69.0	right
+38	desk	2	68.0	unsure
+39	desk	2	68.0	right
+40	desk	2	68.0	right
+41	chair	2	68.0	right
+42	dining table	2	68.0	unsure
+43	desk	2	63.0	right
+44	chair	2	63.0	right
+45	dining table	2	63.0	unsure
+46	chair	2	63.0	right
+47	desk	2	59.7	wrong
+48	chair	2	59.7	unsure
+49	chair	2	55.0	right
+50	desk	2	55.0	right
+51	dining table	2	55.0	unsure
+52	desk	2	49.7	right
+53	dining table	2	49.7	unsure
+54	stapler	2	47.7	wrong
+55	book	2	47.7	wrong
+56	chair	2	47.7	unsure
+57	laptop	2	47.7	wrong
+58	chair	2	24.0	unsure
+59	chair	2	17.3	unsure
+60	chair	2	17.3	right
+61	sneakers	1	71.7	right
+62	sneakers	1	71.7	right
+63	cabinet	1	54.3	unsure
+64	desk	1	54.3	right
+65	bird	1	54.3	wrong
+66	bench	1	54.3	unsure
+67	desk	1	52.3	right
+68	blackboard	1	52.3	wrong
+69	desk	1	52.3	right
+70	bench	1	52.3	unsure
+71	blackboard	1	48.0	wrong
+72	blackboard	1	48.0	wrong
+73	desk	1	48.0	right
+74	dog	1	46.7	wrong
+75	airplane	1	43.0	wrong
+76	desk	1	32.7	right
+77	desk	1	20.7	right
+78	desk	1	1.0	right
+79	bench	1	1.0	unsure
