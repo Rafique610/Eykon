@@ -109,7 +109,7 @@
         ["—", "Port any-object crops (YOLOE-11S prompt-free) after timing it on the Pixel.", "EYKO-64", "—", ""],
         ["G5", "The 0.87 cut-off rests on AI-grouped crops; re-score after a person checks them.", "EYKO-72", "High", ""],
         ["G8", "The text-memory side has an fts4 trigger bug (FTS5 syntax); the same bug was fixed for video texts on 12 Oct.", "EYKO-67", "High", ""],
-        ["G12", "Speech tables (transcript_chunks, audio_windows, audio_vec) exist, nothing writes them.", "EYKO-86", "Low", ""],
+        ["G12", "Speech tables (transcript_chunks, audio_windows, audio_vec) exist, nothing writes them.", "EYKO-86", "Low", "Partly closed: audio_segments and transcript_chunks are written (EYKO-7, 8); audio_windows and audio_vec are still empty (sound vectors, EYKO-13, optional)."],
         ["—", "BM25 keyword search over the index.", "EYKO-21", "—", ""],
         ["—", "Sound vectors with CLAP (optional).", "EYKO-13", "—", ""]
       ]}}
