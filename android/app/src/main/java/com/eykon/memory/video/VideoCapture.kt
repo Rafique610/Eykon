@@ -66,7 +66,7 @@ class VideoCapture(
             val read = VideoCopy.hashOnly(open())
             Log.i(TAG, "read $videoId: ${read.bytes} bytes in place in ${read.copyMs} ms (no copy)")
             // file_path names no file here: it only tells the stages where the video's folder is
-            return register(videoId, File(folder, "$videoId.$ext"), read.sha256, uri.toString(), nameOf(uri))
+            return register(videoId, File(folder, "$videoId.$ext"), read.sha256, read.fullSha256, uri.toString(), nameOf(uri))
         } catch (e: Exception) {
             folder.deleteRecursively()
             throw e
@@ -86,7 +86,7 @@ class VideoCapture(
         try {
             val copied = VideoCopy.copyAndHash(open(), file, Long.MAX_VALUE) { context.filesDir.usableSpace }
             Log.i(TAG, "copy $videoId: ${copied.bytes} bytes in ${copied.copyMs} ms (hash ${copied.hashMs} ms)")
-            return register(videoId, file, copied.sha256, sourceUri = null, displayName = null)
+            return register(videoId, file, copied.sha256, copied.fullSha256, sourceUri = null, displayName = null)
         } catch (e: Exception) {
             folder.deleteRecursively()
             throw e
@@ -94,8 +94,9 @@ class VideoCapture(
     }
 
     /** Refuse a duplicate, read the metadata from [sourceUri] (or the copy at [file]), then add the videos row and its job. */
-    private fun register(videoId: String, file: File, sha256: String, sourceUri: String?, displayName: String?): SavedVideo {
-        repository.findByHash(sha256)?.let {
+    private fun register(videoId: String, file: File, sha256: String, fullSha256: String, sourceUri: String?, displayName: String?): SavedVideo {
+        // EYKO-152: the fingerprint is the same with or without the place; videos saved by EYKO-71 hold the hash of every byte, so look for that too
+        (repository.findByHash(sha256) ?: repository.findByHash(fullSha256))?.let {
             throw UploadException("This video is already saved (recorded ${it.recordedAt.take(10)}).")
         }
         val retriever = MediaMetadataRetriever()
