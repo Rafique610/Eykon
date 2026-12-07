@@ -42,7 +42,7 @@ class AskService(private val dao: MemoryDao, private val db: () -> SupportSQLite
             "video_words" to channel("video_words") { videoWords(words) },
             "video_meaning" to channel("video_meaning") { videoMeaning(question, words) },
         )
-        val answer = AskAnswer.answer(lists, DECIDING).copy(ms = (System.nanoTime() - started) / 1_000_000)
+        val answer = AskAnswer.answer(lists, DECIDING, words.size, AskAnswer.isWhere(question)).copy(ms = (System.nanoTime() - started) / 1_000_000)
         Log.i(TAG, "ask \"$question\" words=$words hits=${lists.mapValues { it.value.size }} found=${answer.found} " +
             "proofs=${answer.proofs.map { it.channel }} in ${answer.ms} ms")
         return answer

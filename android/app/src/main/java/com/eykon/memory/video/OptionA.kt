@@ -65,7 +65,7 @@ object OptionA {
             val detections = merge(ObjectDetector.detect(context, bitmap, DETECTOR_CONF), DfineDetector.detect(context, bitmap).filter { it.label != "person" })
             val vector = imageVector ?: ImageEmbedder.embed(context, bitmap)
             val (places, actions) = prompts(context)
-            return perception(detections, bestPrompt(vector, places, PROMPT_MIN), bestPrompt(vector, actions, PROMPT_MIN))
+            return perception(detections, bestPlace(vector, places, detections.map { it.label }.toSet()), bestPrompt(vector, actions, PROMPT_MIN))
         } finally {
             bitmap.recycle()
         }
@@ -111,6 +111,25 @@ object OptionA {
     /** People are counted, not listed: the objects list is for things. */
     internal fun perception(detections: List<Detection>, place: String?, action: String?): Perception =
         Perception(objects = detections.filter { it.label != "person" }, action = action, place = place, people = detections.count { it.label == "person" })
+
+    const val CAR = "inside a car"
+
+    /**
+     * Room furniture the detectors name: a frame showing any of it is not [CAR]. On the Pixel (7 Dec, 113 frames)
+     * MobileCLIP said "inside a car" for 9 frames of our own desk and classroom clips (laps, hands, padded seats), with
+     * shares up to 1.0, so a higher threshold could not tell them apart; 5 of the 9 showed a desk or chair.
+     */
+    val ROOM_FURNITURE = setOf("desk", "chair", "dining table", "dinning table", "cabinet", "bed", "couch", "sofa", "blackboard", "bench", "bookshelf")
+
+    /** The place phrase, as [bestPrompt], but a frame with [ROOM_FURNITURE] in [labels] picks among the other places. */
+    internal fun bestPlace(imageVector: FloatArray, places: Prompts, labels: Set<String>, minP: Float = PROMPT_MIN): String? {
+        val p = probabilities(imageVector, places.vectors)
+        val car = places.texts.indexOf(CAR)
+        if (car >= 0 && labels.any { it in ROOM_FURNITURE }) p[car] = 0f
+        val sum = p.sum()
+        val best = p.indices.maxBy { p[it] }
+        return if (sum > 0f && p[best] / sum >= minP) places.texts[best] else null
+    }
 
     /** The phrase that fits the picture best, or nothing when even the best one is below [minP]. */
     internal fun bestPrompt(imageVector: FloatArray, prompts: Prompts, minP: Float): String? {

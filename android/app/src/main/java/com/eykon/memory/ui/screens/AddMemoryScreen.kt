@@ -1,5 +1,6 @@
 package com.eykon.memory.ui.screens
 
+import com.eykon.memory.retrieval.AskAnswer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -277,7 +278,7 @@ private fun MemoryItemCard(memory: MemoryRecord) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = memory.timestamp.take(19).replace('T', ' '),
+                    text = AskAnswer.whenText(memory.timestamp),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
