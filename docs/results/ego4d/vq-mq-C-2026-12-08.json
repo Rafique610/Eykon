@@ -1,0 +1,526 @@
+{
+ "date": "2026-12-08",
+ "set": "C",
+ "phone": {
+  "vq": {
+   "success": 10.4,
+   "seen": 2.1,
+   "n": 48,
+   "per_question": {
+    "593a5700-05d7-46ba-a2c2-c5150b514144#0": {
+     "success": false,
+     "seen": false
+    },
+    "593a5700-05d7-46ba-a2c2-c5150b514144#1": {
+     "success": false,
+     "seen": false
+    },
+    "593a5700-05d7-46ba-a2c2-c5150b514144#2": {
+     "success": false,
+     "seen": false
+    },
+    "593a5700-05d7-46ba-a2c2-c5150b514144#3": {
+     "success": false,
+     "seen": false
+    },
+    "593a5700-05d7-46ba-a2c2-c5150b514144#4": {
+     "success": false,
+     "seen": false
+    },
+    "593a5700-05d7-46ba-a2c2-c5150b514144#5": {
+     "success": false,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#6": {
+     "success": false,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#7": {
+     "success": false,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#8": {
+     "success": false,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#9": {
+     "success": false,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#10": {
+     "success": false,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#11": {
+     "success": false,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#12": {
+     "success": false,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#13": {
+     "success": false,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#14": {
+     "success": true,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#15": {
+     "success": false,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#16": {
+     "success": true,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#17": {
+     "success": false,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#18": {
+     "success": false,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#19": {
+     "success": true,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#20": {
+     "success": false,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#21": {
+     "success": false,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#22": {
+     "success": false,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#23": {
+     "success": false,
+     "seen": false
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#24": {
+     "success": false,
+     "seen": false
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#25": {
+     "success": false,
+     "seen": false
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#26": {
+     "success": false,
+     "seen": false
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#27": {
+     "success": false,
+     "seen": false
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#28": {
+     "success": true,
+     "seen": true
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#29": {
+     "success": true,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#30": {
+     "success": false,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#31": {
+     "success": false,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#32": {
+     "success": false,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#33": {
+     "success": false,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#34": {
+     "success": false,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#35": {
+     "success": false,
+     "seen": false
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#36": {
+     "success": false,
+     "seen": false
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#37": {
+     "success": false,
+     "seen": false
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#38": {
+     "success": false,
+     "seen": false
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#39": {
+     "success": false,
+     "seen": false
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#40": {
+     "success": false,
+     "seen": false
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#41": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#42": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#43": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#44": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#45": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#46": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#47": {
+     "success": false,
+     "seen": false
+    }
+   },
+   "success wilson_95": [
+    4.5,
+    22.1
+   ],
+   "seen wilson_95": [
+    0.4,
+    10.9
+   ]
+  },
+  "mq": {
+   "summary": {
+    "instances": 8,
+    "found": 0.0,
+    "R@1 tIoU>=0.5": 0.0,
+    "precision": 0.0,
+    "F1": 0.0
+   },
+   "classes": {
+    "use_phone": {
+     "area": "actions",
+     "ours": "not covered",
+     "n": 3,
+     "found": null,
+     "R@1 tIoU>=0.5": null
+    },
+    "\"cut_/_chop_/_slice_a_vegetable,_fruit,_or_meat\"": {
+     "area": "actions",
+     "ours": "not covered",
+     "n": 3,
+     "found": null,
+     "R@1 tIoU>=0.5": null
+    },
+    "converse_/_interact_with_someone": {
+     "area": "social",
+     "ours": "talking to someone",
+     "n": 2,
+     "found": 0.0,
+     "R@1 tIoU>=0.5": 0.0
+    }
+   },
+   "precision by action": {
+    "cooking": {
+     "labelled frames": 20,
+     "precision": 0.0
+    },
+    "eating": {
+     "labelled frames": 14,
+     "precision": 0.0
+    },
+    "walking": {
+     "labelled frames": 4,
+     "precision": 0.0
+    },
+    "reading": {
+     "labelled frames": 3,
+     "precision": 0.0
+    }
+   }
+  }
+ },
+ "laptop October": {
+  "vq": {
+   "success": 12.5,
+   "seen": 4.2,
+   "n": 48,
+   "per_question": {
+    "593a5700-05d7-46ba-a2c2-c5150b514144#0": {
+     "success": false,
+     "seen": false
+    },
+    "593a5700-05d7-46ba-a2c2-c5150b514144#1": {
+     "success": false,
+     "seen": false
+    },
+    "593a5700-05d7-46ba-a2c2-c5150b514144#2": {
+     "success": false,
+     "seen": false
+    },
+    "593a5700-05d7-46ba-a2c2-c5150b514144#3": {
+     "success": false,
+     "seen": false
+    },
+    "593a5700-05d7-46ba-a2c2-c5150b514144#4": {
+     "success": false,
+     "seen": false
+    },
+    "593a5700-05d7-46ba-a2c2-c5150b514144#5": {
+     "success": false,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#6": {
+     "success": false,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#7": {
+     "success": false,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#8": {
+     "success": false,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#9": {
+     "success": true,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#10": {
+     "success": false,
+     "seen": false
+    },
+    "0e3d78ad-5b33-4665-87ef-03f29b6e7496#11": {
+     "success": false,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#12": {
+     "success": false,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#13": {
+     "success": false,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#14": {
+     "success": true,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#15": {
+     "success": false,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#16": {
+     "success": true,
+     "seen": false
+    },
+    "3f5ab2f6-9535-430c-b076-2895cb30180f#17": {
+     "success": false,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#18": {
+     "success": false,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#19": {
+     "success": false,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#20": {
+     "success": false,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#21": {
+     "success": false,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#22": {
+     "success": false,
+     "seen": false
+    },
+    "47096f65-7c35-4df0-bbd5-f655b599bcca#23": {
+     "success": false,
+     "seen": false
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#24": {
+     "success": false,
+     "seen": false
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#25": {
+     "success": false,
+     "seen": false
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#26": {
+     "success": false,
+     "seen": false
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#27": {
+     "success": false,
+     "seen": false
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#28": {
+     "success": true,
+     "seen": true
+    },
+    "01826813-9c64-4652-8419-85e278d745b3#29": {
+     "success": false,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#30": {
+     "success": false,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#31": {
+     "success": false,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#32": {
+     "success": false,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#33": {
+     "success": false,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#34": {
+     "success": true,
+     "seen": false
+    },
+    "2b887413-c1ef-4257-9524-0be974fd47a8#35": {
+     "success": false,
+     "seen": false
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#36": {
+     "success": false,
+     "seen": false
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#37": {
+     "success": false,
+     "seen": false
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#38": {
+     "success": true,
+     "seen": true
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#39": {
+     "success": false,
+     "seen": false
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#40": {
+     "success": false,
+     "seen": false
+    },
+    "238fee0d-53d9-43d3-af22-70f3a4a8b642#41": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#42": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#43": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#44": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#45": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#46": {
+     "success": false,
+     "seen": false
+    },
+    "4824dd02-d793-4843-b083-524c4ddc9984#47": {
+     "success": false,
+     "seen": false
+    }
+   },
+   "success wilson_95": [
+    5.9,
+    24.7
+   ],
+   "seen wilson_95": [
+    1.2,
+    14.0
+   ]
+  },
+  "mq": {
+   "summary": {
+    "instances": 8,
+    "found": 0.0,
+    "R@1 tIoU>=0.5": 0.0,
+    "precision": 0.0,
+    "F1": 0.0
+   },
+   "classes": {
+    "use_phone": {
+     "area": "actions",
+     "ours": "not covered",
+     "n": 3,
+     "found": null,
+     "R@1 tIoU>=0.5": null
+    },
+    "\"cut_/_chop_/_slice_a_vegetable,_fruit,_or_meat\"": {
+     "area": "actions",
+     "ours": "not covered",
+     "n": 3,
+     "found": null,
+     "R@1 tIoU>=0.5": null
+    },
+    "converse_/_interact_with_someone": {
+     "area": "social",
+     "ours": "talking to someone",
+     "n": 2,
+     "found": 0.0,
+     "R@1 tIoU>=0.5": 0.0
+    }
+   },
+   "precision by action": {
+    "cooking": {
+     "labelled frames": 16,
+     "precision": 0.0
+    },
+    "eating": {
+     "labelled frames": 18,
+     "precision": 0.0
+    },
+    "talking to someone": {
+     "labelled frames": 2,
+     "precision": 0.0
+    },
+    "walking": {
+     "labelled frames": 9,
+     "precision": 0.0
+    },
+    "reading": {
+     "labelled frames": 5,
+     "precision": 0.0
+    }
+   }
+  }
+ }
+}

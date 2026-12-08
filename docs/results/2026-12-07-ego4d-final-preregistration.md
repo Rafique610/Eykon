@@ -123,3 +123,13 @@ size of the model files.
     (`isFrozen=true`) and nothing was asked for 20 min. Opening Eykon on screen unfroze it; the same hook then asked all
     364 questions by 17:29 (0 errors, every question's clip found). No code, constant or question changed. Answers and
     database were pulled at 17:30 and scored once.
+
+**8 Dec, after the NLQ results were read:**
+
+12. *VQ and MQ scored late:* they were not ready by the first write-up.
+    - They were scored afterwards from the database pulled at 17:30, by the rules above, exactly as `ego4d_eval.py`
+      writes them.
+    - The only code change feeds the phone's stored sightings and actions into those same functions
+      (`task ego4d-final -- vqmq`). The laptop run is scored by the same call.
+    - MQ counts each moment's primary label, as October did: 20 of the 26 labels.
+    - These two tasks were not used to decide anything.

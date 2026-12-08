@@ -142,11 +142,12 @@ def frame_at(uid: str, t: float) -> np.ndarray:
     return frame
 
 
-def vq() -> dict:
+def vq(run=run_of) -> dict:
+    """run(uid) gives (kept, image, crops); by default the laptop pipeline's, ego4d_final passes the phone's."""
     session = ort.InferenceSession(str(MODELS["clip"]), providers=["CPUExecutionProvider"])
     rows = []
     for uid, clip in clips("vq").items():
-        kept, _, crops = run_of(uid)
+        kept, _, crops = run(uid)
         fps = clip["clip_fps"]
         for ann in clip["annotations"]:
             for q in ann["query_sets"].values():
@@ -173,14 +174,14 @@ def vq() -> dict:
                                     "per_question": {r["q"]: {"success": r["success"], "seen": r["seen"]} for r in rows}}}
 
 
-def mq(actions=None, mapping: dict | None = None) -> dict:
+def mq(actions=None, mapping: dict | None = None, run=run_of) -> dict:
     """actions(uid, kept) gives one action (or None) per kept frame; by default the app's stored one (EYKO-60 passes its own)."""
     mapping = mapping or MAP
     per = defaultdict(list)
     precision = defaultdict(lambda: [0, 0])
     total = [0, 0]
     for uid, clip in clips("moments").items():
-        kept, _, _ = run_of(uid)
+        kept, _, _ = run(uid)
         labels = actions(uid, kept) if actions else [k["action"] for k in kept]
         kept = [dict(k, action=a) for k, a in zip(kept, labels, strict=True)]
         truth = [(lab["label"], lab["start_time"], lab["end_time"]) for a in clip["annotations"] for lab in a["labels"] if lab.get("primary", True)]

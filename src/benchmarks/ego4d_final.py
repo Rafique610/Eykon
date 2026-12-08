@@ -4,6 +4,9 @@
                                              writes docs/results/ego4d/<name>-C-<date>.json (scores only, no Ego4D text)
     task ego4d-final -- official <answers.jsonl> <out.json>
                                              measure B in the format of Ego4D's own NLQ scorer, for the scorer check
+    task ego4d-final -- vqmq <pulled memories.db>
+                                             VQ (last seen) and MQ (actions) on set C, as ego4d_eval.py scores them, from
+                                             the phone's stored sightings and actions and from the laptop run
 
 answers.jsonl comes from the debug hook (AskBench): "a" is the Ask screen's answer (measure A), "b" the frame search
 over the question's own video (measure B). Question ids are "<clip uid>#<n>", n counted as in ego4d_eval.py.
@@ -173,6 +176,39 @@ def official(answers_path: str, out_path: str) -> None:
     print(f"{len(results)} predictions -> {out_path}")
 
 
+def phone_run(db_path: str):
+    """The phone's stored data per clip in ego4d_eval's run_of shape: kept frames (time, action, objects) and crop vectors."""
+    import numpy as np
+    db = sqlite3.connect(db_path)
+    ids = {name[:-4]: vid for vid, name in db.execute("SELECT video_id, display_name FROM videos") if name}
+
+    def run(uid: str):
+        frames = {fid: {"t": t, "action": action, "objects": []} for fid, t, action in db.execute(
+            "SELECT f.id, f.t_s, s.action FROM frames f LEFT JOIN scene_records s ON s.frame_id = f.id "
+            "WHERE f.video_id = ? AND f.kept = 1 ORDER BY f.t_s", (ids[uid],))}
+        crops = []
+        for fid, blob in db.execute("SELECT frame_id, embedding FROM object_sightings WHERE video_id = ? ORDER BY id", (ids[uid],)):
+            frames[fid]["objects"].append({"crop": len(crops)})
+            crops.append(np.frombuffer(blob, "<f4"))
+        return list(frames.values()), None, np.array(crops).reshape(-1, 512)
+    return run
+
+
+def vqmq(db_path: str) -> None:
+    from src.benchmarks import ego4d_eval
+    ego4d_eval.SET = "C"
+    result = {"date": datetime.date.today().isoformat(), "set": "C"}
+    for who, run in (("phone", phone_run(db_path)), ("laptop October", ego4d_eval.run_of)):
+        v = ego4d_eval.vq(run)["objects (last seen)"]
+        for k in ("success", "seen"):
+            v[f"{k} wilson_95"] = wilson(v[k] / 100, v["n"])
+        result[who] = {"vq": v, "mq": ego4d_eval.mq(run=run)}
+        print(who, {k: x for k, x in v.items() if k != "per_question"}, result[who]["mq"]["summary"])
+    out = OUT / f"vq-mq-C-{result['date']}.json"
+    out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+    print("->", out)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "questions":
         write_questions()
@@ -180,5 +216,7 @@ if __name__ == "__main__":
         score(*sys.argv[2:])
     elif sys.argv[1] == "official":
         official(*sys.argv[2:])
+    elif sys.argv[1] == "vqmq":
+        vqmq(*sys.argv[2:])
     else:
         raise SystemExit(__doc__)
