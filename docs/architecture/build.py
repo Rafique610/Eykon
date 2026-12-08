@@ -149,7 +149,7 @@ def simple():
 
 def technical():
     p = Page("2. Technical map", "Technical architecture of the Android app",
-             "Read top to bottom: screens → logic → models → storage. Pages 4 to 11 open up each part.", 1250)
+             "Read top to bottom: screens → logic → models → storage. Pages 4 to 11 open up each part; page 12 lists the models.", 1250)
 
     def band(title, y, h):
         p.box("band", title, 40, y, 1170, h)
@@ -313,8 +313,8 @@ def pictures():
         dict(step=("Stage 4: write a caption", "Personal things are named first; actions are smoothed over 6 s.", "VideoScene"),
              saved="scene_records", why="A caption can be searched by words."),
         dict(step=("Stage 5: small things", "Only frames that look likely (0.15) go to YOLOE, which looks for keys, earbuds and the like.", "VideoSmallObjects · YoloeDetector"),
-             saved="scene_records updated", why="The common detectors cannot name these, and YOLOE is the largest detector (111 MB)."),
-        dict(step=("Stage 6: store picture numbers", "One 512-number vector per kept frame.", "VideoEmbedImages · VideoVectors"),
+             saved="scene_records updated", why="The common detectors cannot name these. On everyday video the gate runs YOLOE on only 15 to 20 % of frames."),
+        dict(step=("Stage 6: store picture numbers", "One 512-number MobileCLIP-S2 vector per kept frame.", "VideoEmbedImages · VideoVectors"),
              saved="image_vec", why="This is what lets a typed phrase find a picture with no caption word in it."),
     ])
 
@@ -340,7 +340,7 @@ def index():
              why="Keywords find exact words; meaning vectors find similar wording. The phone's SQLite has FTS4, not FTS5."),
         dict(step=("Stage 10: check the links", "Every row must have its partner and a time inside the video.", "VideoLink"),
              exit="Any problem fails the job", why="An answer must never point at proof that does not exist."),
-        dict(step=("Stage 11: latest sighting", "Each detected object is cut out and compared; same label with similarity 0.87 or more is the same thing.", "VideoLatest"),
+        dict(step=("Stage 11: latest sighting", "Each detected object is cut out and compared with MobileCLIP-S2; same label with similarity 0.87 or more is the same thing.", "VideoLatest"),
              saved="object_sightings", why="Meant for “where did I last see it?”. No screen or search reads it yet."),
         dict(step=("Stage 12: finish", "The video is marked ready; pictures of dropped frames are deleted.", "VideoPipeline"),
              saved="videos: ready", why="Saves storage."),
@@ -356,7 +356,7 @@ def ask():
         dict(step=("Ask", "Typed, or spoken and written down on the phone (page 11).", "AskQuestionScreen"), kind="person"),
         dict(step=("Take the important words", "“Where are my keys” → keys.", "AskAnswer.contentWords")),
         dict(step=("Search 1: notes", "Keyword search of your notes.", "AskService.notes"), saved="memories_fts"),
-        dict(step=("Search 2: pictures", "The words become 512 numbers and are compared with every kept frame.", "VideoSearch · TextEmbedder · eykonvec.c"),
+        dict(step=("Search 2: pictures", "MobileCLIP-S2 text turns the words into 512 numbers, compared with every kept frame.", "VideoSearch · TextEmbedder · eykonvec.c"),
              saved="image_vec", exit="Matches under 0.2407 are ignored", why="Without a cut-off there is always a “closest” picture, even for a dog that was never filmed."),
         dict(step=("Search 3: video words", "Keyword search of captions and transcripts.", "AskService.videoWords"), saved="video_texts_fts"),
         dict(step=("Search 4: video meaning", "bge-small finds similar wording.", "AskService.videoMeaning"), saved="text_vec",
@@ -382,7 +382,47 @@ def voice():
     ])
 
 
-PAGES = [simple(), technical(), thinking(), intake(), queue(), frames(), pictures(), sound(), index(), ask(), voice()]
+def models():
+    p = Page("12. Models", "The models in the pipeline",
+             "Eight model files, about 990 MB, run by ONNX Runtime on the phone's CPU. Copied to the phone by hand, not packed inside the app.", 1250)
+    X = ((40, 220), (290, 270), (590, 180), (800, 440))
+    for (x, w), head in zip(X, ("Model", "Where it is used", "Size and licence", "Why this one (what is recorded)")):
+        p.box("head", head, x, 104, w, 20)
+    rows = [
+        ("MobileCLIP-S2 image", "Picture → 512 numbers. Repeat check (page 6), place and action, picture search, object crops (pages 7 and 9).",
+         "143 MB. Apple research licence: research and academic use only.",
+         "We found no recorded comparison with another picture model."),
+        ("MobileCLIP-S2 text", "Question words → 512 numbers, compared with the picture numbers (page 10, search 2).",
+         "254 MB. Same licence.", "It is the partner of the image model: both give numbers that can be compared with each other."),
+        ("YOLOX-Tiny", "Stage 4: common objects and the number of people.", "20 MB. Apache-2.0.",
+         "Found 18 of 32 everyday things in our frames; the smaller Nano found 4."),
+        ("D-FINE S (Objects365)", "Stage 4: a second detector with a longer list of things (365).", "42 MB. Apache-2.0.",
+         "Objects365 was the best fixed-list option with a free licence (14 October test)."),
+        ("YOLOE-11L", "Stage 5: keys and earbuds, only on frames MobileCLIP flags.", "111 MB. AGPL-3.0: academic use only.",
+         "Replaced OWLv2: on the Pixel 2.3 s a frame against 13.3 s, about 570 MB of memory against 5 GB. Its word list is fixed when exported."),
+        ("Silero VAD", "Finds where someone is speaking (pages 8 and 11).", "0.6 MB. MIT.",
+         "Found 84 % of speech time; a loudness rule found 52 %."),
+        ("Moonshine base (int8)", "Writes speech as text (pages 8 and 11). English only.", "287 MB. MIT.",
+         "3.4 % word errors on read speech, best of those tried. Moonshine tiny is the fallback if base is too slow."),
+        ("bge-small-en-v1.5", "Text → 384 numbers for captions, transcripts and questions (pages 9 and 10).", "133 MB. MIT.",
+         "The same model the laptop prototype used; the phone's copy was checked against it."),
+    ]
+    y = 134
+    for name, use, size, why in rows:
+        h = max(height([use], 270), height([size], 180), height([why], 440))
+        p.box("model", label(name), X[0][0], y, X[0][1], h, raw=True, extra="fontSize=13;")
+        p.box("step", use, X[1][0], y, X[1][1], h)
+        p.box("screen", size, X[2][0], y, X[2][1], h)
+        p.box("why", why, X[3][0], y, X[3][1], h)
+        y += h + 14
+    p.box("warn", label("Before any public release", "MobileCLIP (research only) and YOLOE (AGPL) would have to be replaced or re-licensed."),
+          40, y + 8, 1200, 52, raw=True)
+    p.box("why", label("Not part of the pipeline", "Gemma 4 (a language model) is only an optional last resort; no answer or caption in the app comes from it."),
+          40, y + 74, 1200, 52, raw=True)
+    return p
+
+
+PAGES = [simple(), technical(), thinking(), intake(), queue(), frames(), pictures(), sound(), index(), ask(), voice(), models()]
 
 VIEWER = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Eykon architecture</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>
