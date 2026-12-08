@@ -1,0 +1,799 @@
+--------- beginning of system
+12-01 20:40:24.256 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: SVC ; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PUSH_MESSAGING; tempAllowListReason:<20f2f7c com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:40:24.269 W/ActivityManager( 1674): Foreground service started from background can not have location/camera/microphone access: service com.whatsapp/.messaging.service.GcmFGService
+12-01 20:40:24.269 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: FGS ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PROC_STATE_FGS; tempAllowListReason:<20f2f7c com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:41:07.939 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: SVC ; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PUSH_MESSAGING; tempAllowListReason:<140e28f com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:41:07.949 W/ActivityManager( 1674): Foreground service started from background can not have location/camera/microphone access: service com.whatsapp/.messaging.service.GcmFGService
+12-01 20:41:07.949 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: FGS ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PROC_STATE_FGS; tempAllowListReason:<140e28f com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:42:12.779 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 20:42:12.935 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 20:42:27.907 W/ActivityManager( 1674): Stopping service due to app idle: u0a320 -2m3s643ms com.whatsapp/.messageservice.messaging.MessageService
+12-01 20:42:36.274 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: SVC ; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PUSH_MESSAGING; tempAllowListReason:<8bb2381 com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:42:36.289 W/ActivityManager( 1674): Foreground service started from background can not have location/camera/microphone access: service com.whatsapp/.messaging.service.GcmFGService
+12-01 20:42:36.289 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: FGS ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PROC_STATE_FGS; tempAllowListReason:<8bb2381 com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:43:56.255 W/ActivityManager( 1674): Stopping service due to app idle: u0a320 -1m19s986ms com.whatsapp/.messageservice.messaging.MessageService
+12-01 20:46:35.312 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10320, SourcePkg: null, TargetUid: 10320, TargetPkg: com.whatsapp
+12-01 20:46:35.335 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: SVC ; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PUSH_MESSAGING; tempAllowListReason:<6d42c53 com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:46:35.348 W/ActivityManager( 1674): Foreground service started from background can not have location/camera/microphone access: service com.whatsapp/.messaging.service.GcmFGService
+12-01 20:46:35.348 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: FGS ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PROC_STATE_FGS; tempAllowListReason:<6d42c53 com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:46:59.009 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10087, SourcePkg: null, TargetUid: 10087, TargetPkg: com.android.mtp
+12-01 20:47:01.408 I/ActivityManager( 1674): Start proc 32321:com.broadwaypizza.app/u0a364 for broadcast {com.broadwaypizza.app/io.invertase.firebase.messaging.ReactNativeFirebaseMessagingReceiver}
+12-01 20:47:12.629 W/ActivityManager( 1674): pid 8734 com.google.android.gms sent binder code 2 with flags 1 and got error -32
+12-01 20:47:15.293 I/ActivityManager( 1674): Start proc 32499:com.google.android.apps.photos:mediametadataservice/u0a225 for bound-service {com.google.android.apps.photos/com.google.android.apps.photos.mediametadataservice.MediaMetadataService}
+12-01 20:47:55.303 W/ActivityManager( 1674): Stopping service due to app idle: u0a320 -1m19s962ms com.whatsapp/.messageservice.messaging.MessageService
+12-01 20:48:09.394 W/ActivityManager( 1674): Stopping service due to app idle: u0a322 -19m12s430ms com.spotify.music/com.spotify.musicappplatform.state.foregroundkeeperservice.impl.ForegroundKeeperService
+12-01 20:48:15.971 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=22880 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 20:48:15.973 E/ActivityManager( 1674): Background started FGS: Disallowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: RCVR; uidBFSL: n/a; BFGS denied: true; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:DENIED; tempAllowListReason:<null>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:48:15.974 W/ActivityManager( 1674): startForegroundService() not allowed: service com.whatsapp/.messaging.service.GcmFGService; [callingPackage: com.whatsapp; callingUid: 10320; uidState: RCVR; uidBFSL: n/a; BFGS denied: true; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:DENIED; tempAllowListReason:<null>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:48:16.627 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=22880 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 20:51:18.104 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 20:51:46.211 I/ActivityManager( 1674): Start proc 960:com.supercell.clashroyale/u0a359 for next-top-activity {com.supercell.clashroyale/com.supercell.titan.GameApp}
+12-01 20:51:46.965 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 20:51:46.965 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 20:51:47.795 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10202, SourcePkg: null, TargetUid: 10202, TargetPkg: com.google.android.youtube
+12-01 20:51:47.799 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 20:51:47.799 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 20:51:48.754 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 20:51:48.754 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 20:51:48.861 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 20:51:49.852 W/ActivityManager( 1674): pid 960 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 20:51:53.191 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.spotify.music; callingUid: 10322; uidState: TOP ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { xflg=0x4 cmp=com.spotify.music/com.spotify.musicappplatform.state.foregroundkeeperservice.impl.ForegroundKeeperService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; allowWiu:12; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:51:53.662 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 20:51:55.031 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 20:51:55.035 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 20:52:01.083 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 20:52:01.207 W/ActivityManager( 1674): pid 9798 com.android.vending:background sent binder code 1 with flags 1 and got error -32
+12-01 20:52:02.033 W/ActivityManager( 1674): pid 960 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 20:52:11.750 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 20:52:15.476 I/ActivityManager( 1674): Process com.google.android.googlequicksearchbox:googleapp (pid 10272) has died: cch  +40 CACC
+12-01 20:52:15.480 W/ActivityManager( 1674): Scheduling restart of crashed service com.google.android.googlequicksearchbox/com.google.frameworks.client.data.android.server.tiktok.search.GoogleappProcessEndpointService in 1000ms for connection
+12-01 20:52:16.208 W/ActivityManager( 1674): Rescheduling restart of crashed service com.google.android.googlequicksearchbox/com.google.frameworks.client.data.android.server.tiktok.search.GoogleappProcessEndpointService in 29273ms for mem-pressure-event
+12-01 20:52:17.453 W/ActivityManager( 1674): Rescheduling restart of crashed service com.google.android.googlequicksearchbox/com.google.frameworks.client.data.android.server.tiktok.search.GoogleappProcessEndpointService in 8026ms for mem-pressure-event
+12-01 20:52:20.370 W/ActivityManager( 1674): Rescheduling restart of crashed service com.google.android.googlequicksearchbox/com.google.frameworks.client.data.android.server.tiktok.search.GoogleappProcessEndpointService in 0ms for mem-pressure-event
+12-01 20:52:23.954 W/ActivityManager( 1674): Stopping service due to app idle: u0a320 -4m7s985ms com.whatsapp/.messageservice.messaging.MessageService
+12-01 20:52:24.922 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=22880 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 20:52:33.106 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 20:52:36.666 I/ActivityManager( 1674): Start proc 3232:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0i596 for bound-service {com.google.android.apps.nbu.files/com.google.android.libraries.documents.common.service.PdfRendererService}
+12-01 20:52:37.044 I/ActivityManager( 1674): Killing 3232:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0a126i596 (adj 0): isolated not needed
+12-01 20:52:45.689 I/ActivityManager( 1674): Start proc 3412:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0i597 for bound-service {com.google.android.apps.nbu.files/com.google.android.libraries.documents.common.service.PdfRendererService}
+12-01 20:52:45.979 I/ActivityManager( 1674): Killing 3412:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0a126i597 (adj 0): isolated not needed
+12-01 20:52:56.073 W/ActivityManager( 1674): pid 12300 com.google.android.googlequicksearchbox:search sent binder code 2 with flags 1 and got error -32
+12-01 20:52:56.082 I/ActivityManager( 1674): Start proc 3670:com.google.android.googlequicksearchbox:googleapp/u0a191 for bound-service {com.google.android.googlequicksearchbox/com.google.frameworks.client.data.android.server.tiktok.search.GoogleappProcessEndpointService}
+12-01 20:52:56.504 I/ActivityManager( 1674): Process com.google.android.googlequicksearchbox:search (pid 12300) has died: cch CAC 
+12-01 20:52:56.510 W/ActivityManager( 1674): pid 19054 com.google.android.googlequicksearchbox:interactor sent binder code 2 with flags 1 and got error -32
+12-01 20:52:56.510 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 12300
+12-01 20:53:04.480 I/ActivityManager( 1674): Start proc 3853:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0i598 for bound-service {com.google.android.apps.nbu.files/com.google.android.libraries.documents.common.service.PdfRendererService}
+12-01 20:53:05.112 I/ActivityManager( 1674): Killing 3853:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0a126i598 (adj 0): isolated not needed
+12-01 20:53:56.585 I/ActivityManager( 1674): Start proc 3935:com.android.vending:quick_launch/u0a143 for bound-service {com.android.vending/com.google.frameworks.client.data.android.server.play.QuickLaunchProcessEndpointService}
+12-01 20:54:00.309 I/ActivityManager( 1674): Start proc 3995:com.google.android.googlequicksearchbox:search/u0a191 for bound-service {com.google.android.googlequicksearchbox/androidx.work.multiprocess.RemoteWorkManagerService}
+12-01 20:54:01.349 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10191, TargetPkg: com.google.android.googlequicksearchbox
+12-01 20:54:01.851 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10191, TargetPkg: com.google.android.googlequicksearchbox
+12-01 20:54:50.095 I/ActivityManager( 1674): Start proc 4364:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0i599 for bound-service {com.google.android.apps.nbu.files/com.google.android.libraries.documents.common.service.PdfRendererService}
+12-01 20:54:50.521 I/ActivityManager( 1674): Killing 4364:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0a126i599 (adj 0): isolated not needed
+12-01 20:54:53.562 I/ActivityManager( 1674): Start proc 4400:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0i600 for bound-service {com.google.android.apps.nbu.files/com.google.android.libraries.documents.common.service.PdfRendererService}
+12-01 20:54:53.948 I/ActivityManager( 1674): Killing 4400:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0a126i600 (adj 0): isolated not needed
+12-01 20:54:55.548 I/ActivityManager( 1674): Start proc 4476:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0i601 for bound-service {com.google.android.apps.nbu.files/com.google.android.libraries.documents.common.service.PdfRendererService}
+12-01 20:54:55.789 I/ActivityManager( 1674): Killing 4476:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0a126i601 (adj 0): isolated not needed
+12-01 20:54:57.639 I/ActivityManager( 1674): Start proc 4606:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0i602 for bound-service {com.google.android.apps.nbu.files/com.google.android.libraries.documents.common.service.PdfRendererService}
+12-01 20:54:58.075 I/ActivityManager( 1674): Killing 4606:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0a126i602 (adj 0): isolated not needed
+12-01 20:55:00.454 I/ActivityManager( 1674): Start proc 4639:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0i603 for bound-service {com.google.android.apps.nbu.files/com.google.android.libraries.documents.common.service.PdfRendererService}
+12-01 20:55:00.670 I/ActivityManager( 1674): Killing 4639:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0a126i603 (adj 0): isolated not needed
+12-01 20:55:05.676 I/ActivityManager( 1674): Killing 8374:com.google.android.apps.nbu.files/u0a126 (adj 250): remove task
+12-01 20:55:05.930 W/ActivityManager( 1674): Scheduling restart of crashed service com.google.android.apps.nbu.files/androidx.work.impl.background.systemjob.SystemJobService in 1000ms for connection
+12-01 20:55:05.934 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 8374
+12-01 20:55:06.085 I/ActivityManager( 1674): Start proc 4834:com.google.android.apps.nbu.files/u0a126 for bound-service {com.google.android.apps.nbu.files/androidx.work.impl.background.systemjob.SystemJobService}
+12-01 20:55:06.422 W/ActivityManager( 1674): pid 9798 com.android.vending:background sent binder code 1 with flags 1 and got error -32
+12-01 20:55:11.185 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.android.vending; callingUid: 10143; uidState: TOP ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { act=com.google.android.finsky.BIND_DOWNLOAD_SERVICE xflg=0x4 pkg=com.android.vending (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; allowWiu:12; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:55:15.590 W/ActivityManager( 1674): pid 1674 system sent binder code 2 with flags 1 and got error -32
+12-01 20:55:15.590 W/ActivityManager( 1674): pid 1674 system sent binder code 2 with flags 1 and got error -32
+12-01 20:55:15.591 W/ActivityManager( 1674): pid 1674 system sent binder code 2 with flags 1 and got error -32
+12-01 20:55:15.600 W/ActivityManager( 1674): pid 1674 system sent binder code 2 with flags 1 and got error -32
+12-01 20:55:15.600 W/ActivityManager( 1674): pid 1674 system sent binder code 2 with flags 1 and got error -32
+12-01 20:55:15.600 W/ActivityManager( 1674): pid 1674 system sent binder code 2 with flags 1 and got error -32
+12-01 20:56:10.675 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10125, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 20:56:22.275 W/ActivityManager( 1674): pid 9798 com.android.vending:background sent binder code 2 with flags 1 and got error -32
+12-01 20:56:27.828 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 20:56:27.828 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 20:56:30.196 I/ActivityManager( 1674): Killing 960:com.supercell.clashroyale/u0a359 (adj 905): remove task
+12-01 20:56:30.466 I/ActivityManager( 1674): Process PhantomProcessRecord {f8c033c 992:960:com.sec.epdg/u0a359} died
+12-01 20:56:30.468 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 960
+12-01 20:56:33.309 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10126, TargetPkg: com.google.android.apps.nbu.files
+12-01 20:56:33.309 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10126, TargetPkg: com.google.android.apps.nbu.files
+12-01 20:56:46.450 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10507, TargetPkg: com.snapchat.android
+12-01 20:56:46.451 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10507, TargetPkg: com.snapchat.android
+12-01 20:57:33.991 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=22880 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 20:58:13.161 I/ActivityManager( 1674): Start proc 6226:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0i604 for bound-service {com.google.android.apps.nbu.files/com.google.android.libraries.documents.common.service.PdfRendererService}
+12-01 20:58:13.363 I/ActivityManager( 1674): Killing 6226:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0a126i604 (adj 0): isolated not needed
+12-01 20:58:14.023 I/ActivityManager( 1674): Start proc 6270:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0i605 for bound-service {com.google.android.apps.nbu.files/com.google.android.libraries.documents.common.service.PdfRendererService}
+12-01 20:58:14.177 I/ActivityManager( 1674): Killing 6270:com.google.android.apps.nbu.files:com.google.android.libraries.documents.common.service.PdfRendererService/u0a126i605 (adj 0): isolated not needed
+12-01 20:58:28.197 W/ActivityManager( 1674): pid 9798 com.android.vending:background sent binder code 1 with flags 1 and got error -32
+12-01 20:58:33.738 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.android.vending; callingUid: 10143; uidState: TOP ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { act=com.google.android.finsky.BIND_DOWNLOAD_SERVICE xflg=0x4 pkg=com.android.vending (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; allowWiu:12; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:58:57.178 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=22880 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 20:59:26.278 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 20:59:26.779 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 20:59:51.730 I/ActivityManager( 1674): Force stopping com.supercell.clashroyale appid=10359 user=-1: killDueToPackageUpdate
+12-01 20:59:52.239 I/ActivityManager( 1674): Force stopping com.supercell.clashroyale appid=10359 user=0: pkg removed
+12-01 20:59:52.268 I/ActivityManager( 1674): Force stopping com.supercell.clashroyale appid=10359 user=0: pkg removed
+12-01 20:59:52.903 W/ActivityManager( 1674): pid 9798 com.android.vending:background sent binder code 2 with flags 1 and got error -32
+12-01 20:59:53.065 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10125, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 20:59:53.176 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10125, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 20:59:53.247 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10125, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 20:59:53.401 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.google.android.odad; callingUid: 10167; uidState: IMPF; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=com.google.android.odad/com.google.android.apps.miphone.odad.backgroundwork.impl.WorkService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<null>; allowWiu:58; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 20:59:53.444 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10125, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 21:00:01.895 I/ActivityManager( 1674): Start proc 6875:com.supercell.clashroyale/u0a359 for next-top-activity {com.supercell.clashroyale/com.supercell.titan.GameApp}
+12-01 21:00:02.251 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:00:02.251 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:00:02.534 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:00:02.534 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:00:03.241 I/ActivityManager( 1674): Start proc 7185:com.alphainventor.filemanager/u0a375 for broadcast {com.alphainventor.filemanager/com.alphainventor.filemanager.receiver.StorageCheckReceiver}
+12-01 21:00:04.013 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:00:04.014 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:00:04.561 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10375, TargetPkg: com.alphainventor.filemanager
+12-01 21:00:04.561 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10375, TargetPkg: com.alphainventor.filemanager
+12-01 21:00:07.516 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:00:16.026 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:00:16.027 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:00:19.698 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:00:22.446 I/ActivityManager( 1674): Start proc 7520:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i606 for bound-service {com.supercell.clashroyale/org.chromium.content.app.SandboxedProcessService0:0}
+12-01 21:00:22.487 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:00:22.487 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:00:31.709 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:00:43.723 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:00:55.736 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:01:07.751 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:01:19.764 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:01:31.775 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:01:43.786 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:01:55.795 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:02:07.802 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:02:19.814 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:02:31.826 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:02:41.267 I/ActivityManager( 1674): Start proc 7912:com.google.android.apps.pixel.agent/u0a186 for bound-service {com.google.android.apps.pixel.agent/androidx.work.impl.background.systemjob.SystemJobService}
+12-01 21:02:42.375 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService } to com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService from pid=15255 uid=10360 pkg=com.whatsapp.w4b startFg?=false
+12-01 21:02:42.702 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10186, TargetPkg: com.google.android.apps.pixel.agent
+12-01 21:02:42.759 I/ActivityManager( 1674): Start proc 8088:com.google.android.apps.docs.editors.sheets/u0a323 for bound-service {com.google.android.apps.docs.editors.sheets/androidx.work.impl.background.systemjob.SystemJobService}
+12-01 21:02:43.074 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10323, TargetPkg: com.google.android.apps.docs.editors.sheets
+12-01 21:02:43.204 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10186, TargetPkg: com.google.android.apps.pixel.agent
+12-01 21:02:43.236 I/ActivityManager( 1674): Start proc 8225:com.linkedin.android/u0a480 for bound-service {com.linkedin.android/com.linkedin.android.notifications.push.RegistrationJobIntentServiceImpl}
+12-01 21:02:43.848 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:02:43.966 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10480, TargetPkg: com.linkedin.android
+12-01 21:02:43.966 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10480, TargetPkg: com.linkedin.android
+12-01 21:02:44.090 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10480, TargetPkg: com.linkedin.android
+12-01 21:02:44.201 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10403, TargetPkg: org.zwanoo.android.speedtest
+12-01 21:02:44.492 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:44.651 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:44.652 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:45.325 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:46.258 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:46.272 W/ActivityManager( 1674): Receiver with filter android.content.IntentFilter@7ba99fc already registered for pid 25858, callerPackage is com.google.android.apps.messaging
+12-01 21:02:46.272 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:46.758 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:46.760 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:50.404 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10152, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:50.648 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10152, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:52.443 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10152, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:52.814 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10152, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:02:55.844 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:03:07.854 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:03:14.978 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:03:14.978 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:03:16.544 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:03:16.544 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:03:19.861 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:03:31.875 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:03:43.883 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:03:55.896 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:03:58.308 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10360, SourcePkg: null, TargetUid: 10360, TargetPkg: com.whatsapp.w4b
+12-01 21:04:07.905 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:04:14.321 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService } to com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService from pid=15255 uid=10360 pkg=com.whatsapp.w4b startFg?=false
+12-01 21:04:19.916 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:04:31.921 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:04:43.939 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:04:55.944 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:05:07.951 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:05:19.958 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:05:31.967 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:05:43.981 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:05:55.989 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:06:07.996 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:06:20.008 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:06:32.015 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:06:44.026 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:06:56.035 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:07:08.048 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:07:20.058 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:07:32.067 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:07:44.082 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:07:56.094 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:08:08.100 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:08:20.110 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:08:32.123 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:08:44.131 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:08:56.143 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:08:56.328 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:08:56.329 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:08:57.023 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:08:57.023 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:08:58.477 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:08:58.591 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService } to com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService from pid=15255 uid=10360 pkg=com.whatsapp.w4b startFg?=false
+12-01 21:08:58.979 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:09:08.149 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:09:20.159 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:09:25.592 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=22880 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 21:09:32.171 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:09:44.178 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:09:56.193 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:10:08.203 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:10:20.211 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:10:32.225 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:10:44.233 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:10:47.677 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService } to com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService from pid=15255 uid=10360 pkg=com.whatsapp.w4b startFg?=false
+12-01 21:10:56.250 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:11:08.265 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:11:20.275 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:11:32.287 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:11:44.293 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:11:56.306 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:12:08.308 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:12:20.319 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:12:32.328 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:12:44.341 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:12:54.134 I/ActivityManager( 1674): Start proc 10592:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i607 for bound-service {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+12-01 21:12:54.282 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10191, TargetPkg: com.google.android.googlequicksearchbox
+12-01 21:12:54.444 I/ActivityManager( 1674): Start proc 10650:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i608 for bound-service {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:1}
+12-01 21:12:54.450 I/ActivityManager( 1674): Killing 10592:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a191i607 (adj 0): isolated not needed
+12-01 21:12:56.355 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:12:56.640 W/ActivityManager( 1674): pid 3670 com.google.android.googlequicksearchbox:googleapp sent binder code 2 with flags 2 and got error -2147483639
+12-01 21:12:56.643 I/ActivityManager( 1674): Killing 8781:com.google.android.webview:webview_service/u0a193 (adj 0): Sync transaction while in frozen state
+12-01 21:12:56.695 W/ActivityManager( 1674): Scheduling restart of crashed service com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer in 1000ms for connection
+12-01 21:12:57.732 I/ActivityManager( 1674): Start proc 10870:com.google.android.webview:webview_service/u0a193 for bound-service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-01 21:13:08.365 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:13:20.373 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:13:32.388 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:13:44.394 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:13:56.408 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:14:08.416 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:14:20.433 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:14:32.435 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:14:42.591 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:14:42.591 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:14:43.270 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:14:43.270 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:14:44.450 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:14:48.619 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10191, TargetPkg: com.google.android.googlequicksearchbox
+12-01 21:14:49.052 E/ActivityManager( 1674): Unable to find UidObserver by token
+12-01 21:14:49.704 I/ActivityManager( 1674): Process com.google.android.youtube (pid 21524) has died: cch CAC 
+12-01 21:14:49.719 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 21524
+12-01 21:14:49.924 W/ActivityManager( 1674): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.nga.impl.KeyboardDictationService } U=0: not found
+12-01 21:14:49.928 W/ActivityManager( 1674): Unbind failed: could not find connection for android.os.BinderProxy@31efb7f
+12-01 21:14:50.964 W/ActivityManager( 1674): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.nga.impl.KeyboardDictationService } U=0: not found
+12-01 21:14:50.968 W/ActivityManager( 1674): Unbind failed: could not find connection for android.os.BinderProxy@c49075
+12-01 21:14:51.026 I/ActivityManager( 1674): Start proc 11294:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i609 for bound-service {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+12-01 21:14:51.192 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10191, TargetPkg: com.google.android.googlequicksearchbox
+12-01 21:14:51.693 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10191, TargetPkg: com.google.android.googlequicksearchbox
+12-01 21:14:52.751 W/ActivityManager( 1674): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.nga.impl.KeyboardDictationService } U=0: not found
+12-01 21:14:52.752 W/ActivityManager( 1674): Unbind failed: could not find connection for android.os.BinderProxy@40a1a07
+12-01 21:14:55.569 W/ActivityManager( 1674): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.nga.impl.KeyboardDictationService } U=0: not found
+12-01 21:14:55.569 W/ActivityManager( 1674): Unbind failed: could not find connection for android.os.BinderProxy@9c32a1e
+12-01 21:14:56.453 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:15:00.435 W/ActivityManager( 1674): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.nga.impl.KeyboardDictationService } U=0: not found
+12-01 21:15:00.437 W/ActivityManager( 1674): Unbind failed: could not find connection for android.os.BinderProxy@ef06a3d
+12-01 21:15:06.432 W/ActivityManager( 1674): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.nga.impl.KeyboardDictationService } U=0: not found
+12-01 21:15:06.433 W/ActivityManager( 1674): Unbind failed: could not find connection for android.os.BinderProxy@a15495c
+12-01 21:15:08.465 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:15:15.343 W/ActivityManager( 1674): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.nga.impl.KeyboardDictationService } U=0: not found
+12-01 21:15:15.345 W/ActivityManager( 1674): Unbind failed: could not find connection for android.os.BinderProxy@fcf2731
+12-01 21:15:20.479 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:15:32.490 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:15:44.502 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:15:56.511 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:16:08.529 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:16:20.539 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:16:32.546 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:16:44.560 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:16:56.573 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:17:08.583 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:17:20.595 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:17:32.608 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:17:44.621 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:17:48.819 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10480, TargetPkg: com.linkedin.android
+12-01 21:17:56.635 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:18:08.649 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:18:20.654 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:18:32.662 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:18:44.680 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:18:56.687 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:19:08.695 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:19:20.725 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:19:32.734 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:19:44.734 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:19:56.752 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:20:08.757 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:20:20.770 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:20:32.788 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:20:44.796 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:20:56.448 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:20:56.448 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:20:56.805 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:20:57.098 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:20:57.098 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:21:08.817 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:21:20.830 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:21:32.845 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:21:44.853 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:21:56.864 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:22:08.875 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:22:20.884 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:22:32.903 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:22:44.915 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:22:56.919 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:23:00.056 W/ActivityManager( 1674): Unable to start service Intent { act=grpc.io.action.BIND xflg=0x4 cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.nga.impl.KeyboardDictationService } U=0: not found
+12-01 21:23:00.057 W/ActivityManager( 1674): Unbind failed: could not find connection for android.os.BinderProxy@ca22948
+12-01 21:23:08.931 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:23:20.941 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:23:32.955 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:23:44.969 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:23:56.978 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:24:08.987 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:24:21.006 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:24:33.013 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:24:45.028 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:24:49.815 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10322, SourcePkg: null, TargetUid: 10322, TargetPkg: com.spotify.music
+12-01 21:24:57.035 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:25:09.047 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:25:21.059 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:25:33.076 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:25:45.080 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:25:57.098 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:26:09.113 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:26:21.120 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:26:27.924 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:26:27.924 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:26:28.538 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:26:28.539 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:26:33.137 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:26:45.147 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:26:49.878 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10125, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 21:26:51.004 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10125, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 21:26:57.154 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:27:09.169 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:27:21.190 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:27:33.201 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:27:45.212 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:27:57.220 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:28:01.105 I/ActivityManager( 1674): Start proc 12729:com.google.android.youtube/u0a202 for bound-service {com.google.android.youtube/androidx.work.impl.background.systemjob.SystemJobService}
+12-01 21:28:01.685 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10202, TargetPkg: com.google.android.youtube
+12-01 21:28:02.103 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10202, TargetPkg: com.google.android.youtube
+12-01 21:28:02.184 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10202, TargetPkg: com.google.android.youtube
+12-01 21:28:02.315 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10202, TargetPkg: com.google.android.youtube
+12-01 21:28:09.232 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:28:21.236 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:28:33.252 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:28:45.262 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:28:57.273 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:29:09.285 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:29:21.301 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:29:27.234 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: SVC ; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PUSH_MESSAGING; tempAllowListReason:<ebbddae com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 21:29:27.274 W/ActivityManager( 1674): Foreground service started from background can not have location/camera/microphone access: service com.whatsapp/.messaging.service.GcmFGService
+12-01 21:29:27.274 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: FGS ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PROC_STATE_FGS; tempAllowListReason:<ebbddae com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 21:29:33.304 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:29:45.321 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:29:57.332 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:30:09.344 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:30:21.364 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:30:33.379 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:30:45.384 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:30:47.144 W/ActivityManager( 1674): Stopping service due to app idle: u0a320 -38m22s223ms com.whatsapp/.messageservice.messaging.MessageService
+12-01 21:30:57.398 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:31:09.405 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:31:17.172 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:31:17.173 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:31:17.804 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:31:17.804 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:31:21.418 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:31:33.437 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:31:45.441 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:31:57.461 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:32:09.468 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:32:21.477 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:32:33.491 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:32:45.502 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:32:57.517 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:33:02.855 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService } to com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService from pid=15255 uid=10360 pkg=com.whatsapp.w4b startFg?=false
+12-01 21:33:09.533 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:33:21.539 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:33:33.547 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:33:45.558 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:33:57.571 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:34:09.583 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:34:21.590 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:34:32.805 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=22880 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 21:34:33.612 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:34:45.617 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:34:52.286 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:34:52.287 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:34:52.912 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:34:52.912 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:34:57.636 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:35:09.646 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:35:21.659 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:35:33.672 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:35:45.690 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:35:57.700 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:36:03.934 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10202, TargetPkg: com.google.android.youtube
+12-01 21:36:03.934 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10202, TargetPkg: com.google.android.youtube
+12-01 21:36:03.934 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10202, TargetPkg: com.google.android.youtube
+12-01 21:36:03.935 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10202, TargetPkg: com.google.android.youtube
+12-01 21:36:09.708 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:36:21.725 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:36:32.652 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: SVC ; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PUSH_MESSAGING; tempAllowListReason:<19990ef com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 21:36:32.674 W/ActivityManager( 1674): Foreground service started from background can not have location/camera/microphone access: service com.whatsapp/.messaging.service.GcmFGService
+12-01 21:36:32.674 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: FGS ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PROC_STATE_FGS; tempAllowListReason:<19990ef com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 21:36:33.730 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:36:45.741 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:36:57.756 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:37:09.763 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:37:21.773 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:37:33.786 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:37:45.798 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:37:52.600 W/ActivityManager( 1674): Stopping service due to app idle: u0a320 -3m19s797ms com.whatsapp/.messageservice.messaging.MessageService
+12-01 21:37:57.807 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:38:09.822 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:38:21.839 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:38:33.853 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:38:45.870 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:38:57.885 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:39:09.891 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:39:21.906 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:39:33.917 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:39:35.794 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:39:35.795 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:39:36.411 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:39:36.411 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:39:45.927 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:39:57.941 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:40:09.954 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:40:21.963 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:40:33.977 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:40:45.994 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:40:58.005 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:41:10.018 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:41:22.024 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:41:29.788 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: SVC ; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PUSH_MESSAGING; tempAllowListReason:<5ba98f4 com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 21:41:29.814 W/ActivityManager( 1674): Foreground service started from background can not have location/camera/microphone access: service com.whatsapp/.messaging.service.GcmFGService
+12-01 21:41:29.814 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: FGS ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { cmp=com.whatsapp/.messaging.service.GcmFGService }; code:PROC_STATE_FGS; tempAllowListReason:<5ba98f4 com.google.android.c2dm.intent.RECEIVE/u0/0x2152,reasonCode:PUSH_MESSAGING,duration:20000,callingUid:10125>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 21:41:34.042 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:41:46.054 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:41:58.069 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:42:10.077 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:42:22.089 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:42:34.095 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:42:46.118 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:42:49.764 W/ActivityManager( 1674): Stopping service due to app idle: u0a320 -1m19s964ms com.whatsapp/.messageservice.messaging.MessageService
+12-01 21:42:58.131 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:43:10.142 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:43:22.154 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:43:34.175 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:43:46.187 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:43:58.203 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:44:09.867 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:44:09.867 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:44:10.209 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:44:10.478 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:44:10.479 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:44:22.222 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:44:34.228 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:44:46.250 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:44:58.259 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:45:10.267 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:45:22.279 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:45:34.292 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:45:46.303 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:45:58.313 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:46:10.328 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:46:22.340 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:46:34.352 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:46:46.356 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:46:53.195 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=22880 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 21:46:58.366 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:47:10.389 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:47:22.396 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:47:24.671 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:47:24.671 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:47:25.295 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:47:25.295 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:47:34.403 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:47:46.420 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:47:50.961 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10152, SourcePkg: null, TargetUid: 10152, TargetPkg: com.google.android.apps.messaging
+12-01 21:47:58.432 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:48:10.445 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:48:22.458 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:48:34.464 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:48:46.468 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:48:58.483 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:49:10.501 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:49:22.511 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:49:34.525 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:49:46.538 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:49:58.548 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:50:10.556 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:50:22.568 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:50:34.587 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:50:46.604 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:50:56.781 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:50:56.781 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:50:57.465 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:50:57.465 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:50:58.617 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:51:10.624 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:51:22.639 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:51:34.644 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:51:46.661 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:51:58.674 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:52:10.683 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:52:22.695 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:52:34.703 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:52:46.721 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:52:58.726 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:53:10.735 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:53:22.750 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:53:34.758 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:53:46.778 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:53:58.786 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:54:10.796 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:54:22.805 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:54:34.816 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:54:46.825 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:54:53.404 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10191, TargetPkg: com.google.android.googlequicksearchbox
+12-01 21:54:53.905 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10191, TargetPkg: com.google.android.googlequicksearchbox
+12-01 21:54:58.842 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:55:00.499 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=22880 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 21:55:00.502 E/ActivityManager( 1674): Background started FGS: Disallowed [callingPackage: com.whatsapp; callingUid: 10320; uidState: RCVR; uidBFSL: n/a; BFGS denied: true; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:DENIED; tempAllowListReason:<null>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 21:55:00.503 W/ActivityManager( 1674): startForegroundService() not allowed: service com.whatsapp/.messaging.service.GcmFGService; [callingPackage: com.whatsapp; callingUid: 10320; uidState: RCVR; uidBFSL: n/a; BFGS denied: true; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:DENIED; tempAllowListReason:<null>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 21:55:00.987 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=22880 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 21:55:10.851 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:55:12.527 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:55:12.530 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:55:13.130 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:55:13.130 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 21:55:22.863 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:55:34.871 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:55:46.883 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:55:58.892 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:56:10.907 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:56:22.921 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:56:34.925 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:56:46.940 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:56:58.958 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:57:10.964 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:57:22.921 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10125, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 21:57:22.970 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:57:24.042 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10125, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 21:57:34.986 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:57:46.996 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:57:59.008 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:58:09.271 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 21:58:09.773 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 21:58:11.026 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:58:23.040 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:58:35.048 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:58:47.057 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:58:59.069 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:59:11.078 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:59:23.092 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:59:35.106 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:59:47.117 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 21:59:59.136 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:00:05.445 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=22880 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 22:00:11.139 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:00:23.161 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:00:35.171 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:00:47.183 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:00:59.204 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:01:11.218 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:01:23.235 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:01:35.245 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:01:47.251 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:01:54.923 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 22:01:54.924 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 22:01:55.521 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 22:01:55.521 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10359, TargetPkg: com.supercell.clashroyale
+12-01 22:01:59.267 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:02:11.269 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:02:23.289 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:02:35.295 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:02:47.307 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:02:59.324 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:03:11.332 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:03:23.348 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:03:35.364 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:03:47.373 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:03:59.382 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:04:11.388 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:04:23.408 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:04:35.417 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:04:47.433 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:04:59.445 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:05:11.452 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:05:23.464 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:05:35.483 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:05:47.493 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:05:59.503 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:06:11.523 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:06:23.536 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:06:27.743 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService } to com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService from pid=15255 uid=10360 pkg=com.whatsapp.w4b startFg?=false
+12-01 22:06:35.545 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:06:47.561 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:06:59.573 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:07:11.581 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:07:13.162 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10149, TargetPkg: com.google.android.projection.gearhead
+12-01 22:07:13.193 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10149, TargetPkg: com.google.android.projection.gearhead
+12-01 22:07:20.815 I/ActivityManager( 1674): Start proc 15967:com.kasb.ktrademobile/u0a506 for bound-service {com.kasb.ktrademobile/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService}
+12-01 22:07:23.677 W/ActivityManager( 1674): pid 6875 com.supercell.clashroyale sent binder code 1598837584 with flags 2 and got error -74
+12-01 22:07:25.479 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10251, SourcePkg: null, TargetUid: 10251, TargetPkg: com.google.android.connectivitythermalpowermanager
+--------- beginning of main
+12-01 22:08:31.555 I/EykonVideo(31455): read 0534c6d8cbad4ff7a6b18828c13d9b40: 186496580 bytes in place in 308 ms (no copy)
+12-01 22:08:31.630 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.eykon.memory; callingUid: 10358; uidState: TOP ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { act=ACTION_START_FOREGROUND xflg=0x4 cmp=com.eykon.memory/androidx.work.impl.foreground.SystemForegroundService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; allowWiu:12; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 22:08:31.637 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.eykon.memory; callingUid: 10358; uidState: TOP ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { act=ACTION_START_FOREGROUND cmp=com.eykon.memory/androidx.work.impl.foreground.SystemForegroundService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; allowWiu:12; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 22:08:31.640 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.eykon.memory; callingUid: 10358; uidState: TOP ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { act=ACTION_START_FOREGROUND cmp=com.eykon.memory/androidx.work.impl.foreground.SystemForegroundService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; allowWiu:12; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:1; bindFromPackage:null; isBindService:false]
+12-01 22:08:45.049 I/EykonVideo(31455): split 0534c6d8cbad4ff7a6b18828c13d9b40: 224 frames in 7407 ms (one pass; 1274 ms to JPEG, 171 ms to write, the rest decoding), audio 74.5 s in 5911 ms
+12-01 22:08:46.077 I/EykonVideo(31455): filter 0534c6d8cbad4ff7a6b18828c13d9b40: kept 25 of 224 (less sharp 199) in 1012 ms
+12-01 22:08:52.397 I/EykonVideo(31455): dedup 0534c6d8cbad4ff7a6b18828c13d9b40: kept 10 of 25 (hash dropped 14, embedding dropped 1) in 6309 ms; embedded 11 frames, 558 ms each; memory java 57 MB, native 617 MB
+12-01 22:08:54.297 I/EykonVideo(31455): read be1cdfc4bba640329621b6450ec58226: 186496580 bytes in place in 217 ms (no copy)
+12-01 22:08:54.312 I/EykonVideo(31455): refused PXL_20261014_094359202.mp4: This video is already saved (recorded 2026-10-14).
+12-01 22:08:58.612 I/EykonVideo(31455): scene 0534c6d8cbad4ff7a6b18828c13d9b40: 10 frames described by option A in 6205 ms, 620 ms each
+12-01 22:09:16.211 I/EykonVideo(31455): small_objects 0534c6d8cbad4ff7a6b18828c13d9b40: 10 frames looked at, 6 found, in 17539 ms
+12-01 22:09:16.283 I/EykonVideo(31455): embed_images 0534c6d8cbad4ff7a6b18828c13d9b40: 10 vectors stored (10 reused, 0 computed) in 8 ms
+12-01 22:09:17.221 I/EykonVideo(31455): speech 0534c6d8cbad4ff7a6b18828c13d9b40: 6 speech + 2 sound segments, 14.3 s of speech in 74.5 s, 937 ms
+12-01 22:09:20.002 I/EykonVideo(31455): read 8272c28f834d4ad8ae10f9dd97c8d33a: 5384464 bytes in place in 24 ms (no copy)
+12-01 22:09:20.070 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10283, SourcePkg: com.google.android.providers.media.module, TargetUid: 10358, TargetPkg: null
+12-01 22:09:20.127 I/EykonVideo(31455): original location for content://com.android.externalstorage.documents/document/primary%3AMovies%2FEykon-run%2Fmeeting-10min.mp4: '' -> none
+12-01 22:09:20.802 I/EykonVideo(31455): transcribe 0534c6d8cbad4ff7a6b18828c13d9b40: 38 words in 1 chunks from 14.3 s of speech in 3579 ms (4.01 s of audio a second)
+12-01 22:09:21.008 I/EykonVideo(31455): embed_texts 0534c6d8cbad4ff7a6b18828c13d9b40: 11 texts (10 captions, 1 transcript chunks) in 205 ms
+12-01 22:09:21.011 I/EykonVideo(31455): link 0534c6d8cbad4ff7a6b18828c13d9b40: every row points at its video and moment
+12-01 22:09:30.513 I/EykonVideo(31455): latest 0534c6d8cbad4ff7a6b18828c13d9b40: 54 sightings (0 boxes too small) in 9501 ms
+12-01 22:09:30.531 I/EykonVideo(31455): finish 0534c6d8cbad4ff7a6b18828c13d9b40: ready; 214 dropped frame files deleted
+12-01 22:09:43.513 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 22:09:47.896 I/ActivityManager( 1674): Killing 6875:com.supercell.clashroyale/u0a359 (adj 900): remove task
+12-01 22:09:47.899 I/ActivityManager( 1674): Killing 7520:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a359i606 (adj 905): remove task
+12-01 22:09:47.955 W/ActivityManager( 1674): Scheduling restart of crashed service com.supercell.clashroyale/org.chromium.content.app.SandboxedProcessService0:0 in 1000ms for connection
+12-01 22:09:48.682 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 6875
+12-01 22:09:48.687 I/ActivityManager( 1674): Process PhantomProcessRecord {80043d6 6906:6875:com.android.bluetooth/u0a359} died
+12-01 22:09:50.823 I/ActivityManager( 1674): Killing 4834:com.google.android.apps.nbu.files/u0a126 (adj 905): remove task
+12-01 22:09:51.019 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 4834
+12-01 22:09:51.836 I/ActivityManager( 1674): Killing 12729:com.google.android.youtube/u0a202 (adj 915): remove task
+12-01 22:09:52.246 I/ActivityManager( 1674): Killing 22880:com.whatsapp/u0a320 (adj 900): remove task
+12-01 22:09:52.517 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 22880
+12-01 22:09:52.884 I/EykonVideo(31455): split 8272c28f834d4ad8ae10f9dd97c8d33a: 1856 frames in 6744 ms (one pass; 2936 ms to JPEG, 478 ms to write, the rest decoding), audio 600.0 s in 15478 ms
+12-01 22:09:53.123 I/ActivityManager( 1674): Killing 12110:com.zhiliaoapp.musically/u0a334 (adj 905): remove task
+12-01 22:09:53.591 I/ActivityManager( 1674): Killing 23938:com.instagram.android:fbns/u0a515 (adj 965): remove task
+12-01 22:09:53.593 I/ActivityManager( 1674): Killing 22475:com.instagram.android/u0a515 (adj 900): remove task
+12-01 22:09:53.600 I/ActivityManager( 1674): Killing 24251:com.instagram.android:sandboxed_process0:com.facebook.browser.helium.content.SandboxedProcessService0:0/u0a515i-6937 (adj 905): remove task
+12-01 22:09:53.602 I/ActivityManager( 1674): Killing 24284:com.instagram.android:zygote_warmer:com.facebook.browser.helium.preload.AppZygoteWarmerService/u0a515i-6936 (adj 905): remove task
+12-01 22:09:53.676 W/ActivityManager( 1674): Scheduling restart of crashed service com.instagram.android/com.facebook.browser.helium.preload.AppZygoteWarmerService in 1000ms for connection
+12-01 22:09:53.716 W/ActivityManager( 1674): Scheduling restart of crashed service com.instagram.android/com.facebook.browser.helium.content.SandboxedProcessService0:0 in 10960ms for connection
+12-01 22:09:53.837 W/ActivityManager( 1674): pid 1674 system sent binder code 1 with flags 1 and got error -32
+12-01 22:09:53.838 W/ActivityManager( 1674): pid 1674 system sent binder code 1 with flags 1 and got error -32
+12-01 22:09:53.838 W/ActivityManager( 1674): pid 1674 system sent binder code 1 with flags 1 and got error -32
+12-01 22:09:53.839 W/ActivityManager( 1674): pid 1674 system sent binder code 1 with flags 1 and got error -32
+12-01 22:09:53.839 W/ActivityManager( 1674): pid 1674 system sent binder code 1 with flags 1 and got error -32
+12-01 22:09:53.839 W/ActivityManager( 1674): pid 1674 system sent binder code 1 with flags 1 and got error -32
+12-01 22:09:53.840 W/ActivityManager( 1674): pid 1674 system sent binder code 1 with flags 1 and got error -32
+12-01 22:09:53.853 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 12110
+12-01 22:09:54.032 I/ActivityManager( 1674): Killing 14777:com.google.android.apps.fitness/u0a337 (adj 900): remove task
+12-01 22:09:54.124 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 22475
+12-01 22:09:54.236 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 14777
+12-01 22:09:54.480 I/ActivityManager( 1674): Killing 32560:com.droid4you.application.wallet/u0a509 (adj 905): remove task
+12-01 22:09:54.636 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 32560
+12-01 22:09:54.928 I/ActivityManager( 1674): Killing 5471:com.google.android.apps.bard/u0a307 (adj 985): remove task
+12-01 22:09:55.359 I/ActivityManager( 1674): Killing 5121:com.anthropic.claude/u0a318 (adj 905): remove task
+12-01 22:09:55.491 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 5121
+12-01 22:09:55.761 I/ActivityManager( 1674): Killing 31083:com.android.chrome:sandboxed_process0:org.chromium.content.app.NativeOnlySandboxedProcessService0:3/u0a201i-6947 (adj 905): remove task
+12-01 22:09:55.762 I/ActivityManager( 1674): Killing 31582:com.android.chrome:sandboxed_process0:org.chromium.content.app.NativeOnlySandboxedProcessService0:8/u0a201i-6942 (adj 905): remove task
+12-01 22:09:55.763 I/ActivityManager( 1674): Killing 30802:com.android.chrome:privileged_process0/u0a201 (adj 905): remove task
+12-01 22:09:55.764 I/ActivityManager( 1674): Killing 30724:com.android.chrome/u0a201 (adj 905): remove task
+12-01 22:09:55.764 I/ActivityManager( 1674): Killing 3132:com.android.chrome:sandboxed_process0:org.chromium.content.app.NativeOnlySandboxedProcessService0:11/u0a201i-6939 (adj 905): remove task
+12-01 22:09:55.806 W/ActivityManager( 1674): Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.NativeOnlySandboxedProcessService0:8 in 1000ms for connection
+12-01 22:09:55.826 W/ActivityManager( 1674): Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.NativeOnlySandboxedProcessService0:11 in 10980ms for connection
+12-01 22:09:55.832 W/ActivityManager( 1674): Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.NativeOnlySandboxedProcessService0:3 in 20974ms for connection
+12-01 22:09:56.016 W/ActivityManager( 1674): pid 1674 system sent binder code 12 with flags 1 and got error -32
+12-01 22:09:56.016 W/ActivityManager( 1674): Exception when unbinding service com.android.chrome/org.chromium.content.app.PrivilegedProcessService0
+12-01 22:09:56.016 W/ActivityManager( 1674): android.os.DeadObjectException
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at android.os.BinderProxy.transactNative(Native Method)
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at android.os.BinderProxy.transact(BinderProxy.java:674)
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1801)
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at android.app.IApplicationThread$Delegator.scheduleUnbindService(IApplicationThread.java:278)
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:7405)
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at com.android.server.am.ActiveServices.killServicesLocked(ActiveServices.java:8047)
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at com.android.server.am.ActivityManagerService.cleanUpApplicationRecordLocked(ActivityManagerService.java:14647)
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:4176)
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:4350)
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied(ActivityManagerService.java:1739)
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:340)
+12-01 22:09:56.016 W/ActivityManager( 1674): 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:929)
+12-01 22:09:56.029 W/ActivityManager( 1674): setHasOverlayUi called on unknown pid: 30724
+12-01 22:09:58.722 I/EykonVideo(31455): filter 8272c28f834d4ad8ae10f9dd97c8d33a: kept 0 of 1856 (dark 1856) in 5760 ms
+12-01 22:09:58.727 I/EykonVideo(31455): dedup 8272c28f834d4ad8ae10f9dd97c8d33a: kept 0 of 0 (hash dropped 0, embedding dropped 0) in 0 ms; embedded 0 frames, 0 ms each; memory java 94 MB, native 1005 MB
+12-01 22:09:58.731 I/EykonVideo(31455): scene 8272c28f834d4ad8ae10f9dd97c8d33a: 0 frames described by option A in 0 ms, 0 ms each
+12-01 22:09:58.732 I/EykonVideo(31455): small_objects 8272c28f834d4ad8ae10f9dd97c8d33a: 0 frames looked at, 0 found, in 0 ms
+12-01 22:09:58.736 I/EykonVideo(31455): embed_images 8272c28f834d4ad8ae10f9dd97c8d33a: 0 vectors stored (0 reused, 0 computed) in 1 ms
+12-01 22:09:59.998 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10511, TargetPkg: com.hevy
+12-01 22:09:59.998 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10511, TargetPkg: com.hevy
+12-01 22:10:00.614 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10511, TargetPkg: com.hevy
+12-01 22:10:00.614 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10511, TargetPkg: com.hevy
+12-01 22:10:00.647 I/ActivityManager( 1674): Start proc 16913:com.instagram.android/u0a515 for content provider {com.instagram.android/com.instagram.contentprovider.InstallReferrerProvider}
+12-01 22:10:00.871 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10511, TargetPkg: com.hevy
+12-01 22:10:00.871 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10511, TargetPkg: com.hevy
+12-01 22:10:00.962 W/ActivityManager( 1674): pid 25231 com.hevy sent binder code 1 with flags 2 and got error -74
+12-01 22:10:01.194 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10515, TargetPkg: com.instagram.android
+12-01 22:10:01.303 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10515, TargetPkg: com.instagram.android
+12-01 22:10:01.529 W/ActivityManager( 1674): Background start not allowed: service Intent { xflg=0x4 cmp=com.instagram.android/com.instagram.jobscheduler.bgfetch.scheduler.IgBgFetchTaskLifeService (has extras) } to com.instagram.android/com.instagram.jobscheduler.bgfetch.scheduler.IgBgFetchTaskLifeService from pid=16913 uid=10515 pkg=com.instagram.android startFg?=false
+12-01 22:10:01.646 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10515, TargetPkg: com.instagram.android
+12-01 22:10:01.646 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10515, TargetPkg: com.instagram.android
+12-01 22:10:01.747 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10515, TargetPkg: com.instagram.android
+12-01 22:10:01.770 I/ActivityManager( 1674): Start proc 17331:com.instagram.android:fbns/u0a515 for started-service {com.instagram.android/com.facebook.rti.pushv2.inapp.InappFbnsService}
+12-01 22:10:01.777 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10515, TargetPkg: com.instagram.android
+12-01 22:10:02.680 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10515, TargetPkg: com.instagram.android
+12-01 22:10:02.681 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10515, TargetPkg: com.instagram.android
+12-01 22:10:04.549 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10515, TargetPkg: com.instagram.android
+12-01 22:10:04.700 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10515, TargetPkg: com.instagram.android
+12-01 22:10:05.250 I/EykonVideo(31455): speech 8272c28f834d4ad8ae10f9dd97c8d33a: 39 speech + 39 sound segments, 443.1 s of speech in 600.0 s, 6513 ms
+12-01 22:10:23.450 I/ActivityManager( 1674): Start proc 17831:com.google.android.apps.fitness/u0a337 for broadcast {com.google.android.apps.fitness/com.google.android.apps.fitness.location.PassiveLocationManagingReceiver_Receiver}
+12-01 22:10:39.022 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 22:10:40.453 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 22:10:43.630 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 22:10:43.682 I/ActivityManager( 1674): Killing 9798:com.android.vending:background/u0a143 (adj 905): remove task
+12-01 22:10:43.684 I/ActivityManager( 1674): Killing 3935:com.android.vending:quick_launch/u0a143 (adj 955): remove task
+12-01 22:10:51.751 I/EykonVideo(31455): transcribe 8272c28f834d4ad8ae10f9dd97c8d33a: 1098 words in 7 chunks from 443.1 s of speech in 46499 ms (9.53 s of audio a second)
+12-01 22:10:52.524 I/EykonVideo(31455): embed_texts 8272c28f834d4ad8ae10f9dd97c8d33a: 7 texts (0 captions, 7 transcript chunks) in 772 ms
+12-01 22:10:52.528 I/EykonVideo(31455): link 8272c28f834d4ad8ae10f9dd97c8d33a: every row points at its video and moment
+12-01 22:10:52.531 I/EykonVideo(31455): latest 8272c28f834d4ad8ae10f9dd97c8d33a: 0 sightings (0 boxes too small) in 2 ms
+12-01 22:10:52.572 I/EykonVideo(31455): finish 8272c28f834d4ad8ae10f9dd97c8d33a: ready; 1856 dropped frame files deleted
+12-01 22:11:06.966 W/ActivityManager( 1674): Stopping service due to app idle: u0a515 -1h43m16s459ms com.instagram.android/com.facebook.rti.pushv2.inapp.InappFbnsService
+12-01 22:11:07.386 W/ActivityManager( 1674): Background start not allowed: service Intent { act=Orca.START xflg=0x4 cmp=com.instagram.android/com.facebook.rti.pushv2.inapp.InappFbnsService (has extras) } to com.instagram.android/com.facebook.rti.pushv2.inapp.InappFbnsService from pid=16913 uid=10515 pkg=com.instagram.android startFg?=false
+12-01 22:11:44.100 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10252, TargetPkg: com.android.systemui
+12-01 22:11:44.100 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10252, TargetPkg: com.android.systemui
+12-01 22:11:45.051 W/ActivityManager( 1674): Background start not allowed: service Intent { act=Orca.START xflg=0x4 cmp=com.instagram.android/com.facebook.rti.pushv2.inapp.InappFbnsService (has extras) } to com.instagram.android/com.facebook.rti.pushv2.inapp.InappFbnsService from pid=16913 uid=10515 pkg=com.instagram.android startFg?=false
+12-01 22:11:45.910 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10125, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 22:11:46.059 W/ActivityManager( 1674): Background start not allowed: service Intent { act=Orca.START xflg=0x4 cmp=com.instagram.android/com.facebook.rti.pushv2.inapp.InappFbnsService (has extras) } to com.instagram.android/com.facebook.rti.pushv2.inapp.InappFbnsService from pid=16913 uid=10515 pkg=com.instagram.android startFg?=false
+12-01 22:11:52.545 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 22:11:53.045 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 22:11:54.547 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 22:11:54.617 I/ActivityManager( 1674): Start proc 18755:com.android.vending:background/u0a143 for bound-service {com.android.vending/com.google.frameworks.client.data.android.server.play.BackgroundProcessEndpointService}
+12-01 22:11:54.930 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10143, TargetPkg: com.android.vending
+12-01 22:11:54.974 I/ActivityManager( 1674): Start proc 18975:com.android.vending:quick_launch/u0a143 for bound-service {com.android.vending/com.google.frameworks.client.data.android.server.play.QuickLaunchProcessEndpointService}
+12-01 22:11:55.430 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10143, TargetPkg: com.android.vending
+12-01 22:11:55.787 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10511, TargetPkg: com.hevy
+12-01 22:11:55.787 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10511, TargetPkg: com.hevy
+12-01 22:11:55.808 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10511, TargetPkg: com.hevy
+12-01 22:11:55.808 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10511, TargetPkg: com.hevy
+12-01 22:11:59.436 I/ActivityManager( 1674): updateOomAdj start time is before than pendingPid added, don't delete it
+12-01 22:12:01.219 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10322, TargetPkg: com.spotify.music
+12-01 22:12:01.219 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10322, TargetPkg: com.spotify.music
+12-01 22:12:01.640 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 22:12:02.140 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 22:12:07.281 I/ActivityManager( 1674): Background started FGS: Allowed [callingPackage: com.spotify.music; callingUid: 10322; uidState: TOP ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { xflg=0x4 cmp=com.spotify.music/com.spotify.musicappplatform.state.foregroundkeeperservice.impl.ForegroundKeeperService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<ce6cbc6 android.bluetooth.a2dp.profile.action.CONNECTION_STATE_CHANGED/u0/0x2081,reasonCode:BLUETOOTH_BROADCAST,duration:20000,callingUid:1002>; allowWiu:12; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 22:12:12.177 I/ActivityManager( 1674): Start proc 19546:com.whatsapp/u0a320 for broadcast {com.whatsapp/com.whatsapp.alarmservice.AlarmBroadcastReceiver}
+12-01 22:12:14.797 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10320, TargetPkg: com.whatsapp
+12-01 22:12:14.801 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10320, TargetPkg: com.whatsapp
+12-01 22:12:15.444 W/ActivityManager( 1674): pid 19546 com.whatsapp sent binder code 1 with flags 2 and got error -2147483639
+12-01 22:12:15.444 I/ActivityManager( 1674): Process com.google.android.projection.gearhead:provider (pid 10657) early provider death
+12-01 22:12:15.446 I/ActivityManager( 1674): Process com.google.android.projection.gearhead:provider (pid 10657) has died: cch CEM 
+12-01 22:12:15.459 I/ActivityManager( 1674): binder error: kill 10657 Sync transaction while frozen
+12-01 22:12:15.460 W/ActivityManager( 1674): ProcessRecord{31c2ed6 0:com.google.android.projection.gearhead:provider/u0a149} is attached to a previous process 10657
+12-01 22:12:15.550 W/ActivityManager( 1674): Slow operation: 89ms so far, now at startProcess: asking zygote to start proc
+12-01 22:12:15.573 W/ActivityManager( 1674): Slow operation: 112ms so far, now at startProcess: returned from zygote!
+12-01 22:12:15.573 W/ActivityManager( 1674): Slow operation: 112ms so far, now at startProcess: done updating battery stats
+12-01 22:12:15.573 W/ActivityManager( 1674): Slow operation: 112ms so far, now at startProcess: building log message
+12-01 22:12:15.573 I/ActivityManager( 1674): Start proc 19704:com.google.android.projection.gearhead:provider/u0a149 for content provider {com.google.android.projection.gearhead/com.google.android.apps.auto.components.projectionstate.ProjectionStateProvider}
+12-01 22:12:15.573 W/ActivityManager( 1674): Slow operation: 112ms so far, now at startProcess: starting to update pids map
+12-01 22:12:15.573 W/ActivityManager( 1674): Slow operation: 112ms so far, now at startProcess: done updating pids map
+12-01 22:12:15.592 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10320, TargetPkg: com.whatsapp
+12-01 22:12:15.592 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10320, TargetPkg: com.whatsapp
+12-01 22:13:17.268 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10252, TargetPkg: com.android.systemui
+12-01 22:13:17.269 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10252, TargetPkg: com.android.systemui
+12-01 22:13:19.339 W/ActivityManager( 1674): Skipping manifest association check for null package. SourceUid: 10125, SourcePkg: null, TargetUid: 10125, TargetPkg: com.google.android.gms
+12-01 22:13:25.015 I/ActivityManager( 1674): Start proc 20267:com.droid4you.application.wallet/u0a509 for bound-service {com.droid4you.application.wallet/androidx.work.impl.background.systemjob.SystemJobService}
+12-01 22:13:27.165 W/ActivityManager( 1674): Background start not allowed: service Intent { act=com.whatsapp.messageservice.messaging.MessageService.START xflg=0x4 cmp=com.whatsapp/.messageservice.messaging.MessageService } to com.whatsapp/.messageservice.messaging.MessageService from pid=19546 uid=10320 pkg=com.whatsapp startFg?=false
+12-01 22:13:27.170 W/ActivityManager( 1674): startForegroundService() not allowed: service com.whatsapp/.messaging.service.GcmFGService; [callingPackage: com.whatsapp; callingUid: 10320; uidState: RCVR; uidBFSL: n/a; BFGS denied: true; intent: Intent { xflg=0x4 cmp=com.whatsapp/.messaging.service.GcmFGService }; code:DENIED; tempAllowListReason:<null>; allowWiu:-1; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-01 22:13:27.477 W/ActivityManager( 1674): Background start not al

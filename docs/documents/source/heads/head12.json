@@ -1,0 +1,120 @@
+{
+  "title": "Head 12 · One app, end to end",
+  "subtitle": "Pick a video, put the phone away, ask a question, get an answer with proof: on the phone, with no laptop and no network.",
+  "header": "Eykon · Head 12 · One app, end to end",
+  "date": "5 December 2026",
+  "meta": [
+    ["Status", "Works end to end on the Pixel 9 Pro XL, offline, for typed questions (1–2 Dec). Built and merged: the one Ask screen, the frame list, deleting a video, backup off, no destructive migration. Not done: the A32 and Infinix runs, offline spoken questions (in progress), the duplicate-fingerprint fix, the README."],
+    ["Covers", "The end-to-end run and its fixed questions, timing per stage, a reboot in the middle of a job, duplicates, the frame list, delete, the privacy and robustness fixes from Zara's review, what is left."],
+    ["Cards", "Done or merged: EYKO-151, 154 (Pixel part), 49, 66, 67, 181, 182, 183. In progress: EYKO-179. Open: EYKO-152, 153, 155, 68, 69, 65 (postponed)."],
+    ["Commits", "b18bd13, 1503434, da80717, be6ef96, 5b9b350 on feature/video-memory; 08bccc3 / b64a61c (results); 3b9198a (EYKO-179, not merged)."],
+    ["Main sources", "docs/results/2026-12-01-end-to-end-pixel.md, 2026-12-01-ask-fixes.md, 2026-11-30-one-ask-screen.md, docs/phone-kit/run-end-to-end.md, docs/results/end-to-end/"]
+  ],
+  "sections": [
+    {"title": "Summary", "blocks": [
+      "Head 12 puts every earlier head into one app a person can use. On 1 December the owner picked two clips on the Pixel, switched on airplane mode, unplugged the phone and put it away. The app processed them in the background, and seven questions written beforehand were then asked.",
+      {"note": "**Verdict: the whole product works on one phone with no laptop and no network.** First run: 4 of 7 right. After two ranking fixes the same evening: **7 of 7 right**, every answer under 0.3 s. A 74.5 s clip was ready in 59 s on that run (92 s median in three later runs under worse conditions). Spoken questions did not work offline in that build; that fix is in progress."}
+    ]},
+    {"title": "Hard questions", "blocks": [
+      {"table": {"cols": ["#", "Question", "Status", "Short answer", "Source"], "widths": [0.4, 2.6, 1, 3.4, 2.2], "rows": [
+        ["Q1", "Does it work with no laptop and no network?", "**Answered** (typed)", "Yes on the Pixel: processing in airplane mode, unplugged; 7 of 7 fixed questions right after EYKO-177/178.", "2026-12-01-end-to-end-pixel.md; ask-fixes"],
+        ["Q2", "And spoken questions?", "**Partly**", "Not offline in the 2 Dec build (Google's recogniser). The app's own model now writes them (EYKO-179, committed, not merged, airplane-mode run not done).", "EYKO-179"],
+        ["Q3", "How long until a video can be asked about?", "**Partly**", "74.5 s clip: 59 s (1 Dec, unplugged, airplane mode); 92 s median of 3 runs on 2 Dec (plugged in, a video playing). The gap is not explained; a clean re-run is owed.", "Figure 1; end-to-end logs"],
+        ["Q4", "What if the phone restarts mid-job?", "**Partly**", "Android restarted the job by itself 72 s after boot; ready 69 s later with the same rows (nothing written twice). Which stage it resumed at is not proven (log overwritten).", "2026-12-01-end-to-end-pixel.md § reboot"],
+        ["Q5", "Does it work on cheaper phones?", "**Open**", "A32 pass and Infinix run not done.", "EYKO-153, 154"],
+        ["Q6", "Can the same video be added twice?", "**Partly**", "The same bytes are refused. Videos saved before fingerprints existed are not matched, so old copies can be added again (EYKO-152).", "duplicate-refused.jpg"],
+        ["Q7", "Does personal data leave the phone?", "**Partly**", "Cloud backup and device transfer now off (EYKO-181, merged 3 Dec; phone check left). Spoken questions went to Google before EYKO-179.", "EYKO-181, 179"],
+        ["Q8", "Can a user delete a video, and is it all gone?", "**Answered**", "Yes (EYKO-66): rows, files, keyword index, vectors and sightings; a running job is not cut. Tested on JVM and Zara's Infinix.", "PR #38, VideoDeleteTest"]
+      ]}}
+    ]},
+    {"title": "Approach", "blocks": [
+      {"steps": [
+        "Clips and seven questions with their right answers were fixed before the run (docs/phone-kit/run-end-to-end.md): C1 keys with the owner's narration, C2 glasses, C3 a 10-minute meeting with speech.",
+        "Backup of the app's data first (839 MB, checksum kept); restored afterwards.",
+        "The owner picked the clips, switched on airplane mode, unplugged and put the phone away. The phone's log was recorded on the phone.",
+        "Questions typed one character at a time with the text read back before every Ask (adb dropped letters on this keyboard).",
+        "Every failure became its own card; app code was not changed inside the test card."
+      ], "ref": "head12run"}
+    ]},
+    {"title": "Tests and evidence", "blocks": [
+      {"h3": "E1 · Processing in airplane mode, Pixel 9 Pro XL (1 Dec, build b18bd13)"},
+      {"table": {"cols": ["Clip", "Length", "Added → ready", "Kept frames", "Speech", "Transcript"], "widths": [2.2, 1, 1.4, 1.4, 1.6, 1.8], "rows": [
+        ["C1 keys, own narration", "74.5 s", "**59 s**", "10 of 224", "6 segments, 14.3 s", "38 words, 4.0× real time"],
+        ["C3 meeting", "600 s", "~92 s", "0 of 1,856 (black picture, expected)", "39 segments, 443 s", "1,098 words, 9.5× real time"]
+      ]}},
+      "Peak native memory 1,005 MB. No crash and no out-of-memory; Android closed other apps for room, never Eykon. Battery 99 → 97 %. Source: end-to-end/pixel-2026-12-01-run.log.",
+      {"h3": "E2 · Where the time goes, clip C1"},
+      {"image": "figures/head12-stage-times.png", "caption": "Figure 1. Seconds of work per stage for C1. The bars add stage work only; added-to-ready is longer (59 s and 92 s median) because of model loading and waits. On 2 Dec small objects and latest are much slower; the phone was plugged in with a video playing and the library had grown."},
+      {"table": {"cols": ["Stage (s)", "1 Dec", "2 Dec run 1", "run 2", "run 3"], "widths": [2.6, 1.4, 1.4, 1.4, 1.4], "rows": [
+        ["split", "7.4", "7.9", "7.0", "6.6"],
+        ["dedup", "6.3", "6.7", "6.0", "6.0"],
+        ["scene", "6.2", "12.0", "10.7", "11.0"],
+        ["small objects", "17.5", "24.7", "25.2", "25.4"],
+        ["transcribe", "3.6", "3.9", "3.6", "3.6"],
+        ["latest", "9.5", "27.3", "28.6", "28.7"],
+        ["**sum of stage work**", "**53**", "**86**", "**84**", "**84**"],
+        ["added → ready", "59", "95.9", "92.4", "91.8"]
+      ]}},
+      "Every 2 Dec run gave identical output (10 of 224 frames kept, 6 speech segments, 38 words, 54 sightings). Source: end-to-end/pixel-2026-12-01-run.log, pixel-2026-12-02-run1…3.log, drawn by figures/heads9_13.py.",
+      {"h3": "E3 · The seven fixed questions"},
+      "4 of 7 on the first run; 7 of 7 after EYKO-177 (rank by question words) and EYKO-178 (quote at its own second). Both absent questions (passport, giraffe) correctly said \"not found\" both times. Full table: Head 11, E3. Screenshots end-to-end/pixel-2026-12-01-q1…q7.png and after-177-178/.",
+      {"h3": "E4 · Spoken questions (2 Dec)"},
+      {"table": {"cols": ["Network", "Q1 keys", "Q3 selling price", "Why"], "widths": [1.6, 2, 2.4, 3.6], "rows": [
+        ["Wi-Fi", "✅ heard exactly, right answer, 0.35 s", "✅ heard exactly, right answer, 0.28 s", "Google's recogniser online"],
+        ["Airplane mode", "❌ never reached the app", "❌ never reached the app", "No offline pack for en-PK; the app showed nothing"]
+      ]}},
+      "Source: end-to-end/pixel-2026-12-02-voice.mp4, voice-offline.mp4. Fix: EYKO-179 (the app's own Moonshine model).",
+      {"h3": "E5 · Reboot, duplicates, place, frame list (2 Dec)"},
+      {"bullets": [
+        "**Reboot** during small_objects: Android started the app's worker at 21:00:54 without the app being opened; ready at 21:02:03, attempts 0, same rows.",
+        "**Duplicates:** re-adding the same bytes is refused (\"This video is already saved\"); old rows without a fingerprint are not matched (EYKO-152).",
+        "**Place** kept on every add: 33.6562, 73.0172.",
+        "**Frame list (EYKO-49):** C1 shows 10 kept frames at their seconds and 214 dropped with the reason (less sharp 199, duplicate 15); matches the database and Zara's Infinix check."
+      ]},
+      {"h3": "E6 · Fixes from Zara's review (3 Dec, merged as 5b9b350)"},
+      {"table": {"cols": ["Card", "Problem", "Fix", "Test"], "widths": [1.1, 3, 3, 2.2], "rows": [
+        ["EYKO-181", "Notes, transcripts, places could go to cloud backup", "Backup and device transfer off for all data", "Merged manifest checked; phone check left"],
+        ["EYKO-182", "A speech failure hid the whole video", "Speech optional; video ready with frames", "SpeechOptionalTest (2)"],
+        ["EYKO-183", "A version change could erase every note", "No destructive migration", "MemoryDatabaseMigrationTest (2)"]
+      ]}},
+      "JVM suite after the merge: 155 tests, 0 failures."
+    ]},
+    {"title": "Decisions", "blocks": [
+      {"table": {"cols": ["Decision", "Because", "Record"], "widths": [3, 4.4, 2.2], "rows": [
+        ["Pixel first, other phones last", "Pixel by default; EYKO-154 testing runs last (owner, 2 Dec)", "processes.md"],
+        ["One Ask tab; Video tab keeps add, list, delete", "One place to ask", "EYKO-151"],
+        ["Spoken questions with the app's own model (option B)", "Fully offline, no Google", "EYKO-179 (2 Dec)"],
+        ["Fix 181–183 before the demo", "Privacy claim and data safety (owner, 3 Dec)", "EYKO-35 comments"]
+      ]}}
+    ]},
+    {"title": "Limits", "blocks": [
+      {"bullets": [
+        "**One phone, one run per condition, three test clips.** The 59 s vs 92 s gap is unexplained.",
+        "**The library had duplicates** (EYKO-152), so some answers show the same moment twice.",
+        "**Questions typed by the agent through adb**, not by a person on the screen.",
+        "**The reboot test cannot prove the resume stage**: the log buffer was overwritten."
+      ]}
+    ]},
+    {"title": "Gaps and open items", "blocks": [
+      {"table": {"cols": ["Gap", "Card", "State on 5 Dec"], "widths": [5, 1.4, 3.2], "rows": [
+        ["Offline spoken questions and notes", "EYKO-179", "In progress; Ask tab committed (3b9198a), not merged"],
+        ["A32 pass and the three-phone comparison", "EYKO-154", "Not done"],
+        ["End to end on the Infinix", "EYKO-153", "Not done"],
+        ["Clean C1 re-run (unplugged, nothing playing)", "EYKO-154", "Not done"],
+        ["Old videos without a fingerprint added again", "EYKO-152", "Not started"],
+        ["Backup flag checked on the phone", "EYKO-181", "Waiting for the Pixel"],
+        ["README and domain index up to date", "EYKO-68, 69", "Not started (stale)"],
+        ["Loose files, merged branches, board drift, GitHub link expired", "EYKO-155", "Not started"],
+        ["Redesign showing the pipeline live", "EYKO-65", "Postponed"]
+      ]}}
+    ]},
+    {"title": "References", "blocks": [
+      {"bullets": [
+        "docs/phone-kit/run-end-to-end.md: the run protocol, clips and fixed answers.",
+        "docs/results/end-to-end/: logs, screenshots, screen recordings.",
+        "Backups: D:/eykon-cache/backups/eyko154-2026-12-01/ and eyko154-2026-12-02/.",
+        "docs/documents/source/figures/heads9_13.py: draws Figure 1 from the run logs."
+      ]}
+    ]}
+  ]
+}

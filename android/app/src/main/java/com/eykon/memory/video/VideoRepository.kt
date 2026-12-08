@@ -2,6 +2,7 @@ package com.eykon.memory.video
 
 import android.database.Cursor
 import androidx.sqlite.db.SupportSQLiteDatabase
+import java.io.File
 
 data class Video(
     val videoId: String,
@@ -152,6 +153,29 @@ class VideoRepository(private val db: () -> SupportSQLiteDatabase) {
             }
         }
         return VideoFrames(decoded = decoded, kept = kept, frames = frames)
+    }
+
+    /**
+     * EYKO-66: delete one video with everything found in it. False, and nothing changes, while its job is running.
+     * The rows go first, in one transaction: sightings (older ones this video had replaced become the latest again),
+     * then the videos row, which takes the rest by cascade. Then the app's own folder for the video and the search
+     * files. The person's gallery file is never touched.
+     */
+    fun delete(videoId: String): Boolean {
+        val video = get(videoId) ?: return true
+        val deleted = transaction {
+            val running = db().query("SELECT 1 FROM jobs WHERE video_id = ? AND status = 'running'", arrayOf(videoId)).use { it.moveToFirst() }
+            if (!running) {
+                VideoLatest.forget(db(), videoId)
+                db().execSQL("DELETE FROM videos WHERE video_id = ?", arrayOf(videoId))
+            }
+            !running
+        }
+        if (!deleted) return false
+        File(video.filePath).parentFile?.takeIf { it.name == videoId }?.deleteRecursively()
+        // ADR 0001: any delete that reaches vectors, by cascade too, must drop the search copy
+        listOf("image_vec", "text_vec", "audio_vec").forEach { VideoVectors.forget(db(), it) }
+        return true
     }
 
     /** Run several writes as one: all of them happen, or none. */

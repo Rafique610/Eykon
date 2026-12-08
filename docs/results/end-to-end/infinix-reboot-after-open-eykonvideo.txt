@@ -1,0 +1,5 @@
+12-07 12:06:47.908 I/EykonVideo(14622): transcribe 6bcca30664a3421fb3c5792bb4e7c959: 1096 words in 7 chunks from 443.1 s of speech in 102484 ms (4.32 s of audio a second)
+12-07 12:06:50.845 I/EykonVideo(14622): embed_texts 6bcca30664a3421fb3c5792bb4e7c959: 7 texts (0 captions, 7 transcript chunks) in 2934 ms
+12-07 12:06:50.855 I/EykonVideo(14622): link 6bcca30664a3421fb3c5792bb4e7c959: every row points at its video and moment
+12-07 12:06:50.866 I/EykonVideo(14622): latest 6bcca30664a3421fb3c5792bb4e7c959: 0 sightings (0 boxes too small) in 10 ms
+12-07 12:06:51.319 I/EykonVideo(14622): finish 6bcca30664a3421fb3c5792bb4e7c959: ready; 1856 dropped frame files deleted

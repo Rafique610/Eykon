@@ -1,15 +1,15 @@
 package com.eykon.memory.ui.viewmodels
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.eykon.memory.capture.AudioCaptureService
-import com.eykon.memory.capture.NativeSpeechRecognizer
 import com.eykon.memory.capture.TextCaptureService
-import com.eykon.memory.capture.WhisperTranscriber
 import com.eykon.memory.data.MemoryDao
 import com.eykon.memory.data.MemoryRecord
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 data class AddMemoryUiState(
@@ -24,21 +25,21 @@ data class AddMemoryUiState(
     val savedMessage: String? = null,
     val errorMessage: String? = null,
     val isSaving: Boolean = false,
-    val isRecording: Boolean = false,
-    val isTranscribing: Boolean = false,
+    val voice: Voice = Voice.IDLE,
     val currentSourceType: String = "text"
 )
 
+/** A spoken note (EYKO-179) is recorded by [recorder] and written down by [transcribe] on the phone, then shown to check before saving. */
 class AddMemoryViewModel(
     private val dao: MemoryDao,
-    private val audioCaptureService: AudioCaptureService = AudioCaptureService(),
-    private val whisperTranscriber: WhisperTranscriber? = null,
-    private val speechRecognizer: NativeSpeechRecognizer? = null,
-    private val cacheDirProvider: (() -> File)? = null
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val recorder: QuestionRecorder? = null,
+    private val transcribe: suspend (File) -> String = { "" },
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AddMemoryUiState())
     val uiState: StateFlow<AddMemoryUiState> = _uiState.asStateFlow()
+    private var autoStop: Job? = null
 
     // Real-time reactive flow of memories from Room SQLite
     val memories: StateFlow<List<MemoryRecord>> = dao.getAllAsFlow()
@@ -64,7 +65,7 @@ class AddMemoryViewModel(
                 inputText = spokenText,
                 currentSourceType = "audio",
                 errorMessage = null,
-                savedMessage = "Voice transcribed! You can review or edit before saving."
+                savedMessage = "Written down on the phone. Check or edit it, then save."
             )
         }
     }
@@ -77,135 +78,37 @@ class AddMemoryViewModel(
         }
     }
 
-    fun startAudioRecording() {
-        if (speechRecognizer != null) {
-            _uiState.update {
-                it.copy(
-                    isRecording = true,
-                    errorMessage = null,
-                    savedMessage = "Listening... Speak clearly into your phone."
-                )
-            }
-            speechRecognizer.startListening(
-                onPartialResult = { partial ->
-                    _uiState.update {
-                        it.copy(
-                            inputText = partial,
-                            currentSourceType = "audio"
-                        )
-                    }
-                },
-                onFinalResult = { text ->
-                    _uiState.update {
-                        it.copy(
-                            inputText = text,
-                            currentSourceType = "audio",
-                            isRecording = false,
-                            savedMessage = "Voice transcribed! Review or edit before saving."
-                        )
-                    }
-                },
-                onError = { err ->
-                    _uiState.update {
-                        it.copy(
-                            isRecording = false,
-                            errorMessage = err
-                        )
-                    }
-                }
-            )
-            return
-        }
-
-        val cacheDir = cacheDirProvider?.invoke()
-        val tempWavFile = if (cacheDir != null) {
-            File(cacheDir, "temp_voice_record_${System.currentTimeMillis()}.wav")
-        } else {
-            File.createTempFile("temp_voice_record", ".wav")
-        }
-
-        val result = audioCaptureService.startRecording(tempWavFile)
-        result.onSuccess {
-            _uiState.update {
-                it.copy(
-                    isRecording = true,
-                    errorMessage = null,
-                    savedMessage = "Recording audio... Tap stop when finished."
-                )
-            }
-        }.onFailure { e ->
-            _uiState.update {
-                it.copy(
-                    isRecording = false,
-                    errorMessage = "Failed to start recording: ${e.message}"
-                )
-            }
+    /** EYKO-179: the mic button. Start listening, or stop and write down what was said, on the phone (no Google recogniser). */
+    fun onVoiceTapped() {
+        when (_uiState.value.voice) {
+            Voice.IDLE -> startListening()
+            Voice.LISTENING -> stopListening()
+            Voice.UNDERSTANDING -> Unit
         }
     }
 
-    fun stopAudioRecording() {
-        if (speechRecognizer != null && speechRecognizer.isListening) {
-            speechRecognizer.stopListening()
-            _uiState.update { it.copy(isRecording = false) }
-            return
-        }
+    private fun startListening() {
+        val rec = recorder ?: return onSpeechError("Voice is not available on this phone. Type the note instead.")
+        rec.start().onFailure { return onSpeechError("Could not use the microphone: ${it.message}. Type the note instead.") }
+        _uiState.update { it.copy(voice = Voice.LISTENING, errorMessage = null, savedMessage = null) }
+        autoStop = viewModelScope.launch { delay(MAX_LISTEN_MS); stopListening() }
+    }
 
+    private fun stopListening() {
+        val rec = recorder ?: return
+        if (_uiState.value.voice != Voice.LISTENING) return
+        autoStop?.cancel()
+        _uiState.update { it.copy(voice = Voice.UNDERSTANDING) }
         viewModelScope.launch {
-            _uiState.update { it.copy(isRecording = false, isTranscribing = true) }
-
-            val stopResult = audioCaptureService.stopRecording()
-            stopResult.onSuccess { recordedFile ->
-                val transcriber = whisperTranscriber
-                if (transcriber != null) {
-                    val transcribeResult = transcriber.transcribe(recordedFile)
-                    transcribeResult.onSuccess { transcript ->
-                        _uiState.update {
-                            it.copy(
-                                inputText = transcript,
-                                currentSourceType = "audio",
-                                savedMessage = "Audio transcribed! You can review or edit before saving.",
-                                isTranscribing = false
-                            )
-                        }
-                    }.onFailure { e ->
-                        _uiState.update {
-                            it.copy(
-                                errorMessage = "Transcription failed: ${e.message}",
-                                isTranscribing = false
-                            )
-                        }
-                    }
-                } else {
-                    _uiState.update {
-                        it.copy(
-                            inputText = "Voice note recorded (${recordedFile.length()} bytes)",
-                            currentSourceType = "audio",
-                            savedMessage = "Audio captured.",
-                            isTranscribing = false
-                        )
-                    }
-                }
-
-                // Discard raw audio after transcription (Decision #2 in Step 05 Plan)
-                try {
-                    recordedFile.delete()
-                } catch (_: Exception) {}
-            }.onFailure { e ->
-                _uiState.update {
-                    it.copy(
-                        isTranscribing = false,
-                        errorMessage = "Audio capture error: ${e.message}"
-                    )
-                }
+            val heard = try {
+                withContext(ioDispatcher) { transcribe(rec.stop().getOrThrow()) }
+            } catch (e: Exception) {
+                _uiState.update { it.copy(voice = Voice.IDLE, errorMessage = "Could not understand the recording: ${e.message ?: e.javaClass.simpleName}") }
+                return@launch
             }
-        }
-    }
-
-    fun onPermissionDenied() {
-        _uiState.update {
-            it.copy(
-                errorMessage = "Microphone permission is required to capture voice memories."
-            )
+            _uiState.update { it.copy(voice = Voice.IDLE) }
+            if (heard.isBlank()) onSpeechError("I did not hear anything. Tap Speak and try again, or type the note.")
+            else onSpeechResult(heard)
         }
     }
 
@@ -252,27 +155,20 @@ class AddMemoryViewModel(
     }
 
     override fun onCleared() {
+        recorder?.cancel()
         super.onCleared()
-        speechRecognizer?.destroy()
     }
 
     companion object {
-        fun provideFactory(dao: MemoryDao, context: Context? = null): ViewModelProvider.Factory =
+        /** A spoken note may be longer than a question; listening stops by itself after this. */
+        const val MAX_LISTEN_MS = 60_000L
+
+        fun provideFactory(dao: MemoryDao, recorder: QuestionRecorder, transcribe: suspend (File) -> String): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                    if (modelClass.isAssignableFrom(AddMemoryViewModel::class.java)) {
-                        val transcriber = context?.let { WhisperTranscriber(it.applicationContext) }
-                        val recognizer = context?.let { NativeSpeechRecognizer(it) }
-                        val cacheProvider = context?.let { { it.applicationContext.cacheDir } }
-                        return AddMemoryViewModel(
-                            dao = dao,
-                            whisperTranscriber = transcriber,
-                            speechRecognizer = recognizer,
-                            cacheDirProvider = cacheProvider
-                        ) as T
-                    }
-                    throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+                    require(modelClass.isAssignableFrom(AddMemoryViewModel::class.java)) { "Unknown ViewModel class: ${modelClass.name}" }
+                    return AddMemoryViewModel(dao, recorder = recorder, transcribe = transcribe) as T
                 }
             }
     }

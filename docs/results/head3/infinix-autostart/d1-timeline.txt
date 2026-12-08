@@ -1,0 +1,5 @@
+00:16:29 boot_completed
+00:17:05 user says unlocked
+00:28:44 10 min wait over, app never started
+00:28:48 opening Eykon
+baseline: Eykon Memory auto-start = Prohibited

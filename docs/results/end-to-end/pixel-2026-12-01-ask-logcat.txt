@@ -1,0 +1,8 @@
+--------- beginning of main
+12-01 22:31:21.413 31455 16627 I EykonAsk: ask "where are my keys" words=[keys] hits={notes=1, frames=0, video_words=14, video_meaning=20} found=true proofs=[video_words, video_words, video_words, video_words, video_words] in 197 ms
+12-01 22:32:26.279 31455 16627 I EykonAsk: ask "where are my glasses" words=[glasses] hits={notes=0, frames=1, video_words=12, video_meaning=20} found=true proofs=[frames, video_words, video_words, video_words, video_words] in 194 ms
+12-01 22:34:29.543 31455 16627 I EykonAsk: ask "what is the selling price of the remote" words=[selling, price, remote] hits={notes=0, frames=5, video_words=12, video_meaning=20} found=true proofs=[frames, frames, frames, frames, video_words] in 203 ms
+12-01 22:34:49.465 31455 16627 I EykonAsk: ask "what did they say about losing the remote" words=[they, losing, remote] hits={notes=0, frames=5, video_words=13, video_meaning=20} found=true proofs=[frames, frames, frames, frames, video_words] in 195 ms
+12-01 22:35:07.332 31455 16627 I EykonAsk: ask "what was happening on the whiteboard" words=[happening, whiteboard] hits={notes=0, frames=0, video_words=2, video_meaning=20} found=true proofs=[video_words, video_words] in 178 ms
+12-01 22:35:21.896 31455 16627 I EykonAsk: ask "where is my passport" words=[passport] hits={notes=0, frames=0, video_words=0, video_meaning=20} found=false proofs=[] in 153 ms
+12-01 22:35:36.356 31455 16627 I EykonAsk: ask "did I see a giraffe" words=[giraffe] hits={notes=0, frames=0, video_words=0, video_meaning=20} found=false proofs=[] in 227 ms

@@ -113,4 +113,23 @@ class OptionATest {
         assertEquals("a kitchen", OptionA.bestPrompt(nothingInParticular, prompts, 0.30f))
         assertNull(OptionA.bestPrompt(nothingInParticular, prompts, 0.40f))
     }
+
+    private val places = OptionA.Prompts(
+        listOf("inside a car", "an office", "a classroom"),
+        listOf(floatArrayOf(1f, 0f, 0f), floatArrayOf(0f, 1f, 0f), floatArrayOf(0f, 0f, 1f)),
+    )
+
+    @Test
+    fun aFrameWithADeskIsNotInsideACar() {
+        // MobileCLIP likes "car" best (as on C1 at 20 s, 7 Dec), but the detectors saw a desk and keys
+        val carLike = floatArrayOf(0.06f, 0.05f, 0.0f)
+        assertEquals("inside a car", OptionA.bestPlace(carLike, places, setOf("keys")))
+        assertEquals("an office", OptionA.bestPlace(carLike, places, setOf("desk", "keys")))
+    }
+
+    @Test
+    fun aCarWithNoFurnitureStaysACar() {
+        assertEquals("inside a car", OptionA.bestPlace(floatArrayOf(0.06f, 0.05f, 0.0f), places, setOf("car", "sneakers")))
+        assertEquals("inside a car", OptionA.bestPlace(floatArrayOf(0.06f, 0.05f, 0.0f), places, emptySet()))
+    }
 }

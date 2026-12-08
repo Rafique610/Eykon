@@ -18,6 +18,8 @@ Rules for credentials, database access, and secrets management.
 
 - Parameterized queries only (`?` placeholders). Never string-interpolate SQL.
 - SQLite file at `data/memories.db` — not committed to git.
+- Never use destructive migration (`fallbackToDestructiveMigration` in Room, or dropping tables on upgrade). Every database version bump ships a migration; a missing one must fail loudly on open, never erase user data (EYKO-183, 3 Dec 2026).
+- User data stays on the device: no cloud backup or device transfer of app data (`allowBackup="false"`, every domain excluded in the backup and data extraction rules; EYKO-181, 3 Dec 2026).
 
 ## Error Handling
 

@@ -1,5 +1,6 @@
 package com.eykon.memory.ui.screens
 
+import com.eykon.memory.retrieval.AskAnswer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,8 +36,9 @@ import androidx.compose.ui.platform.LocalContext
 import com.eykon.memory.assistant.ModelManager
 import com.eykon.memory.data.MemoryRecord
 import com.eykon.memory.ui.components.MemoryHeaderBar
-import com.eykon.memory.ui.components.VoiceRecordButton
+import com.eykon.memory.ui.components.SpeakButton
 import com.eykon.memory.ui.viewmodels.AddMemoryViewModel
+import com.eykon.memory.ui.viewmodels.Voice
 
 @Composable
 fun AddMemoryScreen(
@@ -65,15 +67,19 @@ fun AddMemoryScreen(
             CaptureInputCard(
                 inputText = uiState.inputText,
                 isSaving = uiState.isSaving,
-                isRecording = uiState.isRecording,
-                isTranscribing = uiState.isTranscribing,
+                voice = uiState.voice,
                 currentSourceType = uiState.currentSourceType,
                 onTextChanged = viewModel::onInputTextChanged,
                 onSave = viewModel::saveMemory,
-                onSpeechResult = viewModel::onSpeechResult,
-                onError = viewModel::onSpeechError,
-                onPermissionDenied = viewModel::onPermissionDenied
+                onVoiceTapped = viewModel::onVoiceTapped,
+                onPermissionDenied = { viewModel.onSpeechError("Eykon needs the microphone to hear a note. Type it instead.") }
             )
+        }
+
+        if (uiState.voice == Voice.LISTENING) {
+            item {
+                Text("Listening… say your note, then tap Stop.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+            }
         }
 
         if (uiState.savedMessage != null) {
@@ -134,13 +140,11 @@ fun AddMemoryScreen(
 private fun CaptureInputCard(
     inputText: String,
     isSaving: Boolean,
-    isRecording: Boolean,
-    isTranscribing: Boolean,
+    voice: Voice,
     currentSourceType: String,
     onTextChanged: (String) -> Unit,
     onSave: () -> Unit,
-    onSpeechResult: (String) -> Unit,
-    onError: (String) -> Unit,
+    onVoiceTapped: () -> Unit,
     onPermissionDenied: () -> Unit
 ) {
     Card(
@@ -196,19 +200,12 @@ private fun CaptureInputCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                VoiceRecordButton(
-                    isRecording = isRecording,
-                    isTranscribing = isTranscribing,
-                    onSpeechResult = onSpeechResult,
-                    onError = onError,
-                    onPermissionDenied = onPermissionDenied,
-                    modifier = Modifier.weight(1f)
-                )
+                SpeakButton(voice, enabled = !isSaving, onTap = onVoiceTapped, onDenied = onPermissionDenied, modifier = Modifier.weight(1f))
 
                 Button(
                     onClick = onSave,
                     modifier = Modifier.weight(1f),
-                    enabled = !isSaving && !isRecording && !isTranscribing && inputText.isNotBlank()
+                    enabled = !isSaving && voice == Voice.IDLE && inputText.isNotBlank()
                 ) {
                     if (isSaving) {
                         CircularProgressIndicator(
@@ -281,7 +278,7 @@ private fun MemoryItemCard(memory: MemoryRecord) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = memory.timestamp.take(19).replace('T', ' '),
+                    text = AskAnswer.whenText(memory.timestamp),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

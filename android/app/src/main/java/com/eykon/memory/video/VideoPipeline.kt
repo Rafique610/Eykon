@@ -27,8 +27,9 @@ object VideoPipeline {
         "scene" to VideoScene::run,
         "small_objects" to VideoSmallObjects::run,
         "embed_images" to VideoEmbedImages::run,
-        "speech" to VideoSpeech::runSegments, // EYKO-7: audio and frame stages read different files, so their order is free
-        "transcribe" to VideoSpeech::runTranscribe, // EYKO-8: must come before embed_texts, which makes the chunks searchable
+        // EYKO-182: speech is optional, so a missing speech model or unreadable audio never hides the video's frames from search.
+        "speech" to optional("speech", "audio_segments", VideoSpeech::runSegments), // EYKO-7: audio and frame stages read different files, so their order is free
+        "transcribe" to optional("transcribe", "transcript_chunks", VideoSpeech::runTranscribe), // EYKO-8: must come before embed_texts, which makes the chunks searchable
         "embed_texts" to VideoEmbedTexts::run,
         "link" to VideoLink::run,
         "latest" to VideoLatest::run,
@@ -49,6 +50,22 @@ object VideoPipeline {
         6 to "embed_images", // speech segments and transcripts (EYKO-7, 8): older videos get them, and their texts re-embedded
         7 to "speech", // transcripts keep each word's start second (EYKO-178), so the transcribe stage runs again
     )
+
+    /**
+     * EYKO-182: a stage whose failure must not fail the video. On any error it logs why, removes the rows it writes
+     * for that video (from [table]) so nothing half-written stays, and returns: the video goes on without them.
+     * A later [VERSION] that redoes from this stage tries again. Being stopped is still passed up to the worker.
+     */
+    fun optional(name: String, table: String, stage: Stage): Stage = { db, videoId ->
+        try {
+            stage(db, videoId)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            db.execSQL("DELETE FROM $table WHERE video_id = ?", arrayOf(videoId))
+            Log.w("EykonVideo", "$name $videoId skipped, the video stays searchable without it: ${e.javaClass.simpleName}: ${e.message.orEmpty().take(200)}")
+        }
+    }
 
     /** The stage to redo after, for a phone whose videos were finished under [from]; null when nothing changed. */
     fun redoAfter(from: Int): String? =

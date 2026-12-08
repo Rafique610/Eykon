@@ -92,6 +92,32 @@ class VideoViewModel(
         }
     }
 
+    /** EYKO-66: delete a video the person has confirmed. */
+    fun onDelete(videoId: String) {
+        viewModelScope.launch {
+            try {
+                val sourceUri = withContext(Dispatchers.IO) { repository.get(videoId)?.sourceUri }
+                if (withContext(Dispatchers.IO) { repository.delete(videoId) }) {
+                    capture.releaseReadPermission(sourceUri) // EYKO-66 review: the gallery grant is given back too
+                    _uiState.update { state ->
+                        state.copy(
+                            videos = state.videos.filterNot { it.video.videoId == videoId },
+                            saved = state.saved?.takeUnless { it.video.videoId == videoId },
+                            frameSheet = state.frameSheet?.takeUnless { it.videoId == videoId },
+                            readyNotice = null,
+                            errorMessage = null,
+                        )
+                    }
+                } else {
+                    _uiState.update { it.copy(errorMessage = "This video is being processed. Delete it when processing has finished.") }
+                }
+            } catch (e: Exception) {
+                _uiState.update { it.copy(errorMessage = "The video could not be deleted (${e.javaClass.simpleName}).") }
+            }
+            watchJobs()
+        }
+    }
+
     /** Open one video's frame sheet and load every decoded frame it has. */
     fun onFramesOpen(videoId: String, videoFilePath: String, durationS: Double) {
         _uiState.update { it.copy(frameSheet = FrameSheetState(videoId, videoFilePath, durationS, isLoading = true)) }

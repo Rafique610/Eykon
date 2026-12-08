@@ -31,6 +31,14 @@ The active task list is the **Synverk board** (project Eykon, key `EYKO`), reach
 |---|---|
 | [`docs/additional/architecture-overview.md`](file:///c:/Users/rafique_/Desktop/New%20folder/FYP_Demo/docs/additional/architecture-overview.md) | Phase 1 pipeline diagram & data flow |
 
+## Head documents and reports
+
+| Document | What |
+|---|---|
+| `docs/documents/Head-<n>-*.docx` (Heads 1–13) | One Word document per pipeline head, built from `docs/documents/source/` (`npm run build`); Heads 9–13 added 5 Dec 2026 (EYKO-160) |
+| `docs/report/2026-12-05-final-report-not-completed.md` | What the final report must say is not complete, with cards and suggested wording |
+| `docs/report/2026-10-15-mid-report-open-items.md` | Mid report open items (15 Oct) |
+
 ## Plans
 
 | Phase | Location | Status |

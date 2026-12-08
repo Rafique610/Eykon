@@ -51,6 +51,8 @@ object AskAnswer {
         "its", "it's", "is", "a", "an", "of", "in", "on", "at", "to", "do", "can", "could", "would", "should", "last", "see",
         "saw", "seen", "put", "left", "leave", "keep", "kept", "placed", "any", "some", "say", "said", "tell", "show", "find",
         "remember", "today", "yesterday", "they", "them", "their",
+        // "what was happening / going on / being done": how the question is asked, not what it is about
+        "happen", "happens", "happened", "happening", "going", "doing", "done",
     )
 
     /** The question's content words (lower case, 3+ letters, no question words): what a keyword hit must contain. */
@@ -105,11 +107,36 @@ object AskAnswer {
         return merged.values.sortedWith(compareByDescending<Proof> { it.matched.size }.thenByDescending { score.getValue(it.key) })
     }
 
-    fun answer(lists: Map<String, List<Proof>>, deciding: Set<String>): Answer {
-        if (deciding.none { lists[it].orEmpty().isNotEmpty() }) return Answer(false, NOT_FOUND, emptyList())
+    /**
+     * How many of a question's [contentWords] a proof must contain: half, rounded up, once there are two or more. One
+     * shared word is not enough (Infinix, 7 Dec: with the meeting deleted, "selling price of the remote" answered with a
+     * desk caption that only said "remote"). A one-word question keeps any deciding hit, so a frame found by its picture
+     * alone still answers "where are my keys".
+     */
+    fun wordsNeeded(contentWords: Int): Int = if (contentWords < 2) 0 else (contentWords + 1) / 2
+
+    /** "where are my glasses", "where's the remote": the person wants where the thing was left, not when it was picked up. */
+    fun isWhere(question: String): Boolean = Regex("\\bwhere('s)?\\b").containsMatchIn(question.lowercase())
+
+    /**
+     * For a "where" question, the last moment of the top proof's video whose caption names the same words goes first:
+     * that is where the thing was left. The video stays the one ranking chose (newer clips can show someone else's).
+     * Infinix, 7 Dec: "where are my glasses" showed C2 at 17 s, glasses in a hand; at 68 s they lie on the table.
+     */
+    fun lastSeenFirst(ranked: List<Proof>): List<Proof> {
+        val top = ranked.firstOrNull()?.takeIf { it.kind == Kind.VIDEO } ?: return ranked
+        val last = ranked.filter { it.videoId == top.videoId && it.text != null && it.atS != null && it.matched.containsAll(top.matched) }
+            .maxByOrNull { it.atS!! } ?: return ranked
+        return listOf(last) + ranked.filter { it !== last }
+    }
+
+    fun answer(lists: Map<String, List<Proof>>, deciding: Set<String>, contentWords: Int = 0, where: Boolean = false): Answer {
+        val need = wordsNeeded(contentWords)
         val keys = deciding.flatMap { lists[it].orEmpty() }.map { it.key }.toSet()
         // Meaning-only hits join a proof that a deciding channel found; they never add a proof of their own.
-        val proofs = fuse(lists).filter { it.key in keys }.take(TOP)
+        val ranked = fuse(lists).filter { it.key in keys && it.matched.size >= need }
+        val proofs = (if (where) lastSeenFirst(ranked) else ranked).take(TOP)
+        if (proofs.isEmpty()) return Answer(false, NOT_FOUND, emptyList())
         return Answer(true, template(proofs.first()), proofs)
     }
 
@@ -128,7 +155,7 @@ object AskAnswer {
 
     private val WHEN = DateTimeFormatter.ofPattern("d MMM HH:mm", Locale.ENGLISH)
 
-    /** A stored time (UTC "…Z" for videos, local for notes), plus [plusS] seconds, as "7 Oct 18:42" in [zone]. */
+    /** A stored time (UTC "…Z"; very old notes have no zone and are read as local), plus [plusS] seconds, as "7 Oct 18:42" in [zone]. */
     fun whenText(stored: String, plusS: Double = 0.0, zone: ZoneId = ZoneId.systemDefault()): String = runCatching {
         val t = if (stored.endsWith("Z") || stored.contains('+')) Instant.parse(stored).atZone(zone) else LocalDateTime.parse(stored).atZone(zone)
         WHEN.format(t.plusSeconds(plusS.toLong()))

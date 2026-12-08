@@ -1,0 +1,2 @@
+D2: reboot at 00:37:44; boot_completed seen 00:38:23
+D2: user says unlocked 00:38:39

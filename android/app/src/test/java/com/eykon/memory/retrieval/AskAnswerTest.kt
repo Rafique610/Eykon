@@ -134,4 +134,68 @@ class AskAnswerTest {
         assertTrue(s, s.contains("keys"))
         assertTrue(s, s.length <= 44)
     }
+
+    /** A proof as AskService builds it: [matched] from the question's words in its caption and quote. */
+    private fun hit(video: String, at: Double, caption: String, question: String) = AskAnswer.stems(AskAnswer.contentWords(question)).let { st ->
+        moment(video, at, "video_words", caption).copy(matched = AskAnswer.matched(caption, st))
+    }
+
+    @Test
+    fun oneSharedWordOfAThreeWordQuestionIsNotAnAnswer() {
+        // Infinix 7 Dec: the meeting deleted, "selling price of the remote" answered with a desk caption that said "remote"
+        val q = "what is the selling price of the remote"
+        val words = AskAnswer.contentWords(q)
+        assertEquals(listOf("selling", "price", "remote"), words)
+        val desk = hit("c1", 20.0, "keys, remote and desk, 1 person, inside a room", q)
+        val a = AskAnswer.answer(mapOf("video_words" to listOf(desk)), deciding, words.size)
+        assertFalse(a.found)
+        assertEquals(AskAnswer.NOT_FOUND, a.text)
+    }
+
+    @Test
+    fun twoOfThreeWordsStillAnswerAndRankFirst() {
+        val q = "what is the selling price of the remote"
+        val desk = hit("c1", 20.0, "keys, remote and desk", q)
+        val meeting = hit("c3", 373.0, "the selling price is supposed to be twenty five euro", q)
+        val a = AskAnswer.answer(mapOf("video_words" to listOf(desk, meeting)), deciding, AskAnswer.contentWords(q).size)
+        assertTrue(a.found)
+        assertEquals(listOf("c3"), a.proofs.map { it.videoId })
+    }
+
+    @Test
+    fun howAQuestionIsAskedIsNotWhatItIsAbout() {
+        assertEquals(listOf("whiteboard"), AskAnswer.contentWords("what was happening on the whiteboard"))
+        assertEquals(listOf("kitchen"), AskAnswer.contentWords("what was going on in the kitchen"))
+        assertEquals(listOf("losing", "remote"), AskAnswer.contentWords("what did they say about losing the remote"))
+        // two words: one is enough ("people lose them" never says "remote")
+        assertEquals(1, AskAnswer.wordsNeeded(2))
+        assertEquals(2, AskAnswer.wordsNeeded(3))
+        assertEquals(2, AskAnswer.wordsNeeded(4))
+    }
+
+    @Test
+    fun aOneWordQuestionKeepsAFrameFoundByItsPicture() {
+        val frame = moment("c1", 46.0, "frames", "a desk with things on it", frame = "/f.jpg")
+        val a = AskAnswer.answer(mapOf("frames" to listOf(frame)), deciding, AskAnswer.contentWords("where are my keys").size)
+        assertTrue(a.found)
+    }
+
+    @Test
+    fun whereShowsTheLastMomentTheThingIsSeenInThatVideo() {
+        val q = "where are my glasses"
+        assertTrue(AskAnswer.isWhere(q))
+        assertTrue(AskAnswer.isWhere("Where's the remote?"))
+        assertFalse(AskAnswer.isWhere("what is the selling price of the remote"))
+        // C2 on the Pixel, 7 Dec: the glasses in a hand at 17 s, on the desk at 55 s, on the far table at 68 s
+        val inHand = hit("c2", 17.3, "wallet, glasses and earbuds, picking something up", q).copy(channel = "frames")
+        val onDesk = hit("c2", 55.0, "cell phone, glasses and earbuds", q)
+        val onTable = hit("c2", 68.0, "glasses, sneakers and desk", q)
+        val newer = hit("c9", 99.0, "glasses, hat and computer box", q) // another, newer clip: not ours to jump to
+        val lists = mapOf("frames" to listOf(inHand), "video_words" to listOf(inHand, onDesk, onTable, newer))
+        val words = AskAnswer.contentWords(q).size
+        assertEquals(17.3, AskAnswer.answer(lists, deciding, words).proofs.first().atS!!, 0.01)
+        val a = AskAnswer.answer(lists, deciding, words, where = true)
+        assertEquals(listOf(68.0, 17.3), a.proofs.take(2).map { it.atS })
+        assertTrue(a.text, a.text.contains("1 min 8 s"))
+    }
 }
