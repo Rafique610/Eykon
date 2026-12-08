@@ -2,6 +2,8 @@
     task ego4d-final -- questions            writes D:/eykon-cache/ego4d/phone/questions.tsv (id, clip file, question)
     task ego4d-final -- score <answers.jsonl> <pulled memories.db> [name]
                                              writes docs/results/ego4d/<name>-C-<date>.json (scores only, no Ego4D text)
+    task ego4d-final -- official <answers.jsonl> <out.json>
+                                             measure B in the format of Ego4D's own NLQ scorer, for the scorer check
 
 answers.jsonl comes from the debug hook (AskBench): "a" is the Ask screen's answer (measure A), "b" the frame search
 over the question's own video (measure B). Question ids are "<clip uid>#<n>", n counted as in ego4d_eval.py.
@@ -35,11 +37,12 @@ def questions() -> list[dict]:
                 continue
             n = 0
             for ann in c["annotations"]:
-                for q in ann["language_queries"]:
+                for qi, q in enumerate(ann["language_queries"]):
                     if not q.get("query") or q.get("clip_start_sec") is None:
                         continue
                     rows.append({"id": f"{c['clip_uid']}#{n}", "clip": c["clip_uid"], "video": v["video_uid"], "query": q["query"],
                                  "gt": (q["clip_start_sec"], q["clip_end_sec"]),
+                                 "ann": ann["annotation_uid"], "qi": qi,
                                  "area": "people" if (q.get("template") or "").startswith("People") else "objects"})
                     n += 1
     return rows
@@ -154,10 +157,28 @@ def score(answers_path: str, db_path: str, name: str = "final") -> None:
     print("->", out)
 
 
+def official(answers_path: str, out_path: str) -> None:
+    """Measure B's top 5 windows in the format of Ego4D's own NLQ scorer (episodic-memory, evaluate_ego4d_nlq.py)."""
+    got = {}
+    for line in Path(answers_path).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            r = json.loads(line)
+            got[r["id"]] = r
+    results = []
+    for q in questions():
+        wins = [list(w) for w in (window(h) for h in (got.get(q["id"], {}).get("b") or [])) if w]
+        results.append({"clip_uid": q["clip"], "annotation_uid": q["ann"], "query_idx": q["qi"],
+                        "predicted_times": wins or [[0.0, 0.0]]})
+    Path(out_path).write_text(json.dumps({"version": "1.0", "challenge": "ego4d_nlq_challenge", "results": results}), encoding="utf-8")
+    print(f"{len(results)} predictions -> {out_path}")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "questions":
         write_questions()
     elif sys.argv[1] == "score":
         score(*sys.argv[2:])
+    elif sys.argv[1] == "official":
+        official(*sys.argv[2:])
     else:
         raise SystemExit(__doc__)

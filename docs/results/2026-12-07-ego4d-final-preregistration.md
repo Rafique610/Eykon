@@ -100,3 +100,26 @@ size of the model files.
    not a result). Their questions are asked again in the full run; the dry-run answers are not used.
 5. *Phone storage:* 4.5 GB free, so set C is added one clip at a time and each pushed copy is deleted once the app has
    its own copy.
+6. *Correction to 5, and re-added clips:* the app reads the picked file in place and keeps no copy of its own, so
+   deleting the pushed copies made 19 of the clips fail ("the original video was deleted"), and they could not be
+   retried. Those 19 failed rows were deleted in the app, the files were pushed again and picked again, and this time
+   the pushed copies stay until processing ends. Same build, same files, same settings. Nothing about any result had
+   been seen. Their processing time is measured from the second pick.
+
+**8 Dec, after processing, before any set C result is seen (phone answers being asked, laptop not yet scored):**
+
+7. *Processing finished:* all 21 clips ready, none failed (46 videos on the phone: the owner's 25 + set C 21).
+8. *Laptop run:* 4 clips ran out of memory in the first pass (other apps open); they were run again with the same
+   code (2 + 1 + 1 at a time) and all 21 have output. Nothing in the pipeline changed.
+9. *"Before" fixed for McNemar:* the laptop's October scorer (`ego4d_eval.py`, set C) gives several window rules; the
+   "before" is **`frame`** (one frame ± 1.5 s, the app's search in October), and `grow 0.85` is shown beside it as the
+   October laptop-only windows. hit@1 does not depend on the rule. Questions are paired by their order in
+   `nlq_val.json` (the October scorer numbers them per area across clips, the final scorer per clip; both walk the
+   file in the same order).
+10. *Scorer check, addition:* `task ego4d-final -- official` writes measure B in Ego4D's own prediction format; the
+    official `evaluate_ego4d_nlq.py` (EGO4D/episodic-memory, main) is run on it. Known difference: Ego4D counts a hit
+    when tIoU is **above** the threshold, ours at or above. On made-up answers the two gave identical R@1/R@5.
+11. *Question hook stalled, then ran:* started at 17:08 with the app cold, Android froze the app process
+    (`isFrozen=true`) and nothing was asked for 20 min. Opening Eykon on screen unfroze it; the same hook then asked all
+    364 questions by 17:29 (0 errors, every question's clip found). No code, constant or question changed. Answers and
+    database were pulled at 17:30 and scored once.
