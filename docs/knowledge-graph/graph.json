@@ -1,5 +1,5 @@
 {
- "commit": "93a2114 2026-12-03",
+ "commit": "7cd8b83 2026-12-08",
  "lanes": [
   [
    "screens",
@@ -52,23 +52,47 @@
    "type": "source",
    "name": "MainActivity.kt",
    "path": "android/app/src/main/java/com/eykon/memory/MainActivity.kt",
-   "lines": 76,
+   "lines": 91,
    "functions": [
     {
+     "name": "recorder",
+     "line": 41,
+     "doc": "EYKO-179: speech is recorded into the cache and written down on the phone (no Google recogniser, works offline).",
+     "private": true
+    },
+    {
+     "name": "start",
+     "line": 45,
+     "doc": "",
+     "private": false
+    },
+    {
+     "name": "stop",
+     "line": 46,
+     "doc": "",
+     "private": false
+    },
+    {
+     "name": "cancel",
+     "line": 47,
+     "doc": "",
+     "private": false
+    },
+    {
      "name": "onCreate",
-     "line": 48,
+     "line": 63,
      "doc": "",
      "private": false
     },
     {
      "name": "onStart",
-     "line": 71,
+     "line": 86,
      "doc": "EYKO-122: opening the app resets Android 15's 6 h a day for foreground services, so a queue the limit stopped is started again here (a process that stayed alive does not pass MemoryApp.onCreate).",
      "private": false
     }
    ],
    "doc": "",
-   "hash": "3465bc61eabf",
+   "hash": "6b0e540589e6",
    "lane": "screens",
    "purpose": "The only activity. Wires the three view models (add note, ask, video), asks for the notification permission, and kicks the video worker every time the app is opened.",
    "tests": [],
@@ -278,94 +302,6 @@
    "reached": true
   },
   {
-   "id": "capture/NativeSpeechRecognizer",
-   "type": "source",
-   "name": "NativeSpeechRecognizer.kt",
-   "path": "android/app/src/main/java/com/eykon/memory/capture/NativeSpeechRecognizer.kt",
-   "lines": 154,
-   "functions": [
-    {
-     "name": "startListening",
-     "line": 31,
-     "doc": "Starts listening for voice input.",
-     "private": false
-    },
-    {
-     "name": "onReadyForSpeech",
-     "line": 55,
-     "doc": "",
-     "private": false
-    },
-    {
-     "name": "onBeginningOfSpeech",
-     "line": 60,
-     "doc": "",
-     "private": false
-    },
-    {
-     "name": "onRmsChanged",
-     "line": 64,
-     "doc": "",
-     "private": false
-    },
-    {
-     "name": "onBufferReceived",
-     "line": 65,
-     "doc": "",
-     "private": false
-    },
-    {
-     "name": "onEndOfSpeech",
-     "line": 67,
-     "doc": "",
-     "private": false
-    },
-    {
-     "name": "onError",
-     "line": 72,
-     "doc": "",
-     "private": false
-    },
-    {
-     "name": "onResults",
-     "line": 90,
-     "doc": "",
-     "private": false
-    },
-    {
-     "name": "onPartialResults",
-     "line": 102,
-     "doc": "",
-     "private": false
-    },
-    {
-     "name": "onEvent",
-     "line": 111,
-     "doc": "",
-     "private": false
-    },
-    {
-     "name": "stopListening",
-     "line": 132,
-     "doc": "Stops listening and triggers processing of whatever speech was recorded.",
-     "private": false
-    },
-    {
-     "name": "destroy",
-     "line": 144,
-     "doc": "Cleans up recognizer resources.",
-     "private": false
-    }
-   ],
-   "doc": "High-accuracy on-device speech recognizer utilizing Android's SpeechRecognizer API.",
-   "hash": "35ac1e5c4b19",
-   "lane": "notes",
-   "purpose": "Android's on-device speech recogniser.",
-   "tests": [],
-   "tables": [],
-   "reached": true
-  },
-  {
    "id": "capture/TextCaptureService",
    "type": "source",
    "name": "TextCaptureService.kt",
@@ -393,52 +329,6 @@
     "android/app/src/test/java/com/eykon/memory/capture/AudioCaptureTest.kt",
     "android/app/src/test/java/com/eykon/memory/capture/TextCaptureServiceTest.kt"
    ],
-   "tables": [],
-   "reached": true
-  },
-  {
-   "id": "capture/WhisperTranscriber",
-   "type": "source",
-   "name": "WhisperTranscriber.kt",
-   "path": "android/app/src/main/java/com/eykon/memory/capture/WhisperTranscriber.kt",
-   "lines": 118,
-   "functions": [
-    {
-     "name": "resolveModelFile",
-     "line": 28,
-     "doc": "Resolves the on-device model file location.",
-     "private": false
-    },
-    {
-     "name": "isModelAvailable",
-     "line": 43,
-     "doc": "Checks whether a valid Whisper model is currently present on device.",
-     "private": false
-    },
-    {
-     "name": "getModelStatus",
-     "line": 48,
-     "doc": "Returns human-readable model status description.",
-     "private": false
-    },
-    {
-     "name": "readWavSamples",
-     "line": 60,
-     "doc": "Reads a 16kHz 16-bit Mono PCM WAV file and converts samples into normalized floats [-1.0f, 1.0f].",
-     "private": false
-    },
-    {
-     "name": "transcribe",
-     "line": 92,
-     "doc": "Transcribes recorded WAV audio to text.",
-     "private": false
-    }
-   ],
-   "doc": "Manages on-device speech-to-text transcription using local Whisper weights.",
-   "hash": "380cbd1131f6",
-   "lane": "notes",
-   "purpose": "Placeholder: checks the recording, then always returns 'not transcribed'; no speech engine is wired into it (EYKO-145).",
-   "tests": [],
    "tables": [],
    "reached": true
   },
@@ -613,7 +503,7 @@
    "type": "source",
    "name": "MemoryDatabase.kt",
    "path": "android/app/src/main/java/com/eykon/memory/data/MemoryDatabase.kt",
-   "lines": 115,
+   "lines": 117,
    "functions": [
     {
      "name": "onCreate",
@@ -634,18 +524,25 @@
      "private": true
     },
     {
+     "name": "build",
+     "line": 103,
+     "doc": "EYKO-183: no fallbackToDestructiveMigration.",
+     "private": false
+    },
+    {
      "name": "getInstance",
-     "line": 99,
+     "line": 108,
      "doc": "",
      "private": false
     }
    ],
    "doc": "Room SQLite Database for the Eykon persistent memory application.",
-   "hash": "73d90c7d7356",
+   "hash": "349b07234484",
    "lane": "notes",
    "purpose": "The Room database: note table, its keyword index, and it creates the video tables.",
    "tests": [
-    "android/app/src/androidTest/java/com/eykon/memory/data/MemoryDaoTest.kt"
+    "android/app/src/androidTest/java/com/eykon/memory/data/MemoryDaoTest.kt",
+    "android/app/src/test/java/com/eykon/memory/data/MemoryDatabaseMigrationTest.kt"
    ],
    "tables": [
     {
@@ -683,6 +580,7 @@
    "tests": [
     "android/app/src/androidTest/java/com/eykon/memory/data/MemoryDaoTest.kt",
     "android/app/src/test/java/com/eykon/memory/assistant/PromptBuilderTest.kt",
+    "android/app/src/test/java/com/eykon/memory/data/MemoryDatabaseMigrationTest.kt",
     "android/app/src/test/java/com/eykon/memory/retrieval/SearchServiceTest.kt",
     "android/app/src/test/java/com/eykon/memory/ui/viewmodels/AddMemoryViewModelTest.kt",
     "android/app/src/test/java/com/eykon/memory/ui/viewmodels/AskQuestionViewModelTest.kt"
@@ -1276,103 +1174,121 @@
    "type": "source",
    "name": "AskAnswer.kt",
    "path": "android/app/src/main/java/com/eykon/memory/retrieval/AskAnswer.kt",
-   "lines": 146,
+   "lines": 173,
    "functions": [
     {
      "name": "contentWords",
-     "line": 57,
+     "line": 59,
      "doc": "The question's content words (lower case, 3+ letters, no question words): what a keyword hit must contain.",
      "private": false
     },
     {
      "name": "stem",
-     "line": 64,
+     "line": 66,
      "doc": "A crude English stem so \"losing\" finds \"lose\", \"selling\" finds \"sell\", \"keys\" finds \"key\" (EYKO-177).",
      "private": false
     },
     {
      "name": "stems",
-     "line": 72,
+     "line": 74,
      "doc": "",
      "private": false
     },
     {
      "name": "tokens",
-     "line": 75,
+     "line": 77,
      "doc": "The words of text, lower case, in order.",
      "private": false
     },
     {
      "name": "matched",
-     "line": 78,
+     "line": 80,
      "doc": "Which of stems appear in text as the start of a word.",
      "private": false
     },
     {
      "name": "firstMatchIndex",
-     "line": 82,
+     "line": 84,
      "doc": "The index, among the space-separated words of text, of the first word that starts with one of stems; -1 if none.",
      "private": false
     },
     {
      "name": "ftsQuery",
-     "line": 86,
+     "line": 88,
      "doc": "A keyword query for an fts4 table: any content word's stem, as a prefix (\"key*\" finds \"keys\", \"los*\" finds \"lose\").",
      "private": false
     },
     {
      "name": "byWordsMatched",
-     "line": 89,
+     "line": 91,
      "doc": "Keyword hits ranked by how many different content words they contain (stable: ties keep their order).",
      "private": false
     },
     {
      "name": "videoKey",
-     "line": 92,
+     "line": 94,
      "doc": "",
      "private": false
     },
     {
      "name": "fuse",
-     "line": 95,
+     "line": 97,
      "doc": "lists are ranked lists, one per channel.",
      "private": false
     },
     {
+     "name": "wordsNeeded",
+     "line": 116,
+     "doc": "How many of a question's contentWords a proof must contain: half, rounded up, once there are two or more.",
+     "private": false
+    },
+    {
+     "name": "isWhere",
+     "line": 119,
+     "doc": "\"where are my glasses\", \"where's the remote\": the person wants where the thing was left, not when it was picked up.",
+     "private": false
+    },
+    {
+     "name": "lastSeenFirst",
+     "line": 126,
+     "doc": "For a \"where\" question, the last moment of the top proof's video whose caption names the same words goes first: that is where the thing was left.",
+     "private": false
+    },
+    {
      "name": "answer",
-     "line": 108,
+     "line": 133,
      "doc": "",
      "private": false
     },
     {
      "name": "template",
-     "line": 117,
+     "line": 144,
      "doc": "\"In your video of 7 Oct 18:42, at 48 s: a person at a table with keys.",
      "private": false
     },
     {
      "name": "seconds",
-     "line": 127,
+     "line": 154,
      "doc": "",
      "private": false
     },
     {
      "name": "whenText",
-     "line": 132,
-     "doc": "A stored time (UTC \"…Z\" for videos, local for notes), plus plusS seconds, as \"7 Oct 18:42\" in zone.",
+     "line": 159,
+     "doc": "A stored time (UTC \"…Z\"; very old notes have no zone and are read as local), plus plusS seconds, as \"7 Oct 18:42\" in zone.",
      "private": false
     },
     {
      "name": "snippet",
-     "line": 138,
+     "line": 165,
      "doc": "The part of text around the first content word, about width characters, for a quote.",
      "private": false
     }
    ],
    "doc": "What a proof is: a typed or spoken note, or a moment in a video.",
-   "hash": "d4cc86ede2e0",
+   "hash": "dbaa5e4bbeea",
    "lane": "search",
-   "purpose": "The answer rules in plain Kotlin: content words, keyword query, reciprocal-rank fusion, the 'not found' rule and the answer sentence.",
+   "purpose": "The answer rules in plain Kotlin: content words, keyword query, reciprocal-rank fusion, the 'not found' rule and the answer sentence. A question of two or more content words needs at least half of them in a proof; a 'where' question shows the last moment the thing was seen first.",
    "tests": [
     "android/app/src/test/java/com/eykon/memory/retrieval/AskAnswerTest.kt",
     "android/app/src/test/java/com/eykon/memory/ui/viewmodels/AskQuestionViewModelTest.kt"
@@ -1449,7 +1365,7 @@
     }
    ],
    "doc": "The one entry point of the Ask screen (EYKO-151): `ask(question)` searches the notes and the videos and returns one answer with proof (AskAnswer holds the rules).",
-   "hash": "581bea37b0d7",
+   "hash": "fbc92f8613f3",
    "lane": "search",
    "purpose": "Answers one question: searches notes, video frames, video words and video meaning, then lets AskAnswer fuse them.",
    "tests": [],
@@ -1522,6 +1438,28 @@
    "reached": false
   },
   {
+   "id": "retrieval/QuestionSpeech",
+   "type": "source",
+   "name": "QuestionSpeech.kt",
+   "path": "android/app/src/main/java/com/eykon/memory/retrieval/QuestionSpeech.kt",
+   "lines": 35,
+   "functions": [
+    {
+     "name": "transcribe",
+     "line": 15,
+     "doc": "The words said in wav (16 kHz mono, as `AudioCaptureService` writes it), or \"\" when nothing was said.",
+     "private": false
+    }
+   ],
+   "doc": "EYKO-179: a spoken question written down on the phone, with the same engine as the videos' speech (EYKO-7, 8; ADR 0002): Silero VAD keeps the speech, Moonshine base writes it.",
+   "hash": "c5d9f34680cc",
+   "lane": "notes",
+   "purpose": "Writes down a spoken question or note on the phone with the videos' speech engine, then deletes the recording.",
+   "tests": [],
+   "tables": [],
+   "reached": true
+  },
+  {
    "id": "retrieval/SearchService",
    "type": "source",
    "name": "SearchService.kt",
@@ -1584,17 +1522,17 @@
    "type": "source",
    "name": "RetrievedMemoryCard.kt",
    "path": "android/app/src/main/java/com/eykon/memory/ui/components/RetrievedMemoryCard.kt",
-   "lines": 114,
+   "lines": 115,
    "functions": [
     {
      "name": "RetrievedMemoryCard",
-     "line": 33,
+     "line": 34,
      "doc": "Card displaying a retrieved memory along with its similarity/relevance score.",
      "private": false
     }
    ],
    "doc": "Card displaying a retrieved memory along with its similarity/relevance score.",
-   "hash": "0433f386702a",
+   "hash": "32a6b8f53a6a",
    "lane": "unwired",
    "purpose": "Card for the earlier search results; nothing shows it.",
    "tests": [],
@@ -1602,29 +1540,23 @@
    "reached": false
   },
   {
-   "id": "ui/components/VoiceRecordButton",
+   "id": "ui/components/SpeakButton",
    "type": "source",
-   "name": "VoiceRecordButton.kt",
-   "path": "android/app/src/main/java/com/eykon/memory/ui/components/VoiceRecordButton.kt",
-   "lines": 124,
+   "name": "SpeakButton.kt",
+   "path": "android/app/src/main/java/com/eykon/memory/ui/components/SpeakButton.kt",
+   "lines": 50,
    "functions": [
     {
-     "name": "VoiceRecordButton",
-     "line": 34,
-     "doc": "Voice recording button that launches system speech-to-text recognition, manages audio permissions, and returns the transcribed text to parent.",
+     "name": "SpeakButton",
+     "line": 24,
+     "doc": "EYKO-179: Speak → Stop → Understanding…; what was said is written down on the phone, no network.",
      "private": false
-    },
-    {
-     "name": "launchSpeechIntent",
-     "line": 109,
-     "doc": "",
-     "private": true
     }
    ],
-   "doc": "Voice recording button that launches system speech-to-text recognition, manages audio permissions, and returns the transcribed text to parent.",
-   "hash": "7799fa730d9a",
+   "doc": "EYKO-179: Speak → Stop → Understanding…; what was said is written down on the phone, no network.",
+   "hash": "1f5e826be04d",
    "lane": "screens",
-   "purpose": "Microphone button: permission, then Android's speech-to-text, returning the words.",
+   "purpose": "The Speak button on the Ask and Capture tabs: asks for the microphone, then shows Speak, Stop, Understanding.",
    "tests": [],
    "tables": [],
    "reached": true
@@ -1656,35 +1588,35 @@
    "type": "source",
    "name": "AddMemoryScreen.kt",
    "path": "android/app/src/main/java/com/eykon/memory/ui/screens/AddMemoryScreen.kt",
-   "lines": 292,
+   "lines": 289,
    "functions": [
     {
      "name": "AddMemoryScreen",
-     "line": 42,
+     "line": 44,
      "doc": "",
      "private": false
     },
     {
      "name": "CaptureInputCard",
-     "line": 134,
+     "line": 140,
      "doc": "",
      "private": true
     },
     {
      "name": "StatusBanner",
-     "line": 231,
+     "line": 228,
      "doc": "",
      "private": true
     },
     {
      "name": "MemoryItemCard",
-     "line": 258,
+     "line": 255,
      "doc": "",
      "private": true
     }
    ],
    "doc": "",
-   "hash": "497445bb64e0",
+   "hash": "aa4315822c32",
    "lane": "screens",
    "purpose": "The add-a-memory tab: type or speak a note, save it, see saved notes.",
    "tests": [],
@@ -1696,35 +1628,35 @@
    "type": "source",
    "name": "AskQuestionScreen.kt",
    "path": "android/app/src/main/java/com/eykon/memory/ui/screens/AskQuestionScreen.kt",
-   "lines": 153,
+   "lines": 159,
    "functions": [
     {
      "name": "AskQuestionScreen",
-     "line": 51,
+     "line": 52,
      "doc": "The one Ask screen (EYKO-151): one question searches notes and videos; one answer, then the proofs behind it.",
      "private": false
     },
     {
      "name": "ProofCard",
-     "line": 112,
+     "line": 118,
      "doc": "",
      "private": true
     },
     {
      "name": "FrameImage",
-     "line": 132,
+     "line": 138,
      "doc": "",
      "private": true
     },
     {
      "name": "FrameDialog",
-     "line": 142,
+     "line": 148,
      "doc": "The proof's frame at full size, with when it was.",
      "private": true
     }
    ],
    "doc": "The one Ask screen (EYKO-151): one question searches notes and videos; one answer, then the proofs behind it.",
-   "hash": "df12fa492369",
+   "hash": "f8b821ad5b34",
    "lane": "screens",
    "purpose": "The one Ask screen: question box, the answer, and proof cards (note or video moment with picture and quote).",
    "tests": [],
@@ -1758,89 +1690,89 @@
    "type": "source",
    "name": "VideoScreen.kt",
    "path": "android/app/src/main/java/com/eykon/memory/ui/screens/VideoScreen.kt",
-   "lines": 401,
+   "lines": 421,
    "functions": [
     {
      "name": "localTime",
-     "line": 70,
+     "line": 72,
      "doc": "",
      "private": true
     },
     {
      "name": "statusLabel",
-     "line": 74,
+     "line": 76,
      "doc": "Where the video's job stands, in plain words, from the stored job row.",
      "private": true
     },
     {
      "name": "count",
-     "line": 91,
-     "doc": "",
-     "private": true
-    },
-    {
-     "name": "confirmation",
      "line": 93,
      "doc": "",
      "private": true
     },
     {
+     "name": "confirmation",
+     "line": 95,
+     "doc": "",
+     "private": true
+    },
+    {
      "name": "VideoScreen",
-     "line": 107,
+     "line": 109,
      "doc": "",
      "private": false
     },
     {
      "name": "MessageCard",
-     "line": 231,
+     "line": 250,
      "doc": "",
      "private": true
     },
     {
      "name": "FrameSheet",
-     "line": 240,
+     "line": 259,
      "doc": "The per-video detail sheet: counts, timeline, every kept frame and the dropped frames by reason.",
      "private": true
     },
     {
      "name": "FrameSheetContent",
-     "line": 258,
+     "line": 277,
      "doc": "",
      "private": true
     },
     {
      "name": "FrameTimeline",
-     "line": 299,
+     "line": 318,
      "doc": "Kept ticks in the primary colour, dropped ticks grey, over the video's full length.",
      "private": true
     },
     {
      "name": "KeptFrameRow",
-     "line": 330,
+     "line": 349,
      "doc": "",
      "private": true
     },
     {
      "name": "DropReasonRow",
-     "line": 356,
+     "line": 375,
      "doc": "",
      "private": true
     },
     {
      "name": "reasonGroup",
-     "line": 373,
+     "line": 392,
      "doc": "Duplicate reasons carry the frame they duplicate; group them all under \"duplicate\".",
      "private": true
     },
     {
      "name": "VideoRow",
-     "line": 380,
+     "line": 399,
      "doc": "",
      "private": true
     }
    ],
    "doc": "Where the video's job stands, in plain words, from the stored job row.",
-   "hash": "df2237c411e9",
+   "hash": "beedf91ff8cd",
    "lane": "screens",
    "purpose": "The Video tab: system file picker, saved-video list with each job's status in plain words, Retry, and the per-video frame list (kept or dropped, and why).",
    "tests": [],
@@ -1904,73 +1836,73 @@
    "type": "source",
    "name": "AddMemoryViewModel.kt",
    "path": "android/app/src/main/java/com/eykon/memory/ui/viewmodels/AddMemoryViewModel.kt",
-   "lines": 280,
+   "lines": 176,
    "functions": [
     {
      "name": "onInputTextChanged",
-     "line": 51,
+     "line": 52,
      "doc": "",
      "private": false
     },
     {
      "name": "onSpeechResult",
-     "line": 61,
+     "line": 62,
      "doc": "",
      "private": false
     },
     {
      "name": "onSpeechError",
-     "line": 72,
+     "line": 73,
      "doc": "",
      "private": false
     },
     {
-     "name": "startAudioRecording",
-     "line": 80,
-     "doc": "",
+     "name": "onVoiceTapped",
+     "line": 82,
+     "doc": "EYKO-179: the mic button.",
      "private": false
     },
     {
-     "name": "stopAudioRecording",
-     "line": 146,
+     "name": "startListening",
+     "line": 90,
      "doc": "",
-     "private": false
+     "private": true
     },
     {
-     "name": "onPermissionDenied",
-     "line": 204,
+     "name": "stopListening",
+     "line": 97,
      "doc": "",
-     "private": false
+     "private": true
     },
     {
      "name": "saveMemory",
-     "line": 212,
+     "line": 115,
      "doc": "",
      "private": false
     },
     {
      "name": "onCleared",
-     "line": 254,
+     "line": 157,
      "doc": "",
      "private": false
     },
     {
      "name": "provideFactory",
-     "line": 260,
+     "line": 166,
      "doc": "",
      "private": false
     },
     {
      "name": "create",
-     "line": 263,
+     "line": 169,
      "doc": "",
      "private": false
     }
    ],
-   "doc": "",
-   "hash": "b0f9555f2dc5",
+   "doc": "A spoken note (EYKO-179) is recorded by recorder and written down by transcribe on the phone, then shown to check before saving.",
+   "hash": "7e24d38cd7aa",
    "lane": "screens",
-   "purpose": "State of the add-a-memory tab: voice input, and saving the text as note rows.",
+   "purpose": "State of the add-a-memory tab: records a spoken note, has it written down on the phone, and saves the text as note rows.",
    "tests": [
     "android/app/src/test/java/com/eykon/memory/ui/viewmodels/AddMemoryViewModelTest.kt"
    ],
@@ -1982,47 +1914,89 @@
    "type": "source",
    "name": "AskQuestionViewModel.kt",
    "path": "android/app/src/main/java/com/eykon/memory/ui/viewmodels/AskQuestionViewModel.kt",
-   "lines": 83,
+   "lines": 146,
    "functions": [
     {
+     "name": "start",
+     "line": 25,
+     "doc": "",
+     "private": false
+    },
+    {
+     "name": "stop",
+     "line": 26,
+     "doc": "",
+     "private": false
+    },
+    {
+     "name": "cancel",
+     "line": 27,
+     "doc": "",
+     "private": false
+    },
+    {
      "name": "onQueryChanged",
-     "line": 45,
+     "line": 63,
      "doc": "",
      "private": false
     },
     {
      "name": "onSpeechResult",
-     "line": 48,
+     "line": 66,
      "doc": "A spoken question is asked straight away.",
      "private": false
     },
     {
      "name": "onSpeechError",
-     "line": 53,
+     "line": 71,
+     "doc": "",
+     "private": false
+    },
+    {
+     "name": "onVoiceTapped",
+     "line": 74,
+     "doc": "The mic button: start listening, or stop and write down what was said.",
+     "private": false
+    },
+    {
+     "name": "startListening",
+     "line": 82,
+     "doc": "",
+     "private": true
+    },
+    {
+     "name": "stopListening",
+     "line": 90,
+     "doc": "",
+     "private": true
+    },
+    {
+     "name": "onCleared",
+     "line": 108,
      "doc": "",
      "private": false
     },
     {
      "name": "askQuestion",
-     "line": 55,
+     "line": 113,
      "doc": "",
      "private": false
     },
     {
      "name": "provideFactory",
-     "line": 74,
+     "line": 135,
      "doc": "",
      "private": false
     },
     {
      "name": "create",
-     "line": 76,
+     "line": 139,
      "doc": "",
      "private": false
     }
    ],
-   "doc": "The one Ask screen (EYKO-151): a question, then one answer with its proofs from notes and videos.",
-   "hash": "f610be8418d4",
+   "doc": "EYKO-179: where a spoken question is.",
+   "hash": "6b0a23eed4b0",
    "lane": "screens",
    "purpose": "State of the Ask screen. Runs one question through AskService off the main thread.",
    "tests": [
@@ -2070,7 +2044,7 @@
    "type": "source",
    "name": "VideoViewModel.kt",
    "path": "android/app/src/main/java/com/eykon/memory/ui/viewmodels/VideoViewModel.kt",
-   "lines": 156,
+   "lines": 182,
    "functions": [
     {
      "name": "onVideoPicked",
@@ -2085,38 +2059,44 @@
      "private": false
     },
     {
-     "name": "onFramesOpen",
+     "name": "onDelete",
      "line": 96,
+     "doc": "EYKO-66: delete a video the person has confirmed.",
+     "private": false
+    },
+    {
+     "name": "onFramesOpen",
+     "line": 122,
      "doc": "Open one video's frame sheet and load every decoded frame it has.",
      "private": false
     },
     {
      "name": "onFramesClose",
-     "line": 121,
+     "line": 147,
      "doc": "Close the frame sheet; a load that finishes afterwards is dropped.",
      "private": false
     },
     {
      "name": "watchJobs",
-     "line": 124,
+     "line": 150,
      "doc": "Reload the list, and keep reloading once a second only while a job is still waiting or running.",
      "private": true
     },
     {
      "name": "provideFactory",
-     "line": 143,
+     "line": 169,
      "doc": "",
      "private": false
     },
     {
      "name": "create",
-     "line": 151,
+     "line": 177,
      "doc": "",
      "private": false
     }
    ],
    "doc": "The video whose frame list is open, and what has been loaded for it.",
-   "hash": "f37128046487",
+   "hash": "371a73ce4f85",
    "lane": "screens",
    "purpose": "State of the Video tab. Saves the picked video, kicks the worker, and re-reads the list once a second only while a job is queued or running.",
    "tests": [],
@@ -2331,17 +2311,17 @@
    "type": "source",
    "name": "MakerSettings.kt",
    "path": "android/app/src/main/java/com/eykon/memory/video/MakerSettings.kt",
-   "lines": 24,
+   "lines": 27,
    "functions": [
     {
      "name": "hint",
-     "line": 11,
+     "line": 13,
      "doc": "What to change on a phone from manufacturer (`Build.MANUFACTURER`), or null when the maker needs nothing extra.",
      "private": false
     }
    ],
    "doc": "EYKO-122: some phone makers stop background work beyond what Android does, and there is no API to change that; only the person can, in the maker's own settings.",
-   "hash": "e390f0c308b7",
+   "hash": "5d22e8218a7b",
    "lane": "helpers",
    "purpose": "Which battery setting to point the person to on phone brands that stop background work.",
    "tests": [
@@ -2379,7 +2359,7 @@
    "type": "source",
    "name": "OptionA.kt",
    "path": "android/app/src/main/java/com/eykon/memory/video/OptionA.kt",
-   "lines": 135,
+   "lines": 154,
    "functions": [
     {
      "name": "prompts",
@@ -2430,22 +2410,28 @@
      "private": false
     },
     {
+     "name": "bestPlace",
+     "line": 125,
+     "doc": "The place phrase, as bestPrompt, but a frame with ROOM_FURNITURE in labels picks among the other places.",
+     "private": false
+    },
+    {
      "name": "bestPrompt",
-     "line": 116,
+     "line": 135,
      "doc": "The phrase that fits the picture best, or nothing when even the best one is below minP.",
      "private": false
     },
     {
      "name": "probabilities",
-     "line": 123,
+     "line": 142,
      "doc": "How the picture's likeness to each phrase splits into shares that add up to 1 (CLIP's own scale of 100).",
      "private": false
     }
    ],
    "doc": "What one frame shows.",
-   "hash": "35604c7c187a",
+   "hash": "1bc026444900",
    "lane": "helpers",
-   "purpose": "Describes one frame: runs the two detectors, merges their boxes, and picks place and action by comparing the image vector with stored phrase vectors.",
+   "purpose": "Describes one frame: runs the two detectors, merges their boxes, and picks place and action by comparing the image vector with stored phrase vectors. A frame showing room furniture can never be 'inside a car'.",
    "tests": [
     "android/app/src/androidTest/java/com/eykon/memory/video/OptionAPhoneTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/PerceptionBenchmarkTest.kt",
@@ -2549,7 +2535,7 @@
     }
    ],
    "doc": "One spoken word: start and end in seconds of the video, prob the model's mean token probability.",
-   "hash": "6ed43e3c5517",
+   "hash": "ff7c7cc92c31",
    "lane": "ml",
    "purpose": "The only file that knows the speech engine: Silero voice detection and Moonshine speech-to-text on ONNX Runtime.",
    "tests": [
@@ -2603,7 +2589,7 @@
    "type": "source",
    "name": "VideoCapture.kt",
    "path": "android/app/src/main/java/com/eykon/memory/video/VideoCapture.kt",
-   "lines": 215,
+   "lines": 229,
    "functions": [
     {
      "name": "save",
@@ -2631,55 +2617,61 @@
     },
     {
      "name": "mayReadPlaces",
-     "line": 140,
+     "line": 141,
      "doc": "",
      "private": true
     },
     {
      "name": "refuseUnreadable",
-     "line": 145,
+     "line": 146,
      "doc": "Throws NOT_A_VIDEO when the phone cannot read a video track from source (cheap: reads the header only).",
      "private": true
     },
     {
      "name": "originalLocation",
-     "line": 161,
+     "line": 162,
      "doc": "EYKO-127: Android removes the recording place from what it hands the app.",
      "private": true
     },
     {
+     "name": "releaseReadPermission",
+     "line": 189,
+     "doc": "EYKO-66: give back the kept read grant of a deleted video's gallery file.",
+     "private": false
+    },
+    {
      "name": "keepReadPermission",
-     "line": 185,
+     "line": 199,
      "doc": "Keeps the picker's read grant across restarts and reboots; false when the phone refuses (then the file is copied).",
      "private": true
     },
     {
      "name": "newId",
-     "line": 193,
+     "line": 207,
      "doc": "",
      "private": true
     },
     {
      "name": "sizeOf",
-     "line": 196,
+     "line": 210,
      "doc": "The size the picker reports for the file, or null when it does not say.",
      "private": true
     },
     {
      "name": "nameOf",
-     "line": 199,
+     "line": 213,
      "doc": "The file's name as the gallery shows it, or null.",
      "private": true
     },
     {
      "name": "column",
-     "line": 201,
+     "line": 215,
      "doc": "",
      "private": true
     }
    ],
    "doc": "What reading a video's recording place needs: the media-location permission and full video access.",
-   "hash": "f3ae37ffea22",
+   "hash": "cc51459f2070",
    "lane": "intake",
    "purpose": "Checks a picked video, reads it in place (or copies it if the phone will not keep the read permission), reads its metadata, refuses duplicates, and adds the video row and its job in one transaction.",
    "tests": [
@@ -2697,13 +2689,13 @@
    "functions": [
     {
      "name": "roomProblem",
-     "line": 26,
+     "line": 25,
      "doc": "Why a file of sizeBytes (null when the picker does not say) should not be copied into freeBytes, or null when it fits.",
      "private": false
     },
     {
      "name": "copyAndHash",
-     "line": 40,
+     "line": 39,
      "doc": "Copy source into target and return its SHA-256.",
      "private": false
     },
@@ -2726,12 +2718,13 @@
      "private": true
     }
    ],
-   "doc": "What a finished copy was: its size, its SHA-256, and how the time went (the hash time is part of the copy time).",
-   "hash": "c29c370729c4",
+   "doc": "What a finished copy was: its size, its fingerprint (sha256, see VideoFingerprint; fullSha256 hashes every byte), and how the time went (the hash time is part of the copy time).",
+   "hash": "3249ee056e7d",
    "lane": "intake",
-   "purpose": "Copies or reads the file while computing its SHA-256, and refuses when the phone is too full.",
+   "purpose": "Copies or reads the file while fingerprinting it, and refuses when the phone is too full.",
    "tests": [
-    "android/app/src/test/java/com/eykon/memory/video/VideoCopyTest.kt"
+    "android/app/src/test/java/com/eykon/memory/video/VideoCopyTest.kt",
+    "android/app/src/test/java/com/eykon/memory/video/VideoFingerprintTest.kt"
    ],
    "tables": [],
    "reached": true
@@ -2999,6 +2992,54 @@
    "reached": true
   },
   {
+   "id": "video/VideoFingerprint",
+   "type": "source",
+   "name": "VideoFingerprint.kt",
+   "path": "android/app/src/main/java/com/eykon/memory/video/VideoFingerprint.kt",
+   "lines": 91,
+   "functions": [
+    {
+     "name": "update",
+     "line": 29,
+     "doc": "",
+     "private": false
+    },
+    {
+     "name": "walk",
+     "line": 35,
+     "doc": "",
+     "private": true
+    },
+    {
+     "name": "startBox",
+     "line": 57,
+     "doc": "Called once 8 header bytes are in: read the size (a 16-byte header when the size says 1) and the type, then enter the box.",
+     "private": true
+    },
+    {
+     "name": "u32",
+     "line": 76,
+     "doc": "",
+     "private": true
+    },
+    {
+     "name": "u64",
+     "line": 78,
+     "doc": "",
+     "private": true
+    }
+   ],
+   "doc": "EYKO-152.",
+   "hash": "1c5e1d697e5f",
+   "lane": "intake",
+   "purpose": "SHA-256 of the picture and sound data only, so a copy with the recording place removed is still recognised as the same video.",
+   "tests": [
+    "android/app/src/test/java/com/eykon/memory/video/VideoFingerprintTest.kt"
+   ],
+   "tables": [],
+   "reached": true
+  },
+  {
    "id": "video/VideoJobWorker",
    "type": "source",
    "name": "VideoJobWorker.kt",
@@ -3186,7 +3227,8 @@
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoSearchTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoSpeechPhoneTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoSplitTest.kt",
-    "android/app/src/androidTest/java/com/eykon/memory/video/VideoWorkerTest.kt"
+    "android/app/src/androidTest/java/com/eykon/memory/video/VideoWorkerTest.kt",
+    "android/app/src/test/java/com/eykon/memory/video/SpeechOptionalTest.kt"
    ],
    "tables": [
     {
@@ -3387,8 +3429,10 @@
    "tests": [
     "android/app/src/androidTest/java/com/eykon/memory/video/ObjectCropBenchmarkTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/StaleVectorsTest.kt",
+    "android/app/src/androidTest/java/com/eykon/memory/video/VideoDeleteTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoLatestTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoRerunSafetyTest.kt",
+    "android/app/src/test/java/com/eykon/memory/video/VideoDeleteTest.kt",
     "android/app/src/test/java/com/eykon/memory/video/VideoLatestCropTest.kt",
     "android/app/src/test/java/com/eykon/memory/video/VideoLatestLinkTest.kt"
    ],
@@ -3584,31 +3628,37 @@
    "type": "source",
    "name": "VideoPipeline.kt",
    "path": "android/app/src/main/java/com/eykon/memory/video/VideoPipeline.kt",
-   "lines": 86,
+   "lines": 103,
    "functions": [
     {
+     "name": "optional",
+     "line": 59,
+     "doc": "EYKO-182: a stage whose failure must not fail the video.",
+     "private": false
+    },
+    {
      "name": "redoAfter",
-     "line": 54,
+     "line": 71,
      "doc": "The stage to redo after, for a phone whose videos were finished under from; null when nothing changed.",
      "private": false
     },
     {
      "name": "run",
-     "line": 68,
+     "line": 85,
      "doc": "",
      "private": false
     },
     {
      "name": "deleteDropped",
-     "line": 75,
+     "line": 92,
      "doc": "Deletes the files of this video's frames with kept = 0; returns how many were deleted.",
      "private": false
     }
    ],
    "doc": "One step of processing a video.",
-   "hash": "bcfe1158e047",
+   "hash": "dc384f10be25",
    "lane": "jobs",
-   "purpose": "The ordered list of 12 stages and the pipeline version. Also holds the last stage, 'finish', which marks the video ready and deletes dropped frame pictures.",
+   "purpose": "The ordered list of 12 stages and the pipeline version. Also holds the last stage, 'finish', which marks the video ready and deletes dropped frame pictures. The two speech stages are optional: if one fails, the video stays searchable without speech.",
    "tests": [
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoDedupTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoEmbedImagesTest.kt",
@@ -3616,26 +3666,27 @@
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoLatestTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoLinkTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoSceneTest.kt",
-    "android/app/src/test/java/com/eykon/memory/video/SmallObjectsTest.kt"
+    "android/app/src/test/java/com/eykon/memory/video/SmallObjectsTest.kt",
+    "android/app/src/test/java/com/eykon/memory/video/SpeechOptionalTest.kt"
    ],
    "tables": [
     {
      "kind": "write",
      "table": "videos",
      "fn": "run",
-     "line": 69
+     "line": 86
     },
     {
      "kind": "read",
      "table": "videos",
      "fn": "deleteDropped",
-     "line": 76
+     "line": 93
     },
     {
      "kind": "read",
      "table": "frames",
      "fn": "deleteDropped",
-     "line": 80
+     "line": 97
     }
    ],
    "reached": true
@@ -3645,73 +3696,80 @@
    "type": "source",
    "name": "VideoRepository.kt",
    "path": "android/app/src/main/java/com/eykon/memory/video/VideoRepository.kt",
-   "lines": 186,
+   "lines": 210,
    "functions": [
     {
      "name": "insert",
-     "line": 59,
+     "line": 60,
      "doc": "",
      "private": false
     },
     {
      "name": "findByHash",
-     "line": 71,
+     "line": 72,
      "doc": "The oldest saved video with exactly these bytes, or null.",
      "private": false
     },
     {
      "name": "get",
-     "line": 76,
+     "line": 77,
      "doc": "",
      "private": false
     },
     {
      "name": "list",
-     "line": 81,
+     "line": 82,
      "doc": "",
      "private": false
     },
     {
      "name": "count",
-     "line": 87,
+     "line": 88,
      "doc": "Every saved video, for the list's heading (the list itself shows only the newest listWithJobs limit).",
      "private": false
     },
     {
      "name": "listWithJobs",
-     "line": 90,
+     "line": 91,
      "doc": "The newest limit videos, each with its job (the newest one) and counts, for the list on screen.",
      "private": false
     },
     {
      "name": "framesOf",
-     "line": 124,
+     "line": 125,
      "doc": "Every decoded frame of one video, oldest first, with the caption the scene stage stored for kept frames.",
      "private": false
     },
     {
+     "name": "delete",
+     "line": 164,
+     "doc": "EYKO-66: delete one video with everything found in it.",
+     "private": false
+    },
+    {
      "name": "transaction",
-     "line": 158,
+     "line": 182,
      "doc": "Run several writes as one: all of them happen, or none.",
      "private": false
     },
     {
      "name": "toVideo",
-     "line": 168,
+     "line": 192,
      "doc": "",
      "private": true
     }
    ],
    "doc": "A video with its newest job and real counts of what is stored for it.",
-   "hash": "c7b55b852a60",
+   "hash": "1ca189d328db",
    "lane": "intake",
-   "purpose": "Reads and writes the videos table, and builds the list and frame views for the screen.",
+   "purpose": "Reads and writes the videos table, and builds the list and frame views for the screen. Also deletes a video with everything found in it, refusing while it is being processed; the gallery file is never touched.",
    "tests": [
     "android/app/src/androidTest/java/com/eykon/memory/video/KeyframeBenchmarkTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/ObjectCropBenchmarkTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/PerceptionBenchmarkTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoCaptureTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoDedupTest.kt",
+    "android/app/src/androidTest/java/com/eykon/memory/video/VideoDeleteTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoEmbedImagesTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoEmbedTextsTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoFilterTest.kt",
@@ -3726,6 +3784,7 @@
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoSplitTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoStorageTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoWorkerTest.kt",
+    "android/app/src/test/java/com/eykon/memory/video/VideoDeleteTest.kt",
     "android/app/src/test/java/com/eykon/memory/video/VideoRepositoryFramesTest.kt"
    ],
    "tables": [
@@ -3733,73 +3792,85 @@
      "kind": "write",
      "table": "videos",
      "fn": "insert",
-     "line": 61
+     "line": 62
     },
     {
      "kind": "read",
      "table": "videos",
      "fn": "findByHash",
-     "line": 72
+     "line": 73
     },
     {
      "kind": "read",
      "table": "videos",
      "fn": "get",
-     "line": 77
+     "line": 78
     },
     {
      "kind": "read",
      "table": "videos",
      "fn": "list",
-     "line": 82
+     "line": 83
     },
     {
      "kind": "read",
      "table": "videos",
      "fn": "count",
-     "line": 87
+     "line": 88
     },
     {
      "kind": "read",
      "table": "frames",
-     "fn": "listWithJobs",
-     "line": 93
-    },
-    {
-     "kind": "read",
-     "table": "audio_segments",
      "fn": "listWithJobs",
      "line": 94
     },
     {
      "kind": "read",
-     "table": "transcript_chunks",
+     "table": "audio_segments",
      "fn": "listWithJobs",
      "line": 95
     },
     {
      "kind": "read",
-     "table": "videos",
+     "table": "transcript_chunks",
      "fn": "listWithJobs",
      "line": 96
+    },
+    {
+     "kind": "read",
+     "table": "videos",
+     "fn": "listWithJobs",
+     "line": 97
     },
     {
      "kind": "read",
      "table": "jobs",
      "fn": "listWithJobs",
-     "line": 96
+     "line": 97
     },
     {
      "kind": "read",
      "table": "frames",
      "fn": "framesOf",
-     "line": 126
+     "line": 127
     },
     {
      "kind": "read",
      "table": "scene_records",
      "fn": "framesOf",
-     "line": 133
+     "line": 134
+    },
+    {
+     "kind": "read",
+     "table": "jobs",
+     "fn": "delete",
+     "line": 167
+    },
+    {
+     "kind": "write",
+     "table": "videos",
+     "fn": "delete",
+     "line": 170
     }
    ],
    "reached": true
@@ -3917,6 +3988,7 @@
     "android/app/src/androidTest/java/com/eykon/memory/video/VectorPageSizeTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoCaptureTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoDedupTest.kt",
+    "android/app/src/androidTest/java/com/eykon/memory/video/VideoDeleteTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoEmbedImagesTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoEmbedTextsTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoFilterTest.kt",
@@ -3932,6 +4004,8 @@
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoSplitTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoStorageTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoWorkerTest.kt",
+    "android/app/src/test/java/com/eykon/memory/video/SpeechOptionalTest.kt",
+    "android/app/src/test/java/com/eykon/memory/video/VideoDeleteTest.kt",
     "android/app/src/test/java/com/eykon/memory/video/VideoRepositoryFramesTest.kt"
    ],
    "tables": [
@@ -4428,6 +4502,7 @@
     "android/app/src/androidTest/java/com/eykon/memory/video/OffHeapVectorTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/StaleVectorsTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VectorPageSizeTest.kt",
+    "android/app/src/androidTest/java/com/eykon/memory/video/VideoDeleteTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoEmbedImagesTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoEmbedTextsTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoFinishTest.kt",
@@ -4435,6 +4510,7 @@
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoLinkTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoSearchSpeedTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoSearchTest.kt",
+    "android/app/src/test/java/com/eykon/memory/video/VideoDeleteTest.kt",
     "android/app/src/test/java/com/eykon/memory/video/VideoVectorsBlobTest.kt",
     "android/app/src/test/java/com/eykon/memory/video/VideoVectorsRankTest.kt"
    ],
@@ -4514,7 +4590,8 @@
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoSearchTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoSpeechPhoneTest.kt",
     "android/app/src/androidTest/java/com/eykon/memory/video/VideoSplitTest.kt",
-    "android/app/src/androidTest/java/com/eykon/memory/video/VideoWorkerTest.kt"
+    "android/app/src/androidTest/java/com/eykon/memory/video/VideoWorkerTest.kt",
+    "android/app/src/test/java/com/eykon/memory/video/SpeechOptionalTest.kt"
    ],
    "tables": [
     {
@@ -4989,7 +5066,31 @@
   {
    "from": "video/VideoCopy",
    "to": "video/VideoCapture",
-   "what": "size and SHA-256 (or a no-room refusal)",
+   "what": "size and fingerprints (or a no-room refusal)",
+   "kind": "data"
+  },
+  {
+   "from": "video/VideoRepository",
+   "to": "video/VideoLatest",
+   "what": "forget a deleted video's sightings",
+   "kind": "data"
+  },
+  {
+   "from": "video/VideoRepository",
+   "to": "video/VideoVectors",
+   "what": "drop the search copy after a delete",
+   "kind": "data"
+  },
+  {
+   "from": "video/VideoCopy",
+   "to": "video/VideoFingerprint",
+   "what": "the file's bytes as they stream past",
+   "kind": "data"
+  },
+  {
+   "from": "video/VideoFingerprint",
+   "to": "video/VideoCopy",
+   "what": "hash of the media data; hash of every byte",
    "kind": "data"
   },
   {
@@ -5761,45 +5862,57 @@
    "kind": "data"
   },
   {
-   "from": "ui/components/VoiceRecordButton",
+   "from": "ui/components/SpeakButton",
    "to": "ui/screens/AddMemoryScreen",
-   "what": "spoken words",
+   "what": "button tapped",
    "kind": "data"
   },
   {
-   "from": "ui/components/VoiceRecordButton",
+   "from": "ui/components/SpeakButton",
    "to": "ui/screens/AskQuestionScreen",
-   "what": "spoken question",
-   "kind": "data"
-  },
-  {
-   "from": "ui/viewmodels/AddMemoryViewModel",
-   "to": "capture/NativeSpeechRecognizer",
-   "what": "start / stop listening",
-   "kind": "data"
-  },
-  {
-   "from": "capture/NativeSpeechRecognizer",
-   "to": "ui/viewmodels/AddMemoryViewModel",
-   "what": "recognised text",
+   "what": "button tapped",
    "kind": "data"
   },
   {
    "from": "ui/viewmodels/AddMemoryViewModel",
    "to": "capture/AudioCaptureService",
-   "what": "record to WAV (fallback)",
+   "what": "record the note to a WAV",
    "kind": "data"
   },
   {
-   "from": "ui/viewmodels/AddMemoryViewModel",
-   "to": "capture/WhisperTranscriber",
-   "what": "WAV file",
+   "from": "ui/viewmodels/AskQuestionViewModel",
+   "to": "capture/AudioCaptureService",
+   "what": "record the question to a WAV",
    "kind": "data"
   },
   {
-   "from": "capture/WhisperTranscriber",
+   "from": "capture/AudioCaptureService",
+   "to": "retrieval/QuestionSpeech",
+   "what": "WAV file, deleted after use",
+   "kind": "data"
+  },
+  {
+   "from": "retrieval/QuestionSpeech",
+   "to": "video/SpeechEngine",
+   "what": "samples",
+   "kind": "data"
+  },
+  {
+   "from": "video/SpeechEngine",
+   "to": "retrieval/QuestionSpeech",
+   "what": "speech segments; words",
+   "kind": "data"
+  },
+  {
+   "from": "retrieval/QuestionSpeech",
    "to": "ui/viewmodels/AddMemoryViewModel",
-   "what": "always 'not transcribed'",
+   "what": "the words said",
+   "kind": "data"
+  },
+  {
+   "from": "retrieval/QuestionSpeech",
+   "to": "ui/viewmodels/AskQuestionViewModel",
+   "what": "the question as text",
    "kind": "data"
   },
   {
@@ -6176,8 +6289,20 @@
   },
   {
    "from": "MainActivity",
+   "to": "capture/AudioCaptureService",
+   "what": "uses AudioCaptureService",
+   "kind": "code"
+  },
+  {
+   "from": "MainActivity",
    "to": "retrieval/AskService",
    "what": "uses AskService",
+   "kind": "code"
+  },
+  {
+   "from": "MainActivity",
+   "to": "retrieval/QuestionSpeech",
+   "what": "uses QuestionSpeech.transcribe",
    "kind": "code"
   },
   {
@@ -6298,12 +6423,6 @@
    "from": "capture/TextCaptureService",
    "to": "ml/embedder/TokenizerHelper",
    "what": "uses TokenizerHelper.chunkText",
-   "kind": "code"
-  },
-  {
-   "from": "capture/WhisperTranscriber",
-   "to": "capture/AudioCaptureService",
-   "what": "uses AudioCaptureService.WAV_HEADER_SIZE",
    "kind": "code"
   },
   {
@@ -6435,7 +6554,7 @@
   {
    "from": "retrieval/AskService",
    "to": "retrieval/AskAnswer",
-   "what": "uses AskAnswer.answer, AskAnswer.byWordsMatched, AskAnswer.contentWords, AskAnswer.firstMatchIndex, AskAnswer.ftsQuery, AskAnswer.matched, AskAnswer.snippet, AskAnswer.stems …",
+   "what": "uses AskAnswer.answer, AskAnswer.byWordsMatched, AskAnswer.contentWords, AskAnswer.firstMatchIndex, AskAnswer.ftsQuery, AskAnswer.isWhere, AskAnswer.matched, AskAnswer.snippet …",
    "kind": "code"
   },
   {
@@ -6454,6 +6573,18 @@
    "from": "retrieval/AskService",
    "to": "video/VideoVectors",
    "what": "uses VideoVectors.rankDescending, VideoVectors.scores",
+   "kind": "code"
+  },
+  {
+   "from": "retrieval/QuestionSpeech",
+   "to": "video/SpeechEngine",
+   "what": "uses SpeechEngine.RATE, SpeechEngine.release, SpeechEngine.speechSegments, SpeechEngine.words",
+   "kind": "code"
+  },
+  {
+   "from": "retrieval/QuestionSpeech",
+   "to": "video/VideoSpeech",
+   "what": "uses VideoSpeech.readWav",
    "kind": "code"
   },
   {
@@ -6490,6 +6621,18 @@
    "from": "ui/components/RetrievedMemoryCard",
    "to": "data/MemoryRecord",
    "what": "uses MemoryRecord",
+   "kind": "code"
+  },
+  {
+   "from": "ui/components/RetrievedMemoryCard",
+   "to": "retrieval/AskAnswer",
+   "what": "uses AskAnswer.whenText",
+   "kind": "code"
+  },
+  {
+   "from": "ui/components/SpeakButton",
+   "to": "ui/viewmodels/AskQuestionViewModel",
+   "what": "uses Voice.IDLE, Voice.LISTENING, Voice.UNDERSTANDING",
    "kind": "code"
   },
   {
@@ -6542,20 +6685,32 @@
   },
   {
    "from": "ui/screens/AddMemoryScreen",
+   "to": "retrieval/AskAnswer",
+   "what": "uses AskAnswer.whenText",
+   "kind": "code"
+  },
+  {
+   "from": "ui/screens/AddMemoryScreen",
    "to": "ui/components/MemoryCountBadge",
    "what": "uses MemoryHeaderBar",
    "kind": "code"
   },
   {
    "from": "ui/screens/AddMemoryScreen",
-   "to": "ui/components/VoiceRecordButton",
-   "what": "uses VoiceRecordButton",
+   "to": "ui/components/SpeakButton",
+   "what": "uses SpeakButton",
    "kind": "code"
   },
   {
    "from": "ui/screens/AddMemoryScreen",
    "to": "ui/viewmodels/AddMemoryViewModel",
    "what": "uses AddMemoryViewModel",
+   "kind": "code"
+  },
+  {
+   "from": "ui/screens/AddMemoryScreen",
+   "to": "ui/viewmodels/AskQuestionViewModel",
+   "what": "uses Voice.IDLE, Voice.LISTENING",
    "kind": "code"
   },
   {
@@ -6572,14 +6727,14 @@
   },
   {
    "from": "ui/screens/AskQuestionScreen",
-   "to": "ui/components/VoiceRecordButton",
-   "what": "uses VoiceRecordButton",
+   "to": "ui/components/SpeakButton",
+   "what": "uses SpeakButton",
    "kind": "code"
   },
   {
    "from": "ui/screens/AskQuestionScreen",
    "to": "ui/viewmodels/AskQuestionViewModel",
-   "what": "uses AskQuestionViewModel",
+   "what": "uses Voice.IDLE, Voice.LISTENING",
    "kind": "code"
   },
   {
@@ -6638,26 +6793,8 @@
   },
   {
    "from": "ui/viewmodels/AddMemoryViewModel",
-   "to": "capture/AudioCaptureService",
-   "what": "uses AudioCaptureService",
-   "kind": "code"
-  },
-  {
-   "from": "ui/viewmodels/AddMemoryViewModel",
-   "to": "capture/NativeSpeechRecognizer",
-   "what": "uses NativeSpeechRecognizer",
-   "kind": "code"
-  },
-  {
-   "from": "ui/viewmodels/AddMemoryViewModel",
    "to": "capture/TextCaptureService",
    "what": "uses TextCaptureService.createMemoriesFromText",
-   "kind": "code"
-  },
-  {
-   "from": "ui/viewmodels/AddMemoryViewModel",
-   "to": "capture/WhisperTranscriber",
-   "what": "uses WhisperTranscriber",
    "kind": "code"
   },
   {
@@ -6670,6 +6807,12 @@
    "from": "ui/viewmodels/AddMemoryViewModel",
    "to": "data/MemoryRecord",
    "what": "uses MemoryRecord",
+   "kind": "code"
+  },
+  {
+   "from": "ui/viewmodels/AddMemoryViewModel",
+   "to": "ui/viewmodels/AskQuestionViewModel",
+   "what": "uses Voice.IDLE, Voice.LISTENING, Voice.UNDERSTANDING",
    "kind": "code"
   },
   {
@@ -6814,6 +6957,12 @@
    "from": "video/VideoCopy",
    "to": "video/VideoCapture",
    "what": "uses UploadException",
+   "kind": "code"
+  },
+  {
+   "from": "video/VideoCopy",
+   "to": "video/VideoFingerprint",
+   "what": "uses VideoFingerprint",
    "kind": "code"
   },
   {
@@ -6982,6 +7131,18 @@
    "from": "video/VideoPipeline",
    "to": "video/VideoSplit",
    "what": "uses VideoSplit",
+   "kind": "code"
+  },
+  {
+   "from": "video/VideoRepository",
+   "to": "video/VideoLatest",
+   "what": "uses VideoLatest.forget",
+   "kind": "code"
+  },
+  {
+   "from": "video/VideoRepository",
+   "to": "video/VideoVectors",
+   "what": "uses VideoVectors.forget",
    "kind": "code"
   },
   {
@@ -12536,7 +12697,7 @@
       "hashOnly"
      ],
      "title": "Fingerprint the video",
-     "what": "Reads the whole file once to get its size and SHA-256, without making a copy.",
+     "what": "Reads the whole file once to get its size and fingerprint, without making a copy.",
      "take": [
       [
        "video/VideoCapture",
@@ -12560,7 +12721,7 @@
       "originalLocation"
      ],
      "title": "Read metadata and refuse duplicates",
-     "what": "Looks the SHA-256 up, reads recording time, place and duration, and builds the Video row.",
+     "what": "Looks both fingerprints up, reads recording time, place and duration, and builds the Video row.",
      "take": [
       [
        "file:picked",
@@ -12923,6 +13084,7 @@
       "describe",
       "merge",
       "perception",
+      "bestPlace",
       "bestPrompt",
       "probabilities"
      ],
@@ -13632,14 +13794,14 @@
      "node": "retrieval/AskAnswer",
      "fns": [
       "answer",
+      "wordsNeeded",
+      "isWhere",
+      "lastSeenFirst",
       "fuse",
-      "template",
-      "videoKey",
-      "whenText",
-      "snippet"
+      "template"
      ],
      "title": "Decide and answer",
-     "what": "If notes, frames and video words are all empty: 'I could not find that'. Otherwise fuse by rank (k = 60), order by words matched, keep 5, and fill the answer sentence.",
+     "what": "If notes, frames and video words are all empty: 'I could not find that'. Otherwise fuse by rank (k = 60), drop proofs with fewer than half of the question's content words, put the last sighting first for a 'where' question, keep 5, and fill the answer sentence.",
      "take": [
       [
        "retrieval/AskService",
@@ -13702,16 +13864,39 @@
     {
      "node": "ui/viewmodels/AddMemoryViewModel",
      "fns": [
-      "startAudioRecording",
-      "stopAudioRecording"
+      "onVoiceTapped",
+      "startListening",
+      "stopListening"
      ],
      "title": "Voice, if used",
-     "what": "Android's recogniser is used when present. The record-then-WhisperTranscriber fallback never returns text.",
+     "what": "Records the sound, and stops by itself after 60 seconds.",
      "take": [],
      "give": [
       [
-       "capture/NativeSpeechRecognizer",
-       "listen"
+       "capture/AudioCaptureService",
+       "record to a WAV"
+      ]
+     ],
+     "log": {},
+     "state": {}
+    },
+    {
+     "node": "retrieval/QuestionSpeech",
+     "fns": [
+      "transcribe"
+     ],
+     "title": "Write the words down",
+     "what": "Silero finds the speech and Moonshine writes it, on the phone, then the recording is deleted.",
+     "take": [
+      [
+       "capture/AudioCaptureService",
+       "WAV file"
+      ]
+     ],
+     "give": [
+      [
+       "ui/viewmodels/AddMemoryViewModel",
+       "the words, to check before saving"
       ]
      ],
      "log": {},
